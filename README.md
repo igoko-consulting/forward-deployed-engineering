@@ -1,34 +1,70 @@
-# Marlow dossier
+# Marlow: Forward Deployed Engineering, by Martin Cook
 
-> My final project for Product School's **Forward Deployed Engineering Certification**. One engagement at Marlow, one file per module, then a final presentation.
+> One engagement as a forward deployed engineer at **Kestrel**, a fictional company that builds AI agents for regulated industries, with **Marlow**, a fictional regional bank: from a day-one pitch to a system the bank's own team runs without me. Each chapter draws on one module of Product School's Forward Deployed Engineering certification and adds one piece of the engagement. Marlow's figures belong to the scenario.
 
-This is a **template repo**. Click **Use this template → Create a new repository**, name it `marlow-dossier`, and keep it Public. Your Pre-Course Intro & Setup page shows how to open it in Claude Code.
-
-The case lives in `marlow/`. Your work lives in the numbered folders. If a file is not saved here, it did not happen.
+**How to read this repo:** each module folder holds its deliverable and a `NOTES.md` with the module's ideas and my takeaways. [PROMPTS.md](PROMPTS.md) keeps every prompt: lab prompts run in Claude Code against the case files, and each deliverable is then reviewed cold in GPT-6 and Claude. Each module's `ai-replies/` folder holds the replies and the persona interviews as evidence. [CLAUDE.md](CLAUDE.md) holds the course's rules for Claude Code and the working rules I added.
 
 ---
 
-## What you save
+## Deliverables at a glance
 
-| Module | You write | File |
-|---|---|---|
-| 1 | Choose the Right Client and Pitch the Plan | `01-fit/fit-test.md`, `01-fit/pitch.md` |
-| 2 | Discover and Decompose a Workflow | `02-workflow/decomposition.md` |
-| 3 | Design a System for the Client’s Environment | `03-access/access-boundary.md` |
-| 4 | Build AI That Runs on Their Data | `04-build/proof-of-concept.md` |
-| 5 | Drive Adoption with a Staged Rollout | `05-rollout/rollout-ladder.md` |
-| 6 | Write a Handover Pack the Owner Can Run | `06-handover/handover.md`, then `final-presentation.html` |
+| # | Deliverable | Module | Status | File |
+|---|---|---|---|---|
+| 1 | **Fit test and day-one pitch** (two clients scored, Marlow's first plan) | M1 | ⏳ | [`01-fit/fit-test.md`](01-fit/fit-test.md) · [`01-fit/pitch.md`](01-fit/pitch.md) |
+| 2 | **Workflow decomposition** (process map, marks, success agreement) | M2 | ⏳ | [`02-workflow/decomposition.md`](02-workflow/decomposition.md) |
+| 3 | **Access boundary** (systems, access and approvals, data still to get) | M3 | ⏳ | [`03-access/access-boundary.md`](03-access/access-boundary.md) |
+| 4 | **Proof of concept** (one step run on Marlow's files, the draft, the trace) | M4 | ⏳ | [`04-build/proof-of-concept.md`](04-build/proof-of-concept.md) |
+| 5 | **Rollout ladder** (starting stage, what moves it on, the plan for a wrong draft) | M5 | ⏳ | [`05-rollout/rollout-ladder.md`](05-rollout/rollout-ladder.md) |
+| 6 | **Handover pack and final presentation** | M6 | ⏳ | [`06-handover/handover.md`](06-handover/handover.md) · `final-presentation.html` |
 
-## How you save your work
+## The engagement in one sentence
 
-At the end of a lab, click **Copy my work** in the Lab Guide, paste it into Claude Code and press Enter. `CLAUDE.md` tells Claude Code to save the files and commit them. Each numbered folder also has a `LAB.md` with the rules Claude Code follows in that lab.
+_Written after Module 1, then kept current._
 
-Module 4 also needs Python 3 or newer, Git, and a terminal. The tools are `python3 tools/marlow_adapter.py`. Read `tools/PERMISSIONS.md`. The check is `python3 evals/harbor_check.py`.
+## How the plan changed
 
-Personas live in `personas/`: Dana in Module 1, Priya in Module 2, and Elena where a lab says so. Each card lists the only files that persona may read.
+Each module tests the plan before it. The day-one pitch stays as written, so this table records what changed and why.
+
+| Module | What changed | Why | Evidence |
+|---|---|---|---|
 
 ## The case
 
-Start with `marlow/engagement.md`, then `marlow/cast.md`, then `marlow/shadow/priya-week.md`. In Module 2 you also watch `marlow/shadow/priya-shadow.mp4`, a five-minute recording of Priya's week, subtitled with no sound, with a transcript beside it. The systems and the policy extracts are the record. Priya's notes and her account of the week are not.
+Marlow's commercial onboarding desk takes a median 11 days to get a credit file to committee, and compliance sends each file back 2.3 times on average. The sponsor, Dana Ruiz, funds a pilot if, on 15 consecutive files, the median falls to 5 days or under and four recurring return reasons fall to zero. Sam Okonkwo owns the result after handover, if it fits on four pages and two analysts can run a file without the person who built it. The engagement ends on 18 December 2026.
 
-Today in the case is Friday 16 October 2026.
+The case files are in [`marlow/`](marlow/README.md) and the people I interview are in [`personas/`](personas/). The systems and the policy extracts are the record; Priya's notes and her account of her week are not. Today in the case is Friday 16 October 2026.
+
+## Repo structure
+
+```
+forward-deployed-engineering/
+├── README.md                ← this dashboard
+├── PROMPTS.md               ← every prompt, and how the replies compared
+├── CLAUDE.md                ← the course's rules for Claude Code, and mine
+├── marlow/                  ← the case (course material, unedited)
+├── personas/                ← the people I interview (course material)
+├── 01-fit/
+│   ├── fit-test.md          ← M1: two clients on the fit test     ★ Deliverable 1
+│   ├── pitch.md             ← M1: day-one pitch to Dana
+│   ├── NOTES.md             ← M1 notes and takeaways
+│   └── ai-replies/          ← interview and review replies, word for word
+├── 02-workflow/
+│   └── decomposition.md     ← M2: process map, marks, success agreement ★ Deliverable 2
+├── 03-access/
+│   └── access-boundary.md   ← M3: system design for Marlow        ★ Deliverable 3
+├── 04-build/
+│   └── proof-of-concept.md  ← M4: one step run on Marlow's files  ★ Deliverable 4
+├── 05-rollout/
+│   └── rollout-ladder.md    ← M5: staged rollout                  ★ Deliverable 5
+├── 06-handover/
+│   └── handover.md          ← M6: the pack Sam runs               ★ Deliverable 6
+├── tools/                   ← the Marlow adapter, from Module 4
+├── evals/                   ← the Harbor check, from Module 4
+└── final-presentation.html  ← M6: the engagement in one page
+```
+
+## Working in this repo
+
+- **Saving a lab:** click **Copy my work** in the Lab Guide, paste it into Claude Code and press Enter. Claude Code saves the files exactly as pasted, commits and pushes. Each numbered folder's `LAB.md` holds the rules Claude Code follows in that lab.
+- **Module 4:** needs Python 3, Git and a terminal. The tools run with `python3 tools/marlow_adapter.py` (read `tools/PERMISSIONS.md` first) and the check with `python3 evals/harbor_check.py`.
+- **Course repo name:** the course calls this repo `marlow-dossier`; this copy keeps my portfolio's naming.
