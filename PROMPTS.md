@@ -30,7 +30,7 @@ Read personas/dana.md and play that person. I am the embedded engineer. I will i
 
 ### 3. Review the pitch cold
 
-GPT-6, then Claude. _Draft, for approval before it runs._
+GPT-6 (Temporary Chat), then Claude Opus 5.5 (incognito chat), 1 December 2026, with the engagement letter and the pitch pasted in.
 
 ```text
 You are the head of commercial banking at a regional bank. An engineer embedded by an AI vendor has given you the two-minute pitch below for a pilot on your commercial onboarding desk. The engagement letter it rests on comes first. You fund the pilot only against the two numbers in that letter.
@@ -46,6 +46,20 @@ ENGAGEMENT LETTER
 PITCH
 [paste 01-fit/pitch.md]
 ```
+
+**How the two compared** · [GPT-6](01-fit/ai-replies/3-cold-review.md#gpt-6) · [Claude](01-fit/ai-replies/3-cold-review.md#claude)
+
+| | GPT-6 | Claude |
+|---|---|---|
+| Weakest point it led with | Success measures not defined; it read "request to committee pack" as a change of clock | Nothing links the four checks to 5 days: the returns are counted but never timed |
+| On the checks | Asks for misses and false alarms per check, data provenance, and Northline's permission for Screen | Two of the four checks may be out of reach (Screen, related party); a zero on two isn't the zero Dana pays for |
+| On time and ownership | Nine weeks is ambitious; narrow the slice, name the analysts, show a four-page handover | Harbor's board comes before the back-test can finish, so Harbor runs in shadow mode; Sam's analysts run files from file three |
+| Sign-offs it found | Restated the roles (Elena, Priya, committee, Sam), and added Priya confirming the entity and attesting the related-party disclosure | Two flaws in the sketch: the system calls a file clean, which Elena should sign, and closes its own gap list, which Priya should sign |
+| Verdict | No, not yet | No, but would fund the back-test given a timing breakdown and the slice volume |
+
+- **Claude found the gap that matters most:** the pitch never shows that fixing returns can take the median from 11 days to 5. If rework accounts for fewer than six of the 11 days, the checks alone can't hit the bar. A timing breakdown of last quarter's files becomes the first data request.
+- **Claude read the sketch; GPT-6 read the roles.** Claude named two boxes where the system makes a call a person should sign. GPT-6 mostly restated who signs what, but added the one measure the pitch lacks: misses and false alarms for each check.
+- **Both said no, for the reasons Dana gave:** slice, access and owner. GPT-6's clock point came from not seeing `marlow/desk-sample.md`, which defines the 11 days as request to committee pack. Both read only the letter and the pitch, so agreeing on the same thin evidence isn't independent confirmation.
 
 ---
 
