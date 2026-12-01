@@ -6,7 +6,7 @@ Marlow, commercial onboarding. Your first meeting with the sponsor.
 
 ## 1. The problem or the use case
 
-Marlow's commercial onboarding desk takes a median 11 days to get a credit file to committee, and compliance sends each file back 2.3 times. The returns have four recurring reasons: a missing source document, a Vault file under the wrong legal entity, an unresolved Screen status, and an undisclosed related-party use of proceeds (marlow/engagement.md, marlow/desk-sample.md). First use case: check each file for those four before it reaches compliance, starting with Harbor & Co (CL-7781). This is not "AI for credit".
+Marlow's commercial onboarding desk takes a median 11 days to get a credit file to committee, and compliance sends each file back 2.3 times. The returns have four recurring reasons: a missing source document, a Vault file under the wrong legal entity, an unresolved Screen status, and an undisclosed related-party use of proceeds (marlow/engagement.md, marlow/desk-sample.md). First use case: check each file for those four before it reaches compliance, starting with Harbor & Co (CL-7781). This is not "AI for credit". Dana pays on these four returns.
 
 ## 2. How the work is done today
 
