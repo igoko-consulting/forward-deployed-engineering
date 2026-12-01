@@ -14,6 +14,7 @@ Priya, the relationship manager, builds each file from five systems: Atlas (lega
 
 ## 3. A rough system sketch
 
+```mermaid
 flowchart TD
     A([New credit file on the desk]) --> B[Read the file: Atlas entity, Vault folders, Screen status, Ledger facility]
     B --> C{Any of the four return reasons?}
@@ -29,17 +30,18 @@ flowchart TD
     classDef person fill:#fdebd9,stroke:#d9480f,color:#111
     class B,C,D,F system
     class E,G,H,I,J person
+```
 
 ## 4. How we will know it works
 
-Median cycle time, request to committee pack, on 15 consecutive live files: 5 days or under, against 11 today. Compliance returns for the four reasons on those files: zero, on the checks the pilot may run. Before any live file, run the four checks on the 30 returned files in the desk sample and count how many known reasons it catches, labelled by compliance, not by us
+Median cycle time, request to committee pack, on 15 consecutive live files: 5 days or under, against 11 today. Compliance returns for the four reasons on those files: zero, on the checks the pilot may run. Before any live file, run the four checks on the 30 returned files in the desk sample and count how many known reasons it catches, labelled by compliance, not by us.
 
 ## 5. What we don't know yet
 
-1, Which slice of the desk the pilot covers, and whether 15 consecutive files can close before 18 December.
-2, Where in the desk each return starts: who files to Vault, and why nine different RMs file under the wrong entity.
-3, Which record shows a related-party use of proceeds, and whether the pilot may read it.
-4, What the pilot may check in Screen, a system Northline runs and Marlow doesn't own.
+1. Which slice of the desk the pilot covers, and whether 15 consecutive files can close before 18 December.
+2. Where in the desk each return starts: who files to Vault, and why nine different RMs file under the wrong entity.
+3. Which record shows a related-party use of proceeds, and whether the pilot may read it.
+4. What the pilot may check in Screen, a system Northline runs and Marlow doesn't own.
 
 ## 6. The ask
 
