@@ -26,6 +26,8 @@ Claude Code, in a new session in this repo, so Dana starts without the files rea
 Read personas/dana.md and play that person. I am the embedded engineer. I will interview you for about five minutes.
 ```
 
+**Transcript** · [01-fit/ai-replies/2-dana-interview.md](01-fit/ai-replies/2-dana-interview.md). Run in the same session as step 1, not a new one; Dana's card says earlier files don't count.
+
 ### 3. Review the pitch cold
 
 GPT-6, then Claude. _Draft, for approval before it runs._
