@@ -10,7 +10,7 @@
 
 | # | Deliverable | Module | Status | File |
 |---|---|---|---|---|
-| 1 | **Fit test and day-one pitch** (two clients scored, Marlow's first plan) | M1 | ⏳ | [`01-fit/fit-test.md`](01-fit/fit-test.md) · [`01-fit/pitch.md`](01-fit/pitch.md) |
+| 1 | **Fit test and day-one pitch** (two clients scored, Marlow's first plan) | M1 | ✅ | [`01-fit/fit-test.md`](01-fit/fit-test.md) · [`01-fit/pitch.md`](01-fit/pitch.md) |
 | 2 | **Workflow decomposition** (process map, marks, success agreement) | M2 | ⏳ | [`02-workflow/decomposition.md`](02-workflow/decomposition.md) |
 | 3 | **Access boundary** (systems, access and approvals, data still to get) | M3 | ⏳ | [`03-access/access-boundary.md`](03-access/access-boundary.md) |
 | 4 | **Proof of concept** (one step run on Marlow's files, the draft, the trace) | M4 | ⏳ | [`04-build/proof-of-concept.md`](04-build/proof-of-concept.md) |
@@ -19,11 +19,11 @@
 
 ## The engagement in one sentence
 
-_Written after Module 1, then kept current._
+Catch Marlow's four recurring compliance returns before a credit file reaches compliance, so the desk's median falls from 11 days to 5, with a named person signing every decision and Sam's team running it after 18 December.
 
 ## How the plan changed
 
-Each module tests the plan before it. The day-one pitch stays as written, so this table records what changed and why.
+Each module tests the plan before it. The day-one pitch stays as written, so this table records what changed and why. Module 1 set the baseline: proceed with Marlow, decline Halden Health, and start with a check for the four return reasons ([fit test](01-fit/fit-test.md) · [pitch](01-fit/pitch.md) · [notes](01-fit/NOTES.md)).
 
 | Module | What changed | Why | Evidence |
 |---|---|---|---|
