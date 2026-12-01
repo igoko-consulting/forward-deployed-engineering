@@ -27,6 +27,7 @@ Each module tests the plan before it. The day-one pitch stays as written, so thi
 
 | Module | What changed | Why | Evidence |
 |---|---|---|---|
+| 1 | The system never calls a file clean or closes its own gap list: it reports "no blockers found on the checks it may run", Elena signs that Screen and the related party are clear, and Priya signs the gap list closed. A timing breakdown of the 11 days becomes the first data request. The back-test counts misses and false alarms for each check, not just catches | Both models, as a sceptical head of commercial banking, said no. Claude showed the pitch never links fixing returns to 5 days (under six days of rework, the checks alone can't reach the bar) and named two places in the sketch where the system decides; GPT-6 asked for misses and false alarms per check | [Cold review](01-fit/ai-replies/3-cold-review.md) · [Comparison](PROMPTS.md#3-review-the-pitch-cold) |
 
 ## The case
 
