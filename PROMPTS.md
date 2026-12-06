@@ -18,6 +18,8 @@ Claude Code, in this repo.
 Read marlow/engagement.md, marlow/cast.md, marlow/desk-sample.md and marlow/company-priorities.md. Give me a four-line TL;DR of Marlow: what they want, the result they will pay for, who owns it after we leave, and the dates.
 ```
 
+**Reply** · [01-fit/ai-replies/1-tldr.md](01-fit/ai-replies/1-tldr.md)
+
 ### 2. Interview the sponsor
 
 Claude Code, in a new session in this repo, so Dana starts without the files read in step 1.
