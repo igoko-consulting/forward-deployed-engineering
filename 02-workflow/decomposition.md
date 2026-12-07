@@ -56,7 +56,7 @@ My sketch read only the four systems, so it missed the request email, the only r
 | 11 Look for the subsidiary pack | Automate | Code: vault.lookup by document type |
 | 12 Ask Marcus for the subsidiary pack | Human | Anything sent to the client cannot be unsent |
 | 13 Start the memo from last year's file | Delete | It carries stale text into the draft |
-| 13b Check the file against policy and write every blocker to staging (new) | Automate | Code plus AI agent: a smaller cut than drafting the whole memo; memo.draft writes to staging only |
+| 13b Check the file against policy and write every blocker to staging (new) | Automate | Code: fixed rules on fields the read tools return and the two facts Priya records; a smaller cut than drafting the whole memo; memo.draft writes to staging only |
 | 14 Give or withhold a committee slot | Human | Dana's decision |
 | 15 Sign the memo for committee | Human | Policy line 4; Priya also signs the gap list closed |
 | 16 Review, return or clear Screen | Human | Elena, in Northline, outside the pilot tools on purpose; she signs Screen and the related party clear |
