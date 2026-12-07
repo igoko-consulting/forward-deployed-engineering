@@ -163,3 +163,13 @@ DECOMPOSITION
 - **Both found the same hole:** the related-party check rests on an email no pilot tool reads. The agreement already said so, but naming a gap doesn't close it. Step 1's Automate mark contradicts the build, so a person has to supply the payee before the check runs.
 - **Claude was sharper on the test:** it found the missing set-level pass rule, where 29 good files in 30 could pass, and named the cases the set must hold. GPT-6 only called the sample small. The returns sample holds 5 related-party and 6 Screen files (`marlow/desk-sample.md`), so a minimum per reason has a ceiling.
 - **One point conflicts with the record:** `marlow/tools.md` says "The service account is accountable for what the draft contains". Claude's point still stands in substance: a person has to own the list once it is relied on, which is Priya's sign-off from the Module 1 review. Neither reviewer saw `tools.md` or `desk-sample.md`, so their agreement rests on the same two extracts.
+
+### 6. Confirm the review changes with Elena
+
+Claude Code, in this repo, after the cold review, to confirm the pass rule and golden set the reviews added to the success agreement.
+
+```text
+Read personas/elena.md and play that person. I am the embedded engineer. We are agreeing the Module 2 success agreement.
+```
+
+**Transcript** · [02-workflow/ai-replies/6-elena-follow-up.md](02-workflow/ai-replies/6-elena-follow-up.md). Run in the same session as the rest of Module 2; Elena's card says earlier files don't count.
