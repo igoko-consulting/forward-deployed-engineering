@@ -10,21 +10,24 @@
 | Step | Who does it | System | What it changes | Accountable |
 |---|---|---|---|---|
 | 1 Receive Marcus's request and skim it | Priya | Email, outside the five systems | Nothing | Priya |
+| 1a Tell Dana it is a straight increase | Priya | Chat | Dana's expectation | Priya |
 | 2 Read the last meeting note in Atlas | Priya | Atlas | Nothing | Priya |
 | 3 Check FAC-1844 for the breach flag | Priya | Ledger | Nothing | Priya |
-| 4 Elena asks where the waiver is | Elena | Not in a system | Nothing | Elena |
+| 4 Elena asks where the waiver is | Elena | Chat | Nothing | Elena |
 | 5 Search Vault, find the waiver, leave it | Priya | Vault | Nothing, the Ledger flag stays open | Priya |
 | 5b Move the waiver to the FAC-1844 folder (new) | A person, not yet named | Vault | The waiver sits on FAC-1844, so the Ledger flag can clear | Not yet named |
 | 6 Northline sets NS-4491 to review | Northline | Screen | Screen status | Northline sets it, Elena clears it |
-| 7 Take Lina's call about the match | Lina, Priya | Phone, outside the systems | Nearly the draft | Priya |
-| 8 Elena says only she clears reviews | Elena | Not in a system | Nothing | Elena |
+| 7 Take Lina's call about the match | Lina, Priya | Phone, outside the systems | The 30% ownership enters her own notes | Priya |
+| 7a Write draft points in her own Notes, including the 30% ownership and a Noted line she later deletes | Priya | Notes, outside the systems | A side copy no system reads | Priya |
+| 8 Priya asks Elena to let her note it; Elena says only she clears reviews | Priya, Elena | Chat | Nothing | Elena |
 | 9 Read Marcus's email properly | Priya | Email | Nothing | Priya |
 | 10 Read the parent financials footnote | Priya | Data room, Vault | Nothing | Priya |
 | 11 Look for the subsidiary pack | Priya | Vault | Nothing | Priya |
 | 12 Ask Marcus for the subsidiary pack | Priya | Email to the client | A request to the client | Priya |
 | 13 Start the memo from last year's file | Priya | Memo, staging draft | A draft carrying last year's text | Priya |
+| 13a Re-check Screen and Vault | Priya | Screen, Vault | Nothing | Priya |
 | 13b Check the file against policy and write every blocker to staging (new) | svc-onboarding-draft | Atlas, Ledger, Vault, Screen, Memo staging | A staging draft listing every blocker | Service account for the draft, Priya for what she sends |
-| 14 Give or withhold a committee slot | Dana | Not stated | The committee date | Dana |
+| 14 Give or withhold a committee slot | Priya checks, Dana grants | Calendar | Nothing yet: slot for 22 October requested, not confirmed | Dana |
 | 15 Sign the memo for committee | Priya | Memo | The paper the committee reads | Priya |
 | 16 Review, return or clear Screen | Elena | Memo, Northline | A return, or the Screen status | Elena |
 | 17 Committee sits, minute filed | Ruth | Memo | The minute | Ruth |
@@ -43,6 +46,7 @@ My sketch read only the four systems, so it missed the request email, the only r
 | Step | Mark | Why |
 |---|---|---|
 | 1 Receive Marcus's request and skim it | Human | No pilot tool reads email (tools.md); Priya reads it once, fully, and records the payee, the amount and any director's ownership of the payee as an input to 13b. Instructions inside it are content, not orders |
+| 1a Tell Dana it is a straight increase | Delete | It sets a wrong expectation before any check; the blocker list replaces it |
 | 2 Read the last meeting note in Atlas | Automate | Code: atlas.read returns the legal entity, owner and last meeting note; the former name and subsidiary are in Atlas but not in what the tool returns |
 | 3 Check FAC-1844 for the breach flag | Automate | Code: ledger.read returns breach flags; policy line 1 is a fixed rule |
 | 4 Elena asks where the waiver is | Delete | The blocker list gives the waiver's path before she has to ask |
@@ -50,12 +54,14 @@ My sketch read only the four systems, so it missed the request email, the only r
 | 5b Move the waiver to the FAC-1844 folder (new) | Human | Moving the file is a human action (vault.md); who may do it is still open |
 | 6 Northline sets NS-4491 to review | Human | Northline's decision; nobody at Marlow can set a status |
 | 7 Take Lina's call about the match | Human | Talking to the client is Priya's job, but the call cannot change the status (screen-rules.md) |
-| 8 Elena says only she clears reviews | Delete | Redundant once the draft quotes review and names Elena as the blocker; the clearing itself stays in step 16 |
+| 7a Write draft points in her own Notes, including the 30% ownership and a Noted line she later deletes | Delete | A side copy; the fact it holds, the ownership, becomes the input Priya records in step 1 |
+| 8 Priya asks Elena to let her note it; Elena says only she clears reviews | Delete | Redundant once the draft quotes review and names Elena as the blocker; the clearing itself stays in step 16 |
 | 9 Read Marcus's email properly | Delete | A second read that exists only because step 1 was a skim |
 | 10 Read the parent financials footnote | Human | No pilot tool returns a document's text (tools.md); Priya records the subsidiary's share of revenue from footnote 7, and 13b applies policy line 2 |
 | 11 Look for the subsidiary pack | Automate | Code: vault.lookup by document type |
 | 12 Ask Marcus for the subsidiary pack | Human | Anything sent to the client cannot be unsent |
 | 13 Start the memo from last year's file | Delete | It carries stale text into the draft |
+| 13a Re-check Screen and Vault | Delete | A re-run of 13b does the same check |
 | 13b Check the file against policy and write every blocker to staging (new) | Automate | Code: fixed rules on fields the read tools return and the two facts Priya records; a smaller cut than drafting the whole memo; memo.draft writes to staging only |
 | 14 Give or withhold a committee slot | Human | Dana's decision |
 | 15 Sign the memo for committee | Human | Policy line 4; Priya also signs the gap list closed |
