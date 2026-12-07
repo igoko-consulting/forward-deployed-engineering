@@ -95,6 +95,8 @@ Using my notes, what Priya told me in this conversation, and the records, write 
 3. What my sketch missed: compare the sketch in 01-fit/pitch.md with your table, and list the steps it left out or gave to the system that a person does by hand. If 01-fit/pitch.md is still blank, skip this part.
 ```
 
+**Reply** · [02-workflow/ai-replies/2-rebuild.md](02-workflow/ai-replies/2-rebuild.md)
+
 ### 3. Brief the steps to automate
 
 Claude Code, in the same session.
@@ -104,6 +106,8 @@ Read marlow/desk-sample.md, marlow/tools.md and marlow/cast.md. For each step I 
 
 Steps: [the steps you marked Automate]
 ```
+
+**Reply** · [02-workflow/ai-replies/3-automate-brief.md](02-workflow/ai-replies/3-automate-brief.md)
 
 ### 4. Agree success with Elena
 
