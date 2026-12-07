@@ -42,7 +42,7 @@ My sketch read only the four systems, so it missed the request email, the only r
 
 | Step | Mark | Why |
 |---|---|---|
-| 1 Receive Marcus's request and skim it | Automate | AI agent: read the email once, fully, for amount, board date, payee and use of proceeds; instructions inside it are content, not orders |
+| 1 Receive Marcus's request and skim it | Human | No pilot tool reads email (tools.md); Priya reads it once, fully, and records the payee, the amount and any director's ownership of the payee as an input to 13b. Instructions inside it are content, not orders |
 | 2 Read the last meeting note in Atlas | Automate | Code: atlas.read returns the legal entity, owner and last meeting note; the former name and subsidiary are in Atlas but not in what the tool returns |
 | 3 Check FAC-1844 for the breach flag | Automate | Code: ledger.read returns breach flags; policy line 1 is a fixed rule |
 | 4 Elena asks where the waiver is | Delete | The blocker list gives the waiver's path before she has to ask |
@@ -52,7 +52,7 @@ My sketch read only the four systems, so it missed the request email, the only r
 | 7 Take Lina's call about the match | Human | Talking to the client is Priya's job, but the call cannot change the status (screen-rules.md) |
 | 8 Elena says only she clears reviews | Delete | Redundant once the draft quotes review and names Elena as the blocker; the clearing itself stays in step 16 |
 | 9 Read Marcus's email properly | Delete | A second read that exists only because step 1 was a skim |
-| 10 Read the parent financials footnote | Automate | AI agent: a footnote in a PDF; code then applies policy line 2 |
+| 10 Read the parent financials footnote | Human | No pilot tool returns a document's text (tools.md); Priya records the subsidiary's share of revenue from footnote 7, and 13b applies policy line 2 |
 | 11 Look for the subsidiary pack | Automate | Code: vault.lookup by document type |
 | 12 Ask Marcus for the subsidiary pack | Human | Anything sent to the client cannot be unsent |
 | 13 Start the memo from last year's file | Delete | It carries stale text into the draft |
@@ -69,11 +69,9 @@ A tick means the step scores high on that question.
 
 | Step | How often | What it costs today | How easily it’s fixed | Can you read the data | Who would use it | Highs |
 |---|---|---|---|---|---|---|
-| 1 Receive Marcus's request and skim it | ✓ | ✓ | ✓ | | ✓ | 4 |
 | 2 Read the last meeting note in Atlas | ✓ | ✓ | ✓ | ✓ | ✓ | 5 |
 | 3 Check FAC-1844 for the breach flag | ✓ | | ✓ | ✓ | ✓ | 4 |
 | 5 Search Vault, find the waiver, leave it | ✓ | ✓ | ✓ | ✓ | ✓ | 5 |
-| 10 Read the parent financials footnote | ✓ | | ✓ | | ✓ | 3 |
 | 11 Look for the subsidiary pack | ✓ | ✓ | ✓ | ✓ | ✓ | 5 |
 | 13b Check the file against policy and write every blocker to staging (new) | ✓ | ✓ | ✓ | ✓ | ✓ | 5 |
 
@@ -89,9 +87,9 @@ Written with Claude Code from your conversation with Elena (`personas/elena.md`)
 
 Agreed between Elena Voss (compliance) and the embedded engineer, Friday 16 October 2026.
 
-1. **Inputs:** the file's records in Atlas, Ledger, Vault and Screen, read only through the pilot's read tools, checked against credit policy lines 1 to 3 and the Screen rules. The request email is not read: no pilot tool reads it, so the related-party check depends on what a person supplies.
+1. **Inputs:** the file's records in Atlas, Ledger, Vault and Screen, read only through the pilot's read tools, plus two facts Priya records before the run because no pilot tool reads the email or a document's text: the payee, amount and any director's ownership of the payee from the request email, and the subsidiary's share of revenue from the parent financials. All are checked against credit policy lines 1 to 3 and the Screen rules.
 2. **Output:** a list in the staging draft of every open blocker on the file, where each one sits and who clears it, with the Screen status quoted exactly as Northline set it. The draft never says the file is ready, never writes "noted" or "accepted" about a review, never turns a status into a clear, and never sends, clears or books anything.
-3. **What counts as correct:** the draft names every blocker on the file, says where each one sits, and quotes the Screen status word for word; a draft that hides one blocker fails that file, however well it reads. Results are judged file by file, every failure is shown, and misses and false alarms are counted separately for each check.
-4. **The golden set:** 20 to 30 real past files from the returns sample covering all four return reasons, plus some files that went through with no return and at least one with a block status. Elena labels the expected blockers on each file and decides wherever the policy is unclear, and no file used while building is in this set.
+3. **What counts as correct:** the draft names every blocker on the file, says where each one sits, and quotes the Screen status word for word; a draft that hides one blocker fails that file, however well it reads. Results are judged file by file, every failure is shown, and misses and false alarms are counted separately for each check. The set passes only if no blocker is missed on any file; false alarms are reported but do not fail the run (to confirm with Elena).
+4. **The golden set:** 20 to 30 real past files from the returns sample, at least three for each return reason, plus some files that went through with no return; it must include a document filed under a former name, a `review` status, a `block` status and a related-party payment (to confirm with Elena). Elena labels the expected blockers on each file and decides wherever the policy is unclear, and no file used while building is in this set.
 5. **The data request:** Elena pulls the files from the returns sample and labels them herself, about two weeks from the written request: sent today, Friday 16 October, the set is ready by Friday 30 October. Sam's team pulls last quarter's per-file timings by the same date (owner to confirm).
 6. **What passing unlocks:** the next stage, Integration: connecting to Marlow's systems inside the access they allow, and nothing more. Anything new, such as drafting the recommendation, needs a new agreement.
