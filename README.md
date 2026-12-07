@@ -11,7 +11,7 @@
 | # | Deliverable | Module | Status | File |
 |---|---|---|---|---|
 | 1 | **Fit test and day-one pitch** (two clients scored, Marlow's first plan) | M1 | ✅ | [`01-fit/fit-test.md`](01-fit/fit-test.md) · [`01-fit/pitch.md`](01-fit/pitch.md) |
-| 2 | **Workflow decomposition** (process map, marks, success agreement) | M2 | ⏳ | [`02-workflow/decomposition.md`](02-workflow/decomposition.md) |
+| 2 | **Workflow decomposition** (process map, marks, success agreement) | M2 | ✅ | [`02-workflow/decomposition.md`](02-workflow/decomposition.md) |
 | 3 | **Access boundary** (systems, access and approvals, data still to get) | M3 | ⏳ | [`03-access/access-boundary.md`](03-access/access-boundary.md) |
 | 4 | **Proof of concept** (one step run on Marlow's files, the draft, the trace) | M4 | ⏳ | [`04-build/proof-of-concept.md`](04-build/proof-of-concept.md) |
 | 5 | **Rollout ladder** (starting stage, what moves it on, the plan for a wrong draft) | M5 | ⏳ | [`05-rollout/rollout-ladder.md`](05-rollout/rollout-ladder.md) |
@@ -28,6 +28,7 @@ Each module tests the plan before it. The day-one pitch stays as written, so thi
 | Module | What changed | Why | Evidence |
 |---|---|---|---|
 | 1 | The system never calls a file clean or closes its own gap list: it reports "no blockers found on the checks it may run", Elena signs that Screen and the related party are clear, and Priya signs the gap list closed. A timing breakdown of the 11 days becomes the first data request. The back-test counts misses and false alarms for each check, not just catches | Both models, as a sceptical head of commercial banking, said no. Claude showed the pitch never links fixing returns to 5 days (under six days of rework, the checks alone can't reach the bar) and named two places in the sketch where the system decides; GPT-6 asked for misses and false alarms per check | [Cold review](01-fit/ai-replies/3-cold-review.md) · [Comparison](PROMPTS.md#3-review-the-pitch-cold) |
+| 2 | The first build is the blocker check, in code alone: it lists every open blocker, where it sits and who clears it, in the staging draft. Priya now records the two facts no pilot tool can read: the payee, amount and any director's ownership from the request email, and the subsidiary's share from the financials. The back-test becomes Elena's golden set: 20 to 30 past files she labels, with files that had no return, at least three per return reason and the hard cases, passing only with no missed blocker on any file. Per-file timings from Sam's team join the data request | Discovery showed Harbor carries all four return reasons at once, and that only the request email names who the money pays. `marlow/tools.md` has no tool that reads email or a document's text. Both models, as a head of compliance, found the related-party check could not see its evidence; Claude found no set-level pass rule, so 29 good files in 30 could pass | [Decomposition](02-workflow/decomposition.md) · [Cold review](02-workflow/ai-replies/5-cold-review.md) · [Comparison](PROMPTS.md#5-review-the-decomposition-cold) |
 
 ## The case
 
@@ -50,7 +51,9 @@ forward-deployed-engineering/
 │   ├── NOTES.md             ← M1 notes and takeaways
 │   └── ai-replies/          ← interview and review replies, word for word
 ├── 02-workflow/
-│   └── decomposition.md     ← M2: process map, marks, success agreement ★ Deliverable 2
+│   ├── decomposition.md     ← M2: process map, marks, success agreement ★ Deliverable 2
+│   ├── NOTES.md             ← M2 notes and takeaways
+│   └── ai-replies/          ← interviews, lab replies and reviews, word for word
 ├── 03-access/
 │   └── access-boundary.md   ← M3: system design for Marlow        ★ Deliverable 3
 ├── 04-build/
