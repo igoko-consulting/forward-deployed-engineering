@@ -126,7 +126,7 @@ Stop playing Elena. Using our conversation, write a one-page success agreement f
 
 ### 5. Review the decomposition cold
 
-GPT-6, then Claude. _Draft, for approval before it runs._
+GPT-6 (Temporary Chat), then Claude Opus 5.5 (incognito chat), with the policy extracts and the decomposition pasted in. Approved 7 December 2026, to run once the decomposition is saved.
 
 ```text
 You are head of compliance at a regional bank. An engineer embedded by an AI vendor has mapped how your commercial onboarding desk builds a credit file, marked which steps a system could take on, and written a success agreement with your compliance reviewer for the first step they will build. The policy extracts it rests on come first.
