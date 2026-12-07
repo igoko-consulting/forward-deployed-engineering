@@ -67,7 +67,15 @@ My sketch read only the four systems, so it missed the request email, the only r
 
 A tick means the step scores high on that question.
 
-_____
+| Step | How often | What it costs today | How easily it’s fixed | Can you read the data | Who would use it | Highs |
+|---|---|---|---|---|---|---|
+| 1 Receive Marcus's request and skim it | ✓ | ✓ | ✓ | | ✓ | 4 |
+| 2 Read the last meeting note in Atlas | ✓ | ✓ | ✓ | ✓ | ✓ | 5 |
+| 3 Check FAC-1844 for the breach flag | ✓ | | ✓ | ✓ | ✓ | 4 |
+| 5 Search Vault, find the waiver, leave it | ✓ | ✓ | ✓ | ✓ | ✓ | 5 |
+| 10 Read the parent financials footnote | ✓ | | ✓ | | ✓ | 3 |
+| 11 Look for the subsidiary pack | ✓ | ✓ | ✓ | ✓ | ✓ | 5 |
+| 13b Check the file against policy and write every blocker to staging (new) | ✓ | ✓ | ✓ | ✓ | ✓ | 5 |
 
 ## The step to build first
 
