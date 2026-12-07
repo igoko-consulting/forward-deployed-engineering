@@ -75,6 +75,8 @@ Claude Code, in this repo, after watching the recording.
 Read personas/priya.md and play that person. I am the embedded engineer. I will ask you follow-up questions about how you worked the Harbor file.
 ```
 
+**Transcript** · [02-workflow/ai-replies/1-priya-interview.md](02-workflow/ai-replies/1-priya-interview.md). Run in the same session as the Module 2 prep, not a new one; Priya's card says earlier files don't count.
+
 ### 2. Rebuild the process
 
 Claude Code, in the same session.
@@ -110,6 +112,8 @@ Claude Code, in a new session in this repo, so Elena hasn't seen Priya's file.
 ```text
 Read personas/elena.md and play that person. I am the embedded engineer. We are agreeing the Module 2 success agreement.
 ```
+
+**Transcript** · [02-workflow/ai-replies/4-elena-interview.md](02-workflow/ai-replies/4-elena-interview.md). Run in the same session as the Priya interview, not a new one; Elena's card says earlier files don't count, and she named none of Harbor's blockers.
 
 Then, in the same session:
 
