@@ -134,7 +134,7 @@ Stop playing Elena. Using our conversation, write a one-page success agreement f
 
 ### 5. Review the decomposition cold
 
-GPT-6 (Temporary Chat), then Claude Opus 5.5 (incognito chat), with the policy extracts and the decomposition pasted in. Approved 7 December 2026, to run once the decomposition is saved.
+GPT-6 (Temporary Chat), then Claude Opus 5.5 (incognito chat), 7 December 2026, with both policy extracts and the decomposition pasted in.
 
 ```text
 You are head of compliance at a regional bank. An engineer embedded by an AI vendor has mapped how your commercial onboarding desk builds a credit file, marked which steps a system could take on, and written a success agreement with your compliance reviewer for the first step they will build. The policy extracts it rests on come first.
@@ -150,3 +150,16 @@ POLICY EXTRACTS
 DECOMPOSITION
 [paste 02-workflow/decomposition.md]
 ```
+
+**How the two compared** · [GPT-6](02-workflow/ai-replies/5-cold-review.md#gpt-6) · [Claude](02-workflow/ai-replies/5-cold-review.md#claude)
+
+| | GPT-6 | Claude |
+|---|---|---|
+| Automate steps it would keep with a person | Step 1 (Priya owns the payee), step 10 (the 20% call is a judgement), 13b (the system never declares completeness) | Step 1, because no pilot tool reads the email; 13b, because a service account "can't be accountable"; step 10 as a close call; and 5b still has no named person |
+| Would it catch a hidden blocker | Partially: 20 to 30 files is small, and the related-party check can't be tested without the email | On one file yes, across the set no: no set-level pass rule, two or three files per reason, and no former-name waiver or `review` case required |
+| The one change | Close the related-party evidence gap: bring the email into scope with a source for ownership, or have Priya supply it before the run | A set-level pass rule of zero missed blockers, false alarms reported but not failing, a minimum per reason, and required related-party, former-name and `review` cases |
+| Verdict | Approve the staging-draft idea, but not development against this agreement | Would sign only a pass rule that puts catching every blocker first |
+
+- **Both found the same hole:** the related-party check rests on an email no pilot tool reads. The agreement already said so, but naming a gap doesn't close it. Step 1's Automate mark contradicts the build, so a person has to supply the payee before the check runs.
+- **Claude was sharper on the test:** it found the missing set-level pass rule, where 29 good files in 30 could pass, and named the cases the set must hold. GPT-6 only called the sample small. The returns sample holds 5 related-party and 6 Screen files (`marlow/desk-sample.md`), so a minimum per reason has a ceiling.
+- **One point conflicts with the record:** `marlow/tools.md` says "The service account is accountable for what the draft contains". Claude's point still stands in substance: a person has to own the list once it is relied on, which is Priya's sign-off from the Module 1 review. Neither reviewer saw `tools.md` or `desk-sample.md`, so their agreement rests on the same two extracts.
