@@ -178,11 +178,81 @@ Read personas/elena.md and play that person. I am the embedded engineer. We are 
 
 ## Module 3 · Access boundary
 
-### 1. Walk through the lab
+The Lab Guide's prompts replace the steps in `03-access/LAB.md`, so `LAB.md`'s walkthrough, an AI type for each Automate step and then the four questions, did not run as written. Each block's type is in the architecture, and the four questions, tools, egress, off switch and signers were written into the boundary in class.
 
-_To log after class: the `03-access/LAB.md` paste and the walkthrough transcript._
+### 1. Find who holds each system
 
-### 2. Review the access boundary cold
+Claude Code, in this repo, at the start of Lab 1.
+
+```text
+These steps replace the steps in 03-access/LAB.md. Read marlow/README.md, marlow/cast.md and the files in marlow/systems/. For each of the five systems, tell me who holds it on the Marlow side, quoting the file, and what the system holds. Do not tell me what it adds to my design.
+```
+
+**Reply** · [03-access/ai-replies/1-who-holds-what.md](03-access/ai-replies/1-who-holds-what.md). The map's last two columns came from options I asked for afterwards, in the same file.
+
+### 2. Propose the architecture
+
+Claude Code, in the same session, Lab 2 step 02.
+
+```text
+These steps replace the steps in 03-access/LAB.md. Read 02-workflow/decomposition.md, marlow/systems/ and marlow/tools.md. Turn the process map in 02-workflow/decomposition.md into a proposed system architecture. Make one block for each step marked Automate, and say which process-map step it comes from. For each block give its input, its one job, its output, its type (deterministic, workflow with a model step, or agentic) and the client system it touches. Mark where a person decides. Use only the five tools in marlow/tools.md. Then draw the architecture as a Mermaid diagram. Follow every rule:
+1. The first line is exactly: flowchart LR
+2. One node for each client system, each input that is not a system, each block, one audit log, and each step where a person decides. Give every node a short id: L, A, V, S, M for the systems, R for the request email, B1, B2 and so on for blocks, LOG for the audit log, P1, P2 and so on for people.
+3. Every node is a plain rectangle written as id[label]. No other shapes, no subgraphs, no styles or classDef, no comments, no HTML, no line breaks inside a label.
+4. Every label is 7 words or fewer, with no brackets inside it or quotation marks. A system label says the system and who holds it, for example: Vault, filed by Priya Shah. A block label is the block's name, then code or AI to show whether it calls a model, for example: Check the documents, code. Its input and output stay in the list of blocks, not in the diagram. The audit log is: LOG[Audit log of every tool call]. A person label says who decides and what, for example: Priya reviews, signs and sends.
+5. Every arrow has a label of 5 words or fewer naming the data that moves. An arrow from a client system into a block starts with the tool it uses, for example: V -->|vault.lookup: folder paths| B3. The one write into Memo is a thick arrow, for example: B6 ==>|memo.draft: staging draft| M. Draw one dotted arrow into LOG, from the block that writes: B6 -.->|all tool calls| LOG. Otherwise use a dotted arrow only for a return or a step outside the system. Leave out arrows that only pass an id, such as client id or facility id.
+6. Write the arrows in the order the data flows: from each system or input into its first block, then block to block, then to the person steps.
+Put the Mermaid code in one code block.
+
+Here is who I found holds each system in Lab 1:
+[one line per system from Lab 1: who holds it, what I would ask them for, and the data it gives the design]
+Show the person who holds each system next to it in the diagram.
+```
+
+**Reply** · [03-access/ai-replies/2-proposed-architecture.md](03-access/ai-replies/2-proposed-architecture.md), with the full paste. Before using it I asked for improvements and applied four of the five.
+
+### 3. Check it against the rubric
+
+Claude Code, in the same session, Lab 2 step 03.
+
+````text
+These steps replace the steps in 03-access/LAB.md. Here is a proposed system architecture:
+
+[the proposed architecture]
+
+Here is its diagram:
+
+```mermaid
+[the Mermaid code]
+```
+
+Answer each check below with Yes or No and one line of reason that quotes the architecture. Say where you are unsure.
+
+1. Includes all five systems: Ledger, Atlas, Vault, Screen and Memo
+2. Checks for missing source documents
+3. Spots a Vault file under the wrong legal entity
+4. Shows the Screen result exactly as it is, and leaves clearing it to Elena
+5. Flags money going to a company owned by someone at Harbor, so a person can check it
+6. Lists every blocker with the file it came from
+7. Every step I marked Automate has a block with one job, an input, an output and a type
+8. Every arrow is labelled with the data that moves
+9. Uses plain code where a fixed rule works, and AI only where reading or judgment is needed
+10. A person decides where an action is hard to undo or belongs to someone else
+11. Shows who holds each system
+12. Reads the systems only through the five pilot tools in marlow/tools.md, and writes only a staging draft
+13. Treats the request email and client documents as untrusted input
+14. Names data the tools can't reach, and who to ask for it
+````
+
+**Reply** · [03-access/ai-replies/3-rubric-check.md](03-access/ai-replies/3-rubric-check.md). All 14 passed, and one source was wrong: Lina's 30% ownership came from her call, not the email.
+
+### 4. Refine it
+
+_The Lab Guide's step 04 prompt was not run._ Claude Code wrote my notes for "What needs to change" and returned the refined Mermaid from them in one reply.
+
+**Reply** · [03-access/ai-replies/4-refine.md](03-access/ai-replies/4-refine.md)
+
+### 5. Review the access boundary cold
 
 GPT-6 (Temporary Chat), then Claude Opus 5.5 (incognito chat), with the tool list, the cast, the letter and the access boundary pasted in. Approved 8 December 2026, to run once the boundary is saved.
 

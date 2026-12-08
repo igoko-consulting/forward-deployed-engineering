@@ -56,7 +56,8 @@ forward-deployed-engineering/
 │   ├── NOTES.md             ← M2 notes and takeaways
 │   └── ai-replies/          ← interviews, lab replies and reviews, word for word
 ├── 03-access/
-│   └── access-boundary.md   ← M3: system design for Marlow        ★ Deliverable 3
+│   ├── access-boundary.md   ← M3: the boundary and the architecture ★ Deliverable 3
+│   └── ai-replies/          ← lab replies and reviews, word for word
 ├── 04-build/
 │   └── proof-of-concept.md  ← M4: one step run on Marlow's files  ★ Deliverable 4
 ├── 05-rollout/
