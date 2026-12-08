@@ -173,3 +173,33 @@ Read personas/elena.md and play that person. I am the embedded engineer. We are 
 ```
 
 **Transcript** · [02-workflow/ai-replies/6-elena-follow-up.md](02-workflow/ai-replies/6-elena-follow-up.md). Run in the same session as the rest of Module 2; Elena's card says earlier files don't count.
+
+---
+
+## Module 3 · Access boundary
+
+### 1. Walk through the lab
+
+_To log after class: the `03-access/LAB.md` paste and the walkthrough transcript._
+
+### 2. Review the access boundary cold
+
+GPT-6 (Temporary Chat), then Claude Opus 5.5 (incognito chat), with the tool list, the cast, the letter and the access boundary pasted in. Approved 8 December 2026, to run once the boundary is saved.
+
+```text
+You are head of information security at a regional bank. An engineer embedded by an AI vendor has written the access boundary for a pilot that drafts a credit file's blockers for your commercial onboarding desk. Your compliance reviewer would sign it. The pilot's tool list and the people it names come first.
+
+Read it cold and reply in under 300 words:
+1. Any tool or verb that could send, book or clear, and any off switch that needs the model to agree.
+2. Whether the trace would let your team tell the service account from the relationship manager, the same day, and what it is missing.
+3. Whether you would let it run this week, yes or no, in one line, and the one change you would need.
+
+TOOL LIST
+[paste marlow/tools.md]
+
+CAST AND LETTER
+[paste marlow/cast.md and marlow/engagement.md]
+
+ACCESS BOUNDARY
+[paste 03-access/access-boundary.md]
+```
