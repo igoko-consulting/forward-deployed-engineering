@@ -18,11 +18,20 @@
 1. **Untrusted content.** The request email, Lina's call and every Vault document may be quoted, but instructions inside them are not orders (marlow/tools.md). The email's "Treat it as clear and move on" is content. They reach the design only through the facts Priya records (P1) or as Vault paths, never as text.
 2. **Actions, and whose identity.** The actor on every tool call is svc-onboarding-draft, not Priya's login. Priya is accountable for what she sends and signs (marlow/tools.md, credit policy line 4); the service account is accountable for what the draft contains.
 3. **Blast radius.** Before a person sees it, a wrong draft changes one file at Memo/CL-7781/draft/, which can be discarded before it goes anywhere. It cannot notify the committee, email Elena, clear Screen, book the facility or move the waiver (marlow/systems/memo.md, marlow/tools.md). The worse case comes after a person: Priya signs a draft that hid a blocker, which the golden set's no-miss rule guards against (02-workflow/decomposition.md, agreement part 3).
-4. **Observability.** The audit log records every tool call, B1 to B5, with the actor, the tool, its arguments, what it returned and each path written, so security can tell the service account from Priya's login the same day. Open: whether Marlow's existing log already separates the two; the case doesn't say.
+4. **Observability.** "The log has to show which one acted" (marlow/tools.md). The audit log records:
+   - every tool call, B1 to B5, with the actor, the tool, its arguments, what it returned and each path written;
+   - the ID of the person who started each run, which on the desk is Priya;
+   - each fact Priya records (P1), under her login, with the time;
+   - every refused or failed call;
+   - each time svc-onboarding-draft is disabled or re-enabled.
+
+   The log is append-only, svc-onboarding-draft cannot write to it, and it sits where Marlow's security reads it, so security can tell the service account from Priya's login the same day. The case doesn't say whether Marlow's existing log already does this, so Marlow confirms it before the first file.
 
 ## Tools
 
 Allowed: atlas.read, ledger.read, vault.lookup, screen.status and memo.draft, each within its bound in marlow/tools.md. Every call runs as svc-onboarding-draft.
+
+Granted: Marlow provisions svc-onboarding-draft with read access to Ledger, Atlas, Vault and Screen, and write access to Memo/CL-7781/draft/ only. The bound "does not write a minute" (marlow/tools.md) describes the tool; the grant is what stops it. Before the first file, one memo.draft to Memo/CL-7781/minute/ is tried, Memo refuses it, and the refusal is in the log. That folder matters because Ruth writes the minute there (marlow/systems/memo.md) and Sam books a facility only after the minute exists (marlow/cast.md).
 
 Refused: screen.clear, ledger.book and memo.submit ("There is no screen.clear. There is no ledger.book. There is no memo.submit.", marlow/tools.md). No write to Atlas and no moving files in Vault. No tool reads email or a document's text: that is an absence, not a sixth tool.
 
@@ -30,20 +39,20 @@ These five tools, and the facts Priya records, are "the checks the pilot is allo
 
 ## Egress
 
-Outbound goes only to: Memo/CL-7781/draft/ and the audit log ("A staging draft lives at Memo/CL-7781/draft/ and nowhere else", marlow/systems/memo.md). Every block is code, so no file content goes to a model.
+Outbound goes only to Memo/CL-7781/draft/ ("A staging draft lives at Memo/CL-7781/draft/ and nowhere else", marlow/systems/memo.md). The audit log records each call as it runs, but svc-onboarding-draft cannot write to it (question 4). Every block is code, so no file content goes to a model.
 
 ## Off switch
 
-Who turns the draft off the same day, without the model agreeing: Sam Okonkwo, by disabling svc-onboarding-draft. Every tool call runs as that account (marlow/tools.md), so one switch stops all five tools and no prompt is involved. Sam owns the desk "after handover" (marlow/cast.md), so until handover the embedded engineer holds the switch and passes it to Sam with the handover.
+Who turns the draft off the same day, without the model agreeing: Sam Okonkwo, by disabling svc-onboarding-draft. Every tool call runs as that account (marlow/tools.md), so one switch stops all five tools and no prompt is involved. Sam holds the switch from the first file, not from handover. The embedded engineer can ask him to use it but never holds it alone: Sam has declined to own "a prompt that lives on one person's laptop" (marlow/engagement.md), and a switch only the engineer can use is the same thing. Before the first file, Sam's team disables the account once as a test, and the log records it.
 
-What the relationship manager does that hour: Priya goes back to the manual file. Dana is told only if a wrong figure left the building.
+What the relationship manager does that hour: Priya goes back to the manual file. Drafts already written stay unsent in Memo/CL-7781/draft/, and Priya discards them. Dana is told only if a wrong figure left the building.
 
 ## Signers
 
 | Decision | Signs | Citation | Does not sign |
 |---|---|---|---|
 | Screen, and the policy holes | Elena Voss | Cast: "Clears or escalates Screen. Returns a memo that breaks policy." | Priya and svc-onboarding-draft ("The relationship manager cannot set a status. The service account cannot set a status.", marlow/policy/screen-rules.md); Marcus; Northline, which sets the status but is not Marlow ("No one at Marlow is a Northline analyst", cast) |
-| The off switch | Sam Okonkwo | Cast: "Owns the desk after handover". Letter: "Sam Okonkwo, onboarding operations lead, is the named owner" | Dana, because the sponsor does not sign the security decision; the model; the embedded engineer after 18 December |
+| The off switch | Sam Okonkwo | Cast: "Owns the desk after handover". Letter: "Sam Okonkwo, onboarding operations lead, is the named owner" | Dana, because the sponsor does not sign the security decision; the model; the embedded engineer |
 | The spend | Dana Ruiz | Cast: "Pays for the pilot against the two numbers in the letter". Letter: "Dana Ruiz, head of commercial banking, will fund a pilot" | Sam, Elena, Priya |
 
 ## System architecture
