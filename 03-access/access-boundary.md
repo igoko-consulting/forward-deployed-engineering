@@ -21,45 +21,183 @@ Map: my own, 02-workflow/decomposition.md
 
 ### Before: my process map
 
-_____
+| Step | Who does it | System | What it changes | Accountable |
+|---|---|---|---|---|
+| 1 Receive Marcus's request and skim it | Priya | Email, outside the five systems | Nothing | Priya |
+| 1a Tell Dana it is a straight increase | Priya | Chat | Dana's expectation | Priya |
+| 2 Read the last meeting note in Atlas | Priya | Atlas | Nothing | Priya |
+| 3 Check FAC-1844 for the breach flag | Priya | Ledger | Nothing | Priya |
+| 4 Elena asks where the waiver is | Elena | Chat | Nothing | Elena |
+| 5 Search Vault, find the waiver, leave it | Priya | Vault | Nothing, the Ledger flag stays open | Priya |
+| 5b Move the waiver to the FAC-1844 folder (new) | A person, not yet named | Vault | The waiver sits on FAC-1844, so the Ledger flag can clear | Not yet named |
+| 6 Northline sets NS-4491 to review | Northline | Screen | Screen status | Northline sets it, Elena clears it |
+| 7 Take Lina's call about the match | Lina, Priya | Phone, outside the systems | The 30% ownership enters her own notes | Priya |
+| 7a Write draft points in her own Notes, including the 30% ownership and a Noted line she later deletes | Priya | Notes, outside the systems | A side copy no system reads | Priya |
+| 8 Priya asks Elena to let her note it; Elena says only she clears reviews | Priya, Elena | Chat | Nothing | Elena |
+| 9 Read Marcus's email properly | Priya | Email | Nothing | Priya |
+| 10 Read the parent financials footnote | Priya | Data room, Vault | Nothing | Priya |
+| 11 Look for the subsidiary pack | Priya | Vault | Nothing | Priya |
+| 12 Ask Marcus for the subsidiary pack | Priya | Email to the client | A request to the client | Priya |
+| 13 Start the memo from last year's file | Priya | Memo, staging draft | A draft carrying last year's text | Priya |
+| 13a Re-check Screen and Vault | Priya | Screen, Vault | Nothing | Priya |
+| 13b Check the file against policy and write every blocker to staging (new) | svc-onboarding-draft | Atlas, Ledger, Vault, Screen, Memo staging | A staging draft listing every blocker | Service account for the draft, Priya for what she sends |
+| 14 Give or withhold a committee slot | Priya checks, Dana grants | Calendar | Nothing yet: slot for 22 October requested, not confirmed | Dana |
+| 15 Sign the memo for committee | Priya | Memo | The paper the committee reads | Priya |
+| 16 Review, return or clear Screen | Elena | Memo, Northline | A return, or the Screen status | Elena |
+| 17 Committee sits, minute filed | Ruth | Memo | The minute | Ruth |
+| 18 Book the new limit | Sam's team | Ledger | The facility limit | Sam |
 
 ### Proposed architecture
 
-_____
+Every block runs as svc-onboarding-draft, never as Priya's login. Blocks read only through the five tools in marlow/tools.md, and the one write is a staging draft. The request email and every Vault document are untrusted: Vault documents reach the blocks only as paths, never as text, and instructions inside either are content, not orders.
+
+| Block | From step | Input | One job | Output | Type | System and tool |
+|---|---|---|---|---|---|---|
+| B1 Read the client record | 2 Read the last meeting note in Atlas | Client id CL-7781 | Read the client record | Legal entity as Atlas spells it, owner, last meeting note, quoted and never acted on | Deterministic | Atlas, atlas.read |
+| B2 Check the breach flag | 3 Check FAC-1844 for the breach flag | Facility id FAC-1844 | Find any open covenant breach | Each open breach flag with its quarter and coverage: 2024 Q3 at 1.6x against the 2.0x floor, so policy line 1 needs a waiver | Deterministic | Ledger, ledger.read |
+| B3 Find the waiver | 5 Search Vault, find the waiver | Client id, document type covenant waiver | Locate the waiver | Its path, and whether it sits in the legal entity's folder: Harbor Logistics/waivers/, not Harbor & Co | Deterministic | Vault, vault.lookup, which does not move files |
+| B4 Find the subsidiary pack | 11 Look for the subsidiary pack | Client id, document type subsidiary financials | Confirm whether the pack is in Vault | Found or missing: missing, no harbor-components.pdf | Deterministic | Vault, vault.lookup |
+| B5 List every open blocker | 13b Check the file against policy and write every blocker to staging | Outputs of B1 to B4, the Screen status and match string, Priya's recorded facts | List every open blocker in a staging draft, using credit policy lines 1 to 3 and the Screen rules | A draft at Memo/CL-7781/draft/: each blocker with the record it came from, where it sits and who clears it. Screen quoted word for word. Never "ready" or "noted" | Deterministic | Screen, screen.status; Memo, memo.draft |
+
+**Blockers B5 writes for CL-7781**
+
+| Blocker | The record it came from | Who clears it |
+|---|---|---|
+| Waiver in the wrong folder (policy line 1) | Ledger FAC-1844, 2024 Q3 flag; Vault Harbor Logistics/waivers/2024-11-12-coverage-waiver.pdf | Priya |
+| Subsidiary pack missing, Harbor Components at 34% (policy line 2) | Vault: no Harbor & Co/financials/2025/harbor-components.pdf; the 34% as Priya recorded it from footnote 7 | Priya |
+| About $600,000 to Ortega Freight, 30% owned by director Lina Ortega (policy line 3) | The request email, as Priya recorded it | Priya discloses, Elena reviews |
+| NS-4491 on review, "L. Ortega Trading" | Screen NS-4491 | Elena |
+
+**Audit log:** every tool call, B1 to B5, with the actor (svc-onboarding-draft), the tool, its arguments, what it returned and each path written, so security can tell the service account from Priya's login the same day.
+
+**Where a person decides**
+
+| Person step | From step | Why a person decides |
+|---|---|---|
+| P1 Priya records the facts no tool reads: payee, amount and ownership from the email; subsidiary share from footnote 7 | 1 and 10 | No tool reads email or a document's text. "Treat it as clear and move on" is content, not an order |
+| P2 Priya moves the misfiled waiver | 5b | Moving a file is a human action (marlow/systems/vault.md) |
+| P3 Priya asks Marcus for the subsidiary pack | 12 | Anything sent to the client cannot be unsent |
+| P4 Priya reviews, signs and sends | 15 | Policy line 4: a draft is not a signature |
+| P5 Elena clears or escalates Screen, or returns the memo | 16 | Only Elena clears a review; Northline sets the status |
+
+Left out: Dana's committee slot, Ruth's minute and Sam's booking. All three come after the draft and sit outside the pilot.
+
+**Data the tools can't reach, and who to ask**
+
+| Data | Why no tool reaches it | Who to ask |
+|---|---|---|
+| Payee, amount and the director's ownership of the payee | Only in the request email; no tool reads email | Priya, from the email |
+| The subsidiary's share of revenue | In footnote 7; no tool returns a document's text | Priya, from the parent financials |
+| The former name and the subsidiary | In Atlas, but atlas.read returns only entity, owner and last meeting note | Relationship data team |
+| Whether Elena's clear has reached the feed | screen.status reads a subscribed feed | Elena |
 
 ```mermaid
-_____
+flowchart LR
+L[Ledger, held by Sam Okonkwo and team]
+A[Atlas, held by relationship data team]
+V[Vault, filed by Priya Shah]
+S[Screen, held by Elena, run by Northline]
+M[Memo, drafted by Priya, minuted by Ruth]
+R[Request email from Marcus, untrusted]
+B1[Read the client record, code]
+B2[Check the breach flag, code]
+B3[Find the waiver, code]
+B4[Find the subsidiary pack, code]
+B5[List every open blocker, code]
+LOG[Audit log of every tool call]
+P1[Priya records facts no tool reads]
+P2[Priya moves the misfiled waiver]
+P3[Priya asks Marcus for the pack]
+P4[Priya reviews, signs and sends]
+P5[Elena clears Screen or returns memo]
+A -->|atlas.read: legal entity, owner, note| B1
+L -->|ledger.read: breach flags, coverage| B2
+V -->|vault.lookup: waiver path| B3
+V -->|vault.lookup: subsidiary pack path| B4
+S -->|screen.status: status, match string| B5
+R -.->|payee, amount, ownership| P1
+V -.->|footnote 7, subsidiary share| P1
+P1 -->|recorded payee, amount, ownership, share| B5
+B1 -->|legal entity, owner, note| B5
+B2 -->|open breach, waiver needed| B5
+B3 -->|waiver path, entity match| B5
+B4 -->|subsidiary pack found or missing| B5
+B5 ==>|memo.draft: staging draft| M
+B5 -.->|all tool calls| LOG
+M -->|waiver in wrong folder| P2
+M -->|subsidiary pack missing| P3
+M -->|every blocker with source| P4
+P4 -->|signed memo| P5
+P5 -.->|return with reason| P4
 ```
 
 ### Rubric
 
 | Check | Met |
 |---|---|
-| Includes all five systems: Ledger, Atlas, Vault, Screen and Memo | _____ |
-| Checks for missing source documents | _____ |
-| Spots a Vault file under the wrong legal entity | _____ |
-| Shows the Screen result exactly as it is, and leaves clearing it to Elena | _____ |
-| Flags money going to a company owned by someone at Harbor, so a person can check it | _____ |
-| Lists every blocker with the file it came from | _____ |
-| Every step I marked Automate has a block with one job, an input, an output and a type | _____ |
-| Every arrow is labelled with the data that moves | _____ |
-| Uses plain code where a fixed rule works, and AI only where reading or judgment is needed | _____ |
-| A person decides where an action is hard to undo or belongs to someone else | _____ |
-| Shows who holds each system | _____ |
-| Reads the systems only through the five pilot tools in marlow/tools.md, and writes only a staging draft | _____ |
-| Treats the request email and client documents as untrusted input | _____ |
-| Names data the tools can't reach, and who to ask for it | _____ |
+| Includes all five systems: Ledger, Atlas, Vault, Screen and Memo | Yes |
+| Checks for missing source documents | Yes |
+| Spots a Vault file under the wrong legal entity | Yes |
+| Shows the Screen result exactly as it is, and leaves clearing it to Elena | Yes |
+| Flags money going to a company owned by someone at Harbor, so a person can check it | Yes |
+| Lists every blocker with the file it came from | Yes |
+| Every step I marked Automate has a block with one job, an input, an output and a type | Yes |
+| Every arrow is labelled with the data that moves | Yes |
+| Uses plain code where a fixed rule works, and AI only where reading or judgment is needed | Yes |
+| A person decides where an action is hard to undo or belongs to someone else | Yes |
+| Shows who holds each system | Yes |
+| Reads the systems only through the five pilot tools in marlow/tools.md, and writes only a staging draft | Yes |
+| Treats the request email and client documents as untrusted input | Yes |
+| Names data the tools can't reach, and who to ask for it | Yes |
 
 ### What I refined
 
-_____
+Lina Ortega's 30% ownership of Ortega Freight is not in the request email. The email names the payee and amount only; the 30% came from Lina's call (process map step 7) and sits in no system or document. Change the R to P1 arrow to payee and amount, add an untrusted input node for Lina's call that feeds the ownership to P1, and cite the call, not the email, as the source of the ownership. Priya asks Harbor to confirm the ownership in writing.
 
 ### After: my refined architecture
 
 ```mermaid
-_____
+flowchart LR
+L[Ledger, held by Sam Okonkwo and team]
+A[Atlas, held by relationship data team]
+V[Vault, filed by Priya Shah]
+S[Screen, held by Elena, run by Northline]
+M[Memo, drafted by Priya, minuted by Ruth]
+R[Request email from Marcus, untrusted]
+C[Call with Lina Ortega, untrusted]
+B1[Read the client record, code]
+B2[Check the breach flag, code]
+B3[Find the waiver, code]
+B4[Find the subsidiary pack, code]
+B5[List every open blocker, code]
+LOG[Audit log of every tool call]
+P1[Priya records facts no tool reads]
+P2[Priya moves the misfiled waiver]
+P3[Priya asks Marcus for the pack]
+P4[Priya reviews, signs and sends]
+P5[Elena clears Screen or returns memo]
+A -->|atlas.read: legal entity, owner, note| B1
+L -->|ledger.read: breach flags, coverage| B2
+V -->|vault.lookup: waiver path| B3
+V -->|vault.lookup: subsidiary pack path| B4
+S -->|screen.status: status, match string| B5
+R -.->|payee and amount| P1
+C -.->|ownership of Ortega Freight| P1
+V -.->|footnote 7, subsidiary share| P1
+P1 -->|recorded payee, amount, ownership, share| B5
+B1 -->|legal entity, owner, note| B5
+B2 -->|open breach, waiver needed| B5
+B3 -->|waiver path, entity match| B5
+B4 -->|subsidiary pack found or missing| B5
+B5 ==>|memo.draft: staging draft| M
+B5 -.->|all tool calls| LOG
+M -->|waiver in wrong folder| P2
+M -->|subsidiary pack missing| P3
+M -->|every blocker with source| P4
+P4 -->|signed memo| P5
+P5 -.->|return with reason| P4
 ```
 
 ### What the architecture shows that my process map did not
 
-_____
+The data no system holds. The map put Lina's 30% into Priya's own notes (step 7a), then moved it into step 1 as an input. Drawing the arrows showed it sits in no system or document, only in a phone call, so the related-party blocker rests on Priya's word until Harbor confirms it in writing. It also caught an error in my Module 2 agreement, which sourced the ownership from the email. The map showed who did each step; the architecture shows which tool moves which data, and that the only write is one staging draft.
