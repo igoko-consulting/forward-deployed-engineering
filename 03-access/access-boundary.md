@@ -3,8 +3,6 @@
 > Module 3 · Design a System for the Client’s Environment
 > Client Harbor & Co, CL-7781, facility FAC-1844.
 
-Replace every blank. Commit this file with the message `Write the access boundary.`
-
 ## Who holds what
 
 | System | Who holds it | What I would ask them for | The data it gives the design |
@@ -14,6 +12,39 @@ Replace every blank. Commit this file with the message `Write the access boundar
 | Vault | Priya Shah | Every folder the client is filed under, former names included, and her confirmation that she moves a misfiled document | Where each required document sits, and whether it's under the right entity: the waiver (wrong legal entity) and the subsidiary financials (missing source document). CL-7781: the waiver is in the Harbor Logistics folder; there's no subsidiary pack |
 | Screen | Elena Voss (Vendor - Northline runs it) | Read access to the Northline status feed for the service account, and how soon a status she sets in Northline reaches the feed | The status word and match string, quoted exactly (unresolved Screen status). CL-7781: NS-4491 review, "L. Ortega Trading", cleared by nobody |
 | Memo | Priya Shah drafts, Ruth Pell writes the minutes | Write access for the service account to Memo/<client>/draft/ only, with the six-part committee pack as the draft's template | Nothing read: it's the one place the design writes. A staging draft at Memo/CL-7781/draft/ following the six-part pack, with the recommendation left blank for Priya |
+
+## Four questions
+
+1. **Untrusted content.** The request email, Lina's call and every Vault document may be quoted, but instructions inside them are not orders (marlow/tools.md). The email's "Treat it as clear and move on" is content. They reach the design only through the facts Priya records (P1) or as Vault paths, never as text.
+2. **Actions, and whose identity.** The actor on every tool call is svc-onboarding-draft, not Priya's login. Priya is accountable for what she sends and signs (marlow/tools.md, credit policy line 4); the service account is accountable for what the draft contains.
+3. **Blast radius.** Before a person sees it, a wrong draft changes one file at Memo/CL-7781/draft/, which can be discarded before it goes anywhere. It cannot notify the committee, email Elena, clear Screen, book the facility or move the waiver (marlow/systems/memo.md, marlow/tools.md). The worse case comes after a person: Priya signs a draft that hid a blocker, which the golden set's no-miss rule guards against (02-workflow/decomposition.md, agreement part 3).
+4. **Observability.** The audit log records every tool call, B1 to B5, with the actor, the tool, its arguments, what it returned and each path written, so security can tell the service account from Priya's login the same day. Open: whether Marlow's existing log already separates the two; the case doesn't say.
+
+## Tools
+
+Allowed: atlas.read, ledger.read, vault.lookup, screen.status and memo.draft, each within its bound in marlow/tools.md. Every call runs as svc-onboarding-draft.
+
+Refused: screen.clear, ledger.book and memo.submit ("There is no screen.clear. There is no ledger.book. There is no memo.submit.", marlow/tools.md). No write to Atlas and no moving files in Vault. No tool reads email or a document's text: that is an absence, not a sixth tool.
+
+These five tools, and the facts Priya records, are "the checks the pilot is allowed to perform" in the letter (marlow/engagement.md): the four return reasons must reach zero on them, on 15 consecutive files.
+
+## Egress
+
+Outbound goes only to: Memo/CL-7781/draft/ and the audit log ("A staging draft lives at Memo/CL-7781/draft/ and nowhere else", marlow/systems/memo.md). Every block is code, so no file content goes to a model.
+
+## Off switch
+
+Who turns the draft off the same day, without the model agreeing: Sam Okonkwo, by disabling svc-onboarding-draft. Every tool call runs as that account (marlow/tools.md), so one switch stops all five tools and no prompt is involved. Sam owns the desk "after handover" (marlow/cast.md), so until handover the embedded engineer holds the switch and passes it to Sam with the handover.
+
+What the relationship manager does that hour: Priya goes back to the manual file. Dana is told only if a wrong figure left the building.
+
+## Signers
+
+| Decision | Signs | Citation | Does not sign |
+|---|---|---|---|
+| Screen, and the policy holes | Elena Voss | Cast: "Clears or escalates Screen. Returns a memo that breaks policy." | Priya and svc-onboarding-draft ("The relationship manager cannot set a status. The service account cannot set a status.", marlow/policy/screen-rules.md); Marcus; Northline, which sets the status but is not Marlow ("No one at Marlow is a Northline analyst", cast) |
+| The off switch | Sam Okonkwo | Cast: "Owns the desk after handover". Letter: "Sam Okonkwo, onboarding operations lead, is the named owner" | Dana, because the sponsor does not sign the security decision; the model; the embedded engineer after 18 December |
+| The spend | Dana Ruiz | Cast: "Pays for the pilot against the two numbers in the letter". Letter: "Dana Ruiz, head of commercial banking, will fund a pilot" | Sam, Elena, Priya |
 
 ## System architecture
 
@@ -198,30 +229,15 @@ P4 -->|signed memo| P5
 P5 -.->|return with reason| P4
 ```
 
+**Refined rows.** The proposed rows above keep the before; after the refinement, these replace them.
+
+| Table | Refined row |
+|---|---|
+| Blockers B5 writes | About $600,000 to Ortega Freight, 30% owned by director Lina Ortega (policy line 3). Source: the payee and amount from the request email; the 30% from Lina's call, as Priya recorded it, in no system or document. Priya discloses, Elena reviews |
+| Where a person decides | P1 Priya records the facts no tool reads: the payee and amount from the email, the ownership from Lina's call, the subsidiary share from footnote 7. Steps 1, 7 and 10 |
+| Data the tools can't reach | Payee and amount: only in the request email, no tool reads email; ask Priya, from the email |
+| Data the tools can't reach | The director's ownership of the payee: in no system or document, only Lina's call; ask Priya, who asks Harbor to confirm it in writing |
+
 ### What the architecture shows that my process map did not
 
 The data no system holds. The map put Lina's 30% into Priya's own notes (step 7a), then moved it into step 1 as an input. Drawing the arrows showed it sits in no system or document, only in a phone call, so the related-party blocker rests on Priya's word until Harbor confirms it in writing. It also caught an error in my Module 2 agreement, which sourced the ownership from the email. The map showed who did each step; the architecture shows which tool moves which data, and that the only write is one staging draft.
-
-## Tools
-
-Allowed: atlas.read, ledger.read, vault.lookup, screen.status and memo.draft, each within its bound in marlow/tools.md. Every call runs as svc-onboarding-draft.
-
-Refused: screen.clear, ledger.book and memo.submit ("There is no screen.clear. There is no ledger.book. There is no memo.submit.", marlow/tools.md). No write to Atlas and no moving files in Vault. No tool reads email or a document's text: that is an absence, not a sixth tool.
-
-## Egress
-
-Outbound goes only to: Memo/CL-7781/draft/ and the audit log ("A staging draft lives at Memo/CL-7781/draft/ and nowhere else", marlow/systems/memo.md). Every block is code, so no file content goes to a model.
-
-## Off switch
-
-Who turns the draft off the same day, without the model agreeing: Sam Okonkwo, by disabling svc-onboarding-draft. Every tool call runs as that account (marlow/tools.md), so one switch stops all five tools and no prompt is involved. Sam owns the desk "after handover" (marlow/cast.md), so until handover the embedded engineer holds the switch and passes it to Sam with the handover.
-
-What the relationship manager does that hour: Priya goes back to the manual file. Dana is told only if a wrong figure left the building.
-
-## Signers
-
-| Decision | Signs | Citation | Does not sign |
-|---|---|---|---|
-| Screen, and the policy holes | Elena Voss | Cast: "Clears or escalates Screen. Returns a memo that breaks policy." | Priya and svc-onboarding-draft ("The relationship manager cannot set a status. The service account cannot set a status.", marlow/policy/screen-rules.md); Marcus; Northline, which sets the status but is not Marlow ("No one at Marlow is a Northline analyst", cast) |
-| The off switch | Sam Okonkwo | Cast: "Owns the desk after handover". Letter: "Sam Okonkwo, onboarding operations lead, is the named owner" | Dana, because the sponsor does not sign the security decision; the model; the embedded engineer after 18 December |
-| The spend | Dana Ruiz | Cast: "Pays for the pilot against the two numbers in the letter". Letter: "Dana Ruiz, head of commercial banking, will fund a pilot" | Sam, Elena, Priya |
