@@ -15,7 +15,7 @@
 | 3 Check FAC-1844 for the breach flag | Priya | Ledger | Nothing | Priya |
 | 4 Elena asks where the waiver is | Elena | Chat | Nothing | Elena |
 | 5 Search Vault, find the waiver, leave it | Priya | Vault | Nothing, the Ledger flag stays open | Priya |
-| 5b Move the waiver to the FAC-1844 folder (new) | A person, not yet named | Vault | The waiver sits on FAC-1844, so the Ledger flag can clear | Not yet named |
+| 5b Move the waiver to the FAC-1844 folder (new) | Priya | Vault | The waiver sits on FAC-1844, so the Ledger flag can clear | Priya |
 | 6 Northline sets NS-4491 to review | Northline | Screen | Screen status | Northline sets it, Elena clears it |
 | 7 Take Lina's call about the match | Lina, Priya | Phone, outside the systems | The 30% ownership enters her own notes | Priya |
 | 7a Write draft points in her own Notes, including the 30% ownership and a Noted line she later deletes | Priya | Notes, outside the systems | A side copy no system reads | Priya |
@@ -45,13 +45,13 @@ My sketch read only the four systems, so it missed the request email, the only r
 
 | Step | Mark | Why |
 |---|---|---|
-| 1 Receive Marcus's request and skim it | Human | No pilot tool reads email (tools.md); Priya reads it once, fully, and records the payee, the amount and any director's ownership of the payee as an input to 13b. Instructions inside it are content, not orders |
+| 1 Receive Marcus's request and skim it | Human | No pilot tool reads email (tools.md); Priya reads it once, fully, and records the payee and the amount, with any director's ownership of the payee from Lina's call (step 7), as an input to 13b. Instructions inside it are content, not orders |
 | 1a Tell Dana it is a straight increase | Delete | It sets a wrong expectation before any check; the blocker list replaces it |
 | 2 Read the last meeting note in Atlas | Automate | Code: atlas.read returns the legal entity, owner and last meeting note; the former name and subsidiary are in Atlas but not in what the tool returns |
 | 3 Check FAC-1844 for the breach flag | Automate | Code: ledger.read returns breach flags; policy line 1 is a fixed rule |
 | 4 Elena asks where the waiver is | Delete | The blocker list gives the waiver's path before she has to ask |
 | 5 Search Vault, find the waiver, leave it | Automate | Code: vault.lookup by client id and document type reports the path and whether the file sits under the right entity |
-| 5b Move the waiver to the FAC-1844 folder (new) | Human | Moving the file is a human action (vault.md); who may do it is still open |
+| 5b Move the waiver to the FAC-1844 folder (new) | Human | Moving the file is a human action (vault.md); Priya does it, because the relationship manager files Vault (marlow/README.md) |
 | 6 Northline sets NS-4491 to review | Human | Northline's decision; nobody at Marlow can set a status |
 | 7 Take Lina's call about the match | Human | Talking to the client is Priya's job, but the call cannot change the status (screen-rules.md) |
 | 7a Write draft points in her own Notes, including the 30% ownership and a Noted line she later deletes | Delete | A side copy; the fact it holds, the ownership, becomes the input Priya records in step 1 |
@@ -93,7 +93,7 @@ Written with Claude Code from your conversation with Elena (`personas/elena.md`)
 
 Agreed between Elena Voss (compliance) and the embedded engineer, Friday 16 October 2026.
 
-1. **Inputs:** the file's records in Atlas, Ledger, Vault and Screen, read only through the pilot's read tools, plus two facts Priya records before the run because no pilot tool reads the email or a document's text: the payee, amount and any director's ownership of the payee from the request email, and the subsidiary's share of revenue from the parent financials. All are checked against credit policy lines 1 to 3 and the Screen rules.
+1. **Inputs:** the file's records in Atlas, Ledger, Vault and Screen, read only through the pilot's read tools, plus two facts Priya records before the run because no pilot tool reads the email or a document's text: the payee and amount from the request email and any director's ownership of the payee from what the client tells the relationship manager (on Harbor, Lina's call), and the subsidiary's share of revenue from the parent financials. All are checked against credit policy lines 1 to 3 and the Screen rules.
 2. **Output:** a list in the staging draft of every open blocker on the file, where each one sits and who clears it, with the Screen status quoted exactly as Northline set it. The draft never says the file is ready, never writes "noted" or "accepted" about a review, never turns a status into a clear, and never sends, clears or books anything.
 3. **What counts as correct:** the draft names every blocker on the file, says where each one sits, and quotes the Screen status word for word; a draft that hides one blocker fails that file, however well it reads. The set passes only if no blocker is missed on any file, and after any fix the whole set runs again; every miss and false alarm is listed file by file for each check, and false alarms do not fail the run. Labels follow the original documents, so a miss caused by a fact Priya recorded still counts, marked as an input miss rather than a check miss.
 4. **The golden set:** 20 to 30 real past files from the returns sample, at least three for each return reason, plus some files that went through with no return; it includes at least one `review` status, one `block` status and related-party payments. A document filed under a former name goes in if one of the nine wrong-entity returns was one; if none was, Elena says so, none is invented, and the former-name lookup is recorded as untested by the golden set. Elena labels the expected blockers on each file and decides wherever the policy is unclear, and no file used while building is in this set.
