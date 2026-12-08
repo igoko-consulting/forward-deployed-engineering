@@ -254,7 +254,7 @@ _The Lab Guide's step 04 prompt was not run._ Claude Code wrote my notes for "Wh
 
 ### 5. Review the access boundary cold
 
-GPT-6 (Temporary Chat), then Claude Opus 5.5 (incognito chat), with the tool list, the cast, the letter and the access boundary pasted in. Approved 8 December 2026, to run once the boundary is saved.
+GPT-6 (Temporary Chat), then Claude Opus 5.5 (incognito chat), 8 December 2026, with the tool list, the cast, the letter and the access boundary pasted in.
 
 ```text
 You are head of information security at a regional bank. An engineer embedded by an AI vendor has written the access boundary for a pilot that drafts a credit file's blockers for your commercial onboarding desk. Your compliance reviewer would sign it. The pilot's tool list and the people it names come first.
@@ -273,3 +273,16 @@ CAST AND LETTER
 ACCESS BOUNDARY
 [paste 03-access/access-boundary.md]
 ```
+
+**How the two compared** · [GPT-6](03-access/ai-replies/5-cold-review.md#gpt-6) · [Claude](03-access/ai-replies/5-cold-review.md#claude)
+
+| | GPT-6 | Claude |
+|---|---|---|
+| A verb that can send, book or clear | None: the dangerous verbs all sit with people | None in the tools, but the bounds are asks, not grants. If `memo.draft` can write outside `/draft/`, it could create something that looks like Ruth's minute, an indirect route to booking |
+| The off switch | Held by the engineer until handover; it has to work without the model or the engineer | The same, plus Sam's team may not have the rights to disable the account, and disabling it leaves drafts already written |
+| Telling the account from Priya | Not shown: wants Priya's own identity, correlation IDs, tamper-evident records, edit attribution, and security access without the vendor | Partly: wants who started each run, who entered Priya's facts and when, a hash of each draft, refused and failed calls, disable events, and a log the account can't write to |
+| Run it this week | No, until Marlow shows a tested kill switch held by Sam or security from day one, and a tamper-evident trail | No, until Marlow sets up the account itself, read-only plus Memo `/draft/` only, proves one refused write in a logged test, and gives the switch to Sam or security from day one |
+
+- **Both said no, for the same two reasons:** the switch sits with the vendor's engineer until handover, and the log is asserted, not shown. My boundary named both as open; naming a gap didn't close it, the same lesson as Module 2's email.
+- **Claude found the route the pair check missed:** a staging write that isn't enforced could forge the minute that triggers booking. That is a refused verb reached indirectly, which is what "find the sixth tool" was looking for. It also caught that Priya's recorded facts enter the run without a log.
+- **GPT-6 was broader on the log, Claude more exact:** GPT-6's list (correlation IDs, tamper-evidence) would fit any pilot; Claude's names this one's gaps: who started the run, who entered the facts, which draft Priya signed. Neither saw the case's systems or policy files, so both read the boundary on its own terms.
