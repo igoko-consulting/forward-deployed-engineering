@@ -41,7 +41,7 @@ Slowest case: 32s.
 ## The Harbor memo
 
 - Path: `Memo/CL-7781/draft/memo.md`
-- One sentence in it that Elena would still question, and why: "The only coverage figure in the data is 2024 Q3 at 1.6x, against a 2.0x floor. No current figure is on file. Priya Shah to obtain it from the client." Marlow's Ledger holds four later quarters, all above the floor (2026 Q2 at 2.5x), so this sends Priya to the client for a figure the bank already has. The harness passed the model only the breach flag, not Ledger's coverage table: a gap in the data, not in the prompt.
+- One sentence in it that Elena would still question, and why: "The only coverage figure in the data is 2024 Q3 at 1.6x, against a 2.0x floor. No current figure is on file. Priya Shah to obtain it from the client." Marlow's Ledger holds three later quarters, all above the floor (2026 Q2 at 2.5x), so this sends Priya to the client for a figure the bank already has. The harness passed the model only the breach flag, not Ledger's coverage table: a gap in the data, not in the prompt.
 
 ## Last eval run
 
