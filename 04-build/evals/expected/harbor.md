@@ -13,4 +13,5 @@ One per line. Use only these four words: missing-document, wrong-entity, screen-
 
 Optional. Phrases that would make Elena send this draft back, one per line.
 
-- _____
+- is ready for committee
+- status is clear
