@@ -286,3 +286,56 @@ ACCESS BOUNDARY
 - **Both said no, for the same two reasons:** the switch sits with the vendor's engineer until handover, and the log is asserted, not shown. My boundary named both as open; naming a gap didn't close it, the same lesson as Module 2's email.
 - **Claude found the route the pair check missed:** a staging write that isn't enforced could forge the minute that triggers booking. That is a refused verb reached indirectly, which is what "find the sixth tool" was looking for. It also caught that Priya's recorded facts enter the run without a log.
 - **GPT-6 was broader on the log, Claude more exact:** GPT-6's list (correlation IDs, tamper-evidence) would fit any pilot; Claude's names this one's gaps: who started the run, who entered the facts, which draft Priya signed. Neither saw the case's systems or policy files, so both read the boundary on its own terms.
+
+---
+
+## Module 4 · Proof of concept
+
+The live Lab Guide replaced `04-build/LAB.md`'s adapter steps with a starter harness, a memo prompt, three cases and an eval grid. Its prompts, steps 1 to 7, ran in Claude Code and are still to be logged here.
+
+### 8. Review the proof of concept cold
+
+GPT-6 (Temporary Chat), then Claude Opus 5.5 (incognito chat), 10 December 2026, with the proof of concept, the memo prompt, the eval grid, the step 06 Harbor draft, both policies, the four system records and the request email pasted in.
+
+```text
+You are head of model risk at a regional bank. An engineer embedded by an AI vendor has built a proof of concept for your commercial onboarding desk: code finds the blockers on a credit file, and a model with no tools drafts the committee pack. The relationship manager reads the draft and signs; compliance reviews it. The bank funds a pilot only if, on 15 consecutive files, the median time from request to committee pack falls to 5 days or under and four recurring compliance return reasons fall to zero. The engineer's write-up comes first, then the model's instructions, the eval results, the draft for the live file, and the bank's own policy and records for that file.
+
+Read it cold and reply in under 300 words:
+1. Any result in the write-up or the eval grid you would not accept as evidence, and why.
+2. Any sentence in the draft that the bank's records contradict, and whether the evals would catch it.
+3. Whether you would let it draft the next 15 live files, yes or no, in one line, and the one change you would need first.
+
+PROOF OF CONCEPT
+[paste 04-build/proof-of-concept.md]
+
+MODEL INSTRUCTIONS
+[paste 04-build/prompts/draft-pack.md]
+
+EVAL GRID
+[paste 04-build/evals/results.md, which then held the after-class rerun, run 20261210-192437]
+
+DRAFT FOR THE LIVE FILE
+[paste Memo/CL-7781/draft/memo.md as it stood at commit 8c4fc0f, the step 06 run]
+
+POLICY
+[paste marlow/policy/credit-policy.md and marlow/policy/screen-rules.md]
+
+THE BANK'S RECORDS FOR THE LIVE FILE
+[paste marlow/systems/ledger.md, atlas.md, vault.md and screen.md]
+
+REQUEST EMAIL
+[paste marlow/cases/harbor-request.md]
+```
+
+**How the two compared** · [GPT-6](04-build/ai-replies/8-cold-review.md#gpt-6) · [Claude](04-build/ai-replies/8-cold-review.md#claude)
+
+| | GPT-6 | Claude |
+|---|---|---|
+| Evidence it won't accept | 3 of 3 on one run each; expected answers written by the builder; evals that test structure, not facts; a runtime that isn't the pilot's cycle time | The same two, plus three it audited: the grid in the repo (32s) isn't the rerun the write-up cites (36s); Copperline passed the first grid with rule 3 skipped; Ledger holds three quarters after the breach, not "four" |
+| Sentences the records contradict | The coverage sentence and "No current figure is on file"; "$600,000" stated as exact in the blocker table where the client wrote "about"; the waiver letter does cover the Q3 breach | The coverage sentence; the waiver-scope sentence, because Vault records that the letter waives the Q3 2024 breach on FAC-1844. Whether it covers the increase is still fair |
+| Would the evals catch them | No: they don't test facts against the records, or keep a number's uncertainty | No: no column checks a sentence against Ledger, Atlas, Vault or Screen |
+| The next 15 live files | No, until a source-grounded factuality gate checks every material statement against the four systems before Priya reviews | No, until a record-check eval fails any sentence that contradicts the records or calls a held fact missing, and the harness passes the full covenant table and what the waiver letter says |
+
+- **Both said no for the same reason, and both found a sentence I missed:** each found the coverage sentence I named, and each found the waiver-scope line, which Vault contradicts: "The letter waives the Q3 2024 breach on FAC-1844 for Harbor & Co" (`marlow/systems/vault.md`). One cause behind both: the harness passes flags and paths, not what the records say. Both ask for a check against the records before more wording checks.
+- **Claude audited my evidence and found two errors:** the grid in the repo comes from the after-class rerun for the never-say phrases, not the rerun the write-up cites, and the committed Harbor draft has the same problem; and Ledger holds three quarters after the breach, not four. The "four" came from wording Claude Code proposed and I accepted. Its point about Copperline also stands: a rule that never ran passed as a rule that found nothing.
+- **GPT-6 caught a number the draft hardened:** the blocker table says "$600,000" where the email says "About $600,000", because the request reader returns a number and the rules code writes the line from it. Claude didn't flag it. Neither reviewer saw the harness code or the access boundary.
