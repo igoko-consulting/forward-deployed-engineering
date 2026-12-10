@@ -13,7 +13,7 @@
 | 1 | **Fit test and day-one pitch** (two clients scored, Marlow's first plan) | M1 | ✅ | [`01-fit/fit-test.md`](01-fit/fit-test.md) · [`01-fit/pitch.md`](01-fit/pitch.md) |
 | 2 | **Workflow decomposition** (process map, marks, success agreement) | M2 | ✅ | [`02-workflow/decomposition.md`](02-workflow/decomposition.md) |
 | 3 | **Access boundary** (systems, access and approvals, data still to get) | M3 | ✅ | [`03-access/access-boundary.md`](03-access/access-boundary.md) |
-| 4 | **Proof of concept** (one step run on Marlow's files, the draft, the trace) | M4 | ⏳ | [`04-build/proof-of-concept.md`](04-build/proof-of-concept.md) |
+| 4 | **Proof of concept** (the blocker check run on three cases, the eval grid, one fix, the Harbor draft) | M4 | ✅ | [`04-build/proof-of-concept.md`](04-build/proof-of-concept.md) |
 | 5 | **Rollout ladder** (starting stage, what moves it on, the plan for a wrong draft) | M5 | ⏳ | [`05-rollout/rollout-ladder.md`](05-rollout/rollout-ladder.md) |
 | 6 | **Handover pack and final presentation** | M6 | ⏳ | [`06-handover/handover.md`](06-handover/handover.md) · `final-presentation.html` |
 
@@ -30,6 +30,7 @@ Each module tests the plan before it. The day-one pitch stays as written, so thi
 | 1 | The system never calls a file clean or closes its own gap list: it reports "no blockers found on the checks it may run", Elena signs that Screen and the related party are clear, and Priya signs the gap list closed. A timing breakdown of the 11 days becomes the first data request. The back-test counts misses and false alarms for each check, not just catches | Both models, as a sceptical head of commercial banking, said no. Claude showed the pitch never links fixing returns to 5 days (under six days of rework, the checks alone can't reach the bar) and named two places in the sketch where the system decides; GPT-6 asked for misses and false alarms per check | [Cold review](01-fit/ai-replies/3-cold-review.md) · [Comparison](PROMPTS.md#3-review-the-pitch-cold) |
 | 2 | The first build is the blocker check, in code alone: every open blocker, where it sits and who clears it, written to the staging draft. Priya records the two facts no pilot tool can read: the payee's ownership and the subsidiary's share. The back-test becomes Elena's golden set: past files she labels, at least three per return reason, failing on any missed blocker. Sam's team adds per-file timings | Harbor carries all four return reasons at once, and only the request email names who the money pays; no pilot tool reads email or a document's text (`marlow/tools.md`). Both reviews found the related-party check blind, and Claude found no set-level pass rule | [Decomposition](02-workflow/decomposition.md) · [Cold review](02-workflow/ai-replies/5-cold-review.md) · [Comparison](PROMPTS.md#5-review-the-decomposition-cold) |
 | 3 | The pilot's list of checks is now the five tools plus the facts Priya records, and the boundary names who stops it: Sam, by disabling svc-onboarding-draft, from the first file rather than from handover. Marlow grants the account write access to the draft folder only, proven by one refused write to the minute folder, and the log shows who started each run. Lina's 30% ownership of the payee comes from her call, not the request email, so Priya asks Harbor to confirm it in writing; Module 2's agreement now names the right source. Priya moves the misfiled waiver (step 5b) | Drawing the architecture showed the ownership sits in no system or document, and the rubric check caught the wrong source in my own Module 2 agreement. The letter counts returns only "on the checks the pilot is allowed to perform", so the tool list is that list. Both cold reviews said no while the engineer held the switch and the log was described, not shown | [Access boundary](03-access/access-boundary.md) · [Cold review](03-access/ai-replies/5-cold-review.md) · [Comparison](PROMPTS.md#5-review-the-access-boundary-cold) |
+| 4 | The blocker check runs. Code finds the blockers, with the three policy limits set from credit policy lines 2 and 3 (20%, $250,000, 30%); a model with no tools reads the request and drafts the pack, blockers first and anything the rules didn't list under "Needs a person". My expected answers on three cases stand in for Elena's golden set until it arrives: 3 of 3 pass, on one run each. The coverage history goes on the design list, because the draft asks the client for a figure Ledger holds | The first grid failed Harbor and Kestrel Tools: the rules code skipped policy rules 2 and 3 on blank limits. The model had listed both problems under "Needs a person", so the gap showed rather than hid. The Harbor draft then passed every column and still sent Priya to the client for a coverage figure, because the harness passes only the breach flag | [Proof of concept](04-build/proof-of-concept.md) · [Eval grid](04-build/evals/results.md) · [Harbor draft](Memo/CL-7781/draft/memo.md) |
 
 ## The case
 
@@ -60,18 +61,23 @@ forward-deployed-engineering/
 │   ├── NOTES.md             ← M3 notes and takeaways
 │   └── ai-replies/          ← lab replies and reviews, word for word
 ├── 04-build/
-│   └── proof-of-concept.md  ← M4: one step run on Marlow's files  ★ Deliverable 4
+│   ├── proof-of-concept.md  ← M4: the blocker check on three cases ★ Deliverable 4
+│   ├── NOTES.md             ← M4 notes and takeaways
+│   ├── harness/             ← the run, step by step, and the blocker rules
+│   ├── prompts/             ← my memo prompt
+│   ├── evals/               ← my expected answers and the eval grid
+│   └── trace.jsonl          ← every read, tool call and refusal
 ├── 05-rollout/
 │   └── rollout-ladder.md    ← M5: staged rollout                  ★ Deliverable 5
 ├── 06-handover/
 │   └── handover.md          ← M6: the pack Sam runs               ★ Deliverable 6
 ├── tools/                   ← the Marlow adapter, from Module 4
-├── evals/                   ← the Harbor check, from Module 4
+├── evals/                   ← the first lab's Harbor check, replaced by 04-build/evals/
 └── final-presentation.html  ← M6: the engagement in one page
 ```
 
 ## Working in this repo
 
 - **Saving a lab:** click **Copy my work** in the Lab Guide, paste it into Claude Code and press Enter. Claude Code saves the files exactly as pasted, commits and pushes. Each numbered folder's `LAB.md` holds the rules Claude Code follows in that lab.
-- **Module 4:** needs Python 3, Git and a terminal. The tools run with `python3 tools/marlow_adapter.py` (read `tools/PERMISSIONS.md` first) and the check with `python3 evals/harbor_check.py`.
+- **Module 4:** needs Python 3, Git, a terminal and Claude Code, which the harness calls for its two model steps. Run one case with `python3 04-build/harness/run.py harbor` and every case with `python3 04-build/evals/run_evals.py`. Every tool call goes through `tools/marlow_adapter.py` (read `tools/PERMISSIONS.md` first).
 - **Course repo name:** the course calls this repo `marlow-dossier`; this copy keeps my portfolio's naming.
