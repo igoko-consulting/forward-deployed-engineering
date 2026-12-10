@@ -60,7 +60,7 @@ PITCH
 | Verdict | No, not yet | No, but would fund the back-test given a timing breakdown and the slice volume |
 
 - **Claude found the gap that matters most:** the pitch never shows that fixing returns can take the median from 11 days to 5. If rework accounts for fewer than six of the 11 days, the checks alone can't hit the bar. A timing breakdown of last quarter's files becomes the first data request.
-- **Claude read the sketch; GPT-6 read the roles.** Claude named two boxes where the system makes a call a person should sign. GPT-6 mostly restated who signs what, but added the one measure the pitch lacks: misses and false alarms for each check.
+- **GPT-6 read the roles; Claude read the sketch.** GPT-6 mostly restated who signs what, but added the one measure the pitch lacks: misses and false alarms for each check. Claude named two boxes where the system makes a call a person should sign.
 - **Both said no, for the reasons Dana gave:** slice, access and owner. GPT-6's clock point came from not seeing `marlow/desk-sample.md`, which defines the 11 days as request to committee pack. Both read only the letter and the pitch, so agreeing on the same thin evidence isn't independent confirmation.
 
 ---
@@ -161,7 +161,7 @@ DECOMPOSITION
 | Verdict | Approve the staging-draft idea, but not development against this agreement | Would sign only a pass rule that puts catching every blocker first |
 
 - **Both found the same hole:** the related-party check rests on an email no pilot tool reads. The agreement already said so, but naming a gap doesn't close it. Step 1's Automate mark contradicts the build, so a person has to supply the payee before the check runs.
-- **Claude was sharper on the test:** it found the missing set-level pass rule, where 29 good files in 30 could pass, and named the cases the set must hold. GPT-6 only called the sample small. The returns sample holds 5 related-party and 6 Screen files (`marlow/desk-sample.md`), so a minimum per reason has a ceiling.
+- **GPT-6 only called the sample small; Claude was sharper on the test:** it found the missing set-level pass rule, where 29 good files in 30 could pass, and named the cases the set must hold. The returns sample holds 5 related-party and 6 Screen files (`marlow/desk-sample.md`), so a minimum per reason has a ceiling.
 - **One point conflicts with the record:** `marlow/tools.md` says "The service account is accountable for what the draft contains". Claude's point still stands in substance: a person has to own the list once it is relied on, which is Priya's sign-off from the Module 1 review. Neither reviewer saw `tools.md` or `desk-sample.md`, so their agreement rests on the same two extracts.
 
 ### 6. Confirm the review changes with Elena
