@@ -1,5 +1,7 @@
 # Module 3 notes: Design a System for the Client's Environment
 
+8 Dec 2026. Draws on module 3 of Product School's Forward Deployed Engineering course. Builds on the Module 2 decomposition: the blocker check and the success agreement. Output: [access-boundary.md](access-boundary.md).
+
 ## The big idea
 
 - **Security and compliance is my conversation, not another team's:** the person embedded with the client writes the boundary, in plain language, for a named signer at the client, before anything is built. A boundary the reviewer can read in one sitting gets signed this week; one handed to "the security team" waits. Missed: writing it myself can also mean grading my own homework. The signer still has to be someone who isn't on the build, and the cold review exists to read it as an outsider would.

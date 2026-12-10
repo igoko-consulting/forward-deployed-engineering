@@ -367,7 +367,7 @@ Claude Code, in the same session, step 04.
 Run python3 04-build/evals/run_evals.py with a timeout of 10 minutes, and wait for it to finish. Then reply with only the grid, the Why list and the Slowest case line, exactly as printed, in one plain text block: no other words before or after it. Do not change any file.
 ```
 
-**Reply** · [04-build/ai-replies/4-first-grid.md](04-build/ai-replies/4-first-grid.md). 1 of 3 passed: Harbor and Kestrel failed Blockers because three policy limits were blank.
+**Reply** · [04-build/ai-replies/4-first-grid.md](04-build/ai-replies/4-first-grid.md). 1 of 3 passed: Harbor and Kestrel Tools failed Blockers because three policy limits were blank.
 
 ### 5. Fix one failure
 
@@ -443,5 +443,5 @@ REQUEST EMAIL
 | The next 15 live files | No, until a source-grounded factuality gate checks every material statement against the four systems before Priya reviews | No, until a record-check eval fails any sentence that contradicts the records or calls a held fact missing, and the harness passes the full covenant table and what the waiver letter says |
 
 - **Both said no for the same reason, and both found a sentence I missed:** each found the coverage sentence I named, and each found the waiver-scope line, which Vault contradicts: "The letter waives the Q3 2024 breach on FAC-1844 for Harbor & Co" (`marlow/systems/vault.md`). One cause behind both: the harness passes flags and paths, not what the records say. Both ask for a check against the records before more wording checks.
-- **Claude audited my evidence and found two errors:** the grid in the repo comes from the after-class rerun for the never-say phrases, not the rerun the write-up cites, and the committed Harbor draft has the same problem; and Ledger holds three quarters after the breach, not four. The "four" came from wording Claude Code proposed and I accepted. Its point about Copperline also stands: a rule that never ran passed as a rule that found nothing.
 - **GPT-6 caught a number the draft hardened:** the blocker table says "$600,000" where the email says "About $600,000", because the request reader returns a number and the rules code writes the line from it. Claude didn't flag it. Neither reviewer saw the harness code or the access boundary.
+- **Claude audited my evidence and found two errors:** the grid in the repo comes from the after-class rerun for the never-say phrases, not the rerun the write-up cites, and the committed Harbor draft has the same problem; and Ledger holds three quarters after the breach, not four. The "four" came from wording Claude Code proposed and I accepted. Its point about Copperline also stands: a rule that never ran passed as a rule that found nothing.
