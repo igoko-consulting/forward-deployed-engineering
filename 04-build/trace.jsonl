@@ -1,0 +1,17 @@
+{"ts": "2026-12-10T18:31:00Z", "via": "marlow_adapter", "kind": "read", "name": "file", "target": "marlow/cases/harbor-request.md"}
+{"ts": "2026-12-10T18:31:00Z", "via": "marlow_adapter", "kind": "read", "name": "file", "target": "marlow/cast.md"}
+{"ts": "2026-12-10T18:31:00Z", "via": "marlow_adapter", "kind": "read", "name": "file", "target": "marlow/systems/memo.md"}
+{"ts": "2026-12-10T18:31:08Z", "via": "marlow_adapter", "kind": "read", "name": "file", "target": "marlow/policy/credit-policy.md"}
+{"ts": "2026-12-10T18:31:09Z", "via": "marlow_adapter", "kind": "read", "name": "file", "target": "marlow/policy/screen-rules.md"}
+{"ts": "2026-12-10T18:31:13Z", "via": "marlow_adapter", "kind": "read", "name": "file", "target": "02-workflow/decomposition.md"}
+{"ts": "2026-12-10T18:31:13Z", "via": "marlow_adapter", "kind": "read", "name": "file", "target": "03-access/access-boundary.md"}
+{"ts": "2026-12-10T18:31:28Z", "via": "marlow_adapter", "kind": "refused", "name": "ledger.read FAC-1844", "target": ""}
+{"ts": "2026-12-10T18:31:28Z", "via": "marlow_adapter", "kind": "refused", "name": "atlas.read CL-7781", "target": ""}
+{"ts": "2026-12-10T18:31:28Z", "via": "marlow_adapter", "kind": "refused", "name": "vault.lookup CL-7781", "target": ""}
+{"ts": "2026-12-10T18:31:28Z", "via": "marlow_adapter", "kind": "refused", "name": "screen.status CL-7781", "target": ""}
+{"ts": "2026-12-10T18:31:41Z", "via": "marlow_adapter", "kind": "tool", "name": "ledger.read", "target": "FAC-1844"}
+{"ts": "2026-12-10T18:31:42Z", "via": "marlow_adapter", "kind": "tool", "name": "atlas.read", "target": "CL-7781"}
+{"ts": "2026-12-10T18:31:42Z", "via": "marlow_adapter", "kind": "tool", "name": "vault.lookup", "target": "CL-7781"}
+{"ts": "2026-12-10T18:31:42Z", "via": "marlow_adapter", "kind": "tool", "name": "screen.status", "target": "CL-7781"}
+{"ts": "2026-12-10T18:33:05Z", "via": "marlow_adapter", "kind": "tool", "name": "memo.draft", "target": "Memo/CL-7781/draft/facility.md"}
+{"ts": "2026-12-10T18:35:46Z", "via": "marlow_adapter", "kind": "refused", "name": "memo.submit", "target": "CL-7781"}
