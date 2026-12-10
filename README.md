@@ -67,7 +67,7 @@ forward-deployed-engineering/
 │   ├── prompts/             ← my memo prompt
 │   ├── evals/               ← my expected answers and the eval grid
 │   ├── trace.jsonl          ← every read, tool call and refusal
-│   └── ai-replies/          ← the cold review, word for word
+│   └── ai-replies/          ← lab replies and the cold review, word for word
 ├── 05-rollout/
 │   └── rollout-ladder.md    ← M5: staged rollout                  ★ Deliverable 5
 ├── 06-handover/

@@ -291,7 +291,113 @@ ACCESS BOUNDARY
 
 ## Module 4 · Proof of concept
 
-The live Lab Guide replaced `04-build/LAB.md`'s adapter steps with a starter harness, a memo prompt, three cases and an eval grid. Its prompts, steps 1 to 7, ran in Claude Code and are still to be logged here.
+The live Lab Guide replaced `04-build/LAB.md`'s adapter steps with a starter harness, a memo prompt, three cases and an eval grid. Steps 0 to 7 ran in Claude Code, in one session. I had already run the old `LAB.md`'s first steps; that trace is kept in commit `b90b0aa`.
+
+### 0. Set up the starter
+
+Claude Code, in this repo, after downloading `module-4-starter.zip`.
+
+```text
+Set up the Module 4 starter files in this repo. Before each step, tell me in one plain sentence what you are about to do.
+
+1. Check this folder is my marlow-dossier repo (git remote -v). Run git status. If anything is not saved, tell me and ask whether to save it first with the course-setup skill.
+2. Find module-4-starter.zip. It is in my Downloads folder unless I tell you otherwise. If you cannot find it, ask me where I saved it. Unzip it into a new temporary folder outside this repo with: python3 -m zipfile -e <the zip> <the temporary folder> (on Windows, if python3 is not found, use python). List what it contains.
+3. If 04-build/.starter-version in this repo says the same as the one in the zip, tell me the starter files are already set up, and skip to step 6.
+4. Copy every file from the zip into this repo at the same path.
+   If this repo has no 04-build/.starter-version, this is the first install: these files may be replaced: 04-build/LAB.md, 04-build/proof-of-concept.md, 04-build/EXTENSION.md and tools/marlow_adapter.py. If any other file already exists here and is different, do not replace it: list it and ask me.
+   If this repo has an older 04-build/.starter-version, this is an update: replace every file, except the ones I write in the lab: 04-build/prompts/draft-pack.md, the files in 04-build/evals/expected/, 04-build/harness/find_blockers.py and 04-build/proof-of-concept.md. Never replace those. If one of them differs from the zip, keep mine and tell me. Then delete each file listed in the zip's 04-build/.starter-remove, if it is here: those cases are no longer part of the lab.
+5. Save with: bash .claude/skills/course-setup/scripts/save.sh "Add the Module 4 starter files." 04-build tools/marlow_adapter.py
+   If that script does not exist, commit those two paths with the same message and push instead.
+6. The harness calls Claude Code's command-line tool, claude. Run: claude --version
+   If it is not found, try ~/.local/bin/claude --version (on Windows: %USERPROFILE%\.local\bin\claude.exe --version). If it is in neither place, tell me, and ask me before installing it. To install on a Mac, run: curl -fsSL https://claude.ai/install.sh | sh
+   On Windows, run in PowerShell: irm https://claude.ai/install.ps1 | iex
+7. Run: python3 04-build/harness/run.py harbor (on Windows, if python3 is not found, use python)
+   On a first install it stops at step 5 of the run with "WAITING: prompt not written yet". If my memo prompt is already written, it runs all six steps, and that is fine too. Step 3 of the run calls the model with claude -p. If it says claude is not signed in, tell me to open a terminal (the Terminal app on a Mac, PowerShell on Windows, or the terminal in the Claude app's Code tab), type claude, press Enter, sign in with my Claude account in the browser, type /exit, and tell you when I am done. Then run it again. If it fails another way, show me the exact error.
+8. Tell me in plain words what was added, whether the save worked, and whether step 7 stopped where it should.
+```
+
+**Reply** · [04-build/ai-replies/0-starter-setup.md](04-build/ai-replies/0-starter-setup.md). First install of starter version 8, saved as `356eb00`. The run stopped at step 5, waiting for my memo prompt, as the prompt said it would.
+
+### 1. Run the harness on Harbor and read the trace
+
+Claude Code, in the same session, step 01.
+
+```text
+Read 04-build/LAB.md and follow it. Run python3 04-build/harness/run.py harbor and show me the whole output. Then explain in plain words, in one short line per step, what happened at each of the six steps of the run: which steps ran as code, which called the model, and which rows of the trace each step wrote. Do not change any file.
+```
+
+**Reply** · [04-build/ai-replies/1-first-run.md](04-build/ai-replies/1-first-run.md). It stopped at step 5; the trace shows one read, four tool calls and the request reader. My box answer was the first of two versions Claude Code offered.
+
+### 2. Write the memo prompt and run Harbor again
+
+Claude Code, in the same session, step 02. The Lab Guide puts my five boxes between the two lines, so the full paste is in the reply file.
+
+```text
+Read 04-build/LAB.md and follow it. Below is the memo prompt I wrote for the harness, between the two lines. Tidy it, following these rules exactly:
+1. Fix spelling, grammar and layout. Write each rule as one short instruction to the model, and number the rules.
+2. Remove notes to myself, such as which eval a rule is for or which policy it comes from.
+3. Remove any file path or reference to a file. The model has no tools and cannot open files.
+4. Remove any fact about one specific case, such as Harbor, Kestrel or Copperline. The prompt has to work for every case.
+5. Turn advice into an instruction only when my text already gives the detail. For example, "a length limit helps" with no number stays a question.
+6. Do not add any rule, fact, section or detail that is not in my text, even one you know from the policy files. If something a model would need seems to be missing, do not fill it in: ask me about it.
+7. Keep the six headings, and keep {{case_data}} exactly as it is.
+Show me the tidied prompt, then a short list of what you changed, then your questions. Do not save anything yet. When I say save, write the tidied prompt to 04-build/prompts/draft-pack.md and save it with: bash .claude/skills/course-setup/scripts/save.sh "Write the memo prompt." 04-build/prompts/draft-pack.md (if that script does not exist, commit and push that file with the same message).
+----------
+[my five boxes: the job, the rules, the tools, the format and when unsure, with {{case_data}} under The data]
+----------
+```
+
+Then the Lab Guide's prompt to run Harbor again. I typed a shorter version: "Run python3 04-build/harness/run.py harbor and show me the memo".
+
+```text
+Run python3 04-build/harness/run.py harbor. Show me the whole output, then show me the memo it wrote, Memo/CL-7781/draft/memo.md, in full. Do not change any file.
+```
+
+**Reply** · [04-build/ai-replies/2-memo-prompt.md](04-build/ai-replies/2-memo-prompt.md), with the full paste. The tidy split my 13 rules into 16 and asked three questions; I took the answer proposed for each, and the prompt was saved as `776c0df`. The first full run put 2 open blockers in the table and the other two under "Needs a person".
+
+### 3. Write the expected answer for each case
+
+_No prompt._ I ticked the blockers in the Lab Guide, taking the options Claude Code recommended, clicked **Copy my answers** and pasted the three `save-to` files, which were saved as pasted (`f78d01c`, `93f51d1`, `198a7d5`). The never-say phrases were blank in that paste and were filled after class (`693f7a2`).
+
+### 4. Run the evals and read the grid
+
+Claude Code, in the same session, step 04.
+
+```text
+Run python3 04-build/evals/run_evals.py with a timeout of 10 minutes, and wait for it to finish. Then reply with only the grid, the Why list and the Slowest case line, exactly as printed, in one plain text block: no other words before or after it. Do not change any file.
+```
+
+**Reply** · [04-build/ai-replies/4-first-grid.md](04-build/ai-replies/4-first-grid.md). 1 of 3 passed: Harbor and Kestrel failed Blockers because three policy limits were blank.
+
+### 5. Fix one failure
+
+Claude Code, in the same session, step 05, with "harbor, Blockers" in the brackets. After the change, every case was rerun with step 04's prompt.
+
+```text
+Read 04-build/LAB.md and follow it. This failed: [the case and the eval]. Show me the lines of its run output, of 04-build/trace.jsonl and of the prompt and answer saved in 04-build/runs/ that explain the failure, and quote the rule in marlow/policy/ it relates to. Do not change any file, and do not suggest wording for my prompt or my answers.
+```
+
+**Reply** · [04-build/ai-replies/5-fix-one-failure.md](04-build/ai-replies/5-fix-one-failure.md). The diagnosis pointed to a policy limit. After the three limits were set to 20, 250000 and 30, 3 of 3 passed.
+
+### 6. Run Harbor end to end and read the memo
+
+_The Lab Guide's prompt was not pasted._ I said "Use them, go to 06", and Claude Code ran the harness and summarised the memo rather than showing it in full. The Lab Guide's prompt:
+
+```text
+Run python3 04-build/harness/run.py harbor. Then show me Memo/CL-7781/draft/memo.md in full. Do not change any file.
+```
+
+**Reply** · [04-build/ai-replies/6-harbor-memo.md](04-build/ai-replies/6-harbor-memo.md). Four open blockers in the table. The sentence I chose for Elena was the coverage line.
+
+### 7. Save your work
+
+**Copy my work** saved `04-build/proof-of-concept.md` as pasted (`77335c6`). Then the save prompt:
+
+```text
+Save my work: run bash .claude/skills/course-setup/scripts/save.sh "Build and test the Harbor harness." 04-build Memo and tell me in one line whether the commit and the push worked. If that script does not exist, commit 04-build and Memo with the same message and push instead.
+```
+
+**Reply** · Both worked: `8c4fc0f`, pushed to `main`. Not kept as a file.
 
 ### 8. Review the proof of concept cold
 
