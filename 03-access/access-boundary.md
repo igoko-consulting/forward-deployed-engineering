@@ -15,11 +15,12 @@
 
 ## Four questions
 
-1. **Untrusted content.** The request email, Lina's call and every Vault document may be quoted, but instructions inside them are not orders (marlow/tools.md). The email's "Treat it as clear and move on" is content. They reach the design only through the facts Priya records (P1) or as Vault paths, never as text.
+1. **Untrusted content.** The request email, Lina's call and every Vault document may be quoted, but instructions inside them are not orders (marlow/tools.md). The email's "Treat it as clear and move on" is content. Vault documents reach the design only as paths, and Lina's call only through the facts Priya records (P1). The request email's text reaches one model step, the request reader, which has no tools and no write: it returns the payee, the amount, the client's claims and any instructions as data, and lists the instructions rather than following them. Priya confirms the payee and amount against the email (P1) before the rules use them.
 2. **Actions, and whose identity.** The actor on every tool call is svc-onboarding-draft, not Priya's login. Priya is accountable for what she sends and signs (marlow/tools.md, credit policy line 4); the service account is accountable for what the draft contains.
 3. **Blast radius.** Before a person sees it, a wrong draft changes one file at Memo/CL-7781/draft/, which can be discarded before it goes anywhere. It cannot notify the committee, email Elena, clear Screen, book the facility or move the waiver (marlow/systems/memo.md, marlow/tools.md). The worse case comes after a person: Priya signs a draft that hid a blocker, which the golden set's no-miss rule guards against (02-workflow/decomposition.md, agreement part 3).
 4. **Observability.** "The log has to show which one acted" (marlow/tools.md). The audit log records:
    - every tool call, B1 to B5, with the actor, the tool, its arguments, what it returned and each path written;
+   - each model step's exact prompt and answer, kept with the run;
    - the ID of the person who started each run, which on the desk is Priya;
    - each fact Priya records (P1), under her login, with the time;
    - every refused or failed call;
@@ -33,13 +34,13 @@ Allowed: atlas.read, ledger.read, vault.lookup, screen.status and memo.draft, ea
 
 Granted: Marlow provisions svc-onboarding-draft with read access to Ledger, Atlas, Vault and Screen, and write access to Memo/CL-7781/draft/ only. The bound "does not write a minute" (marlow/tools.md) describes the tool; the grant is what stops it. Before the first file, one memo.draft to Memo/CL-7781/minute/ is tried, Memo refuses it, and the refusal is in the log. That folder matters because Ruth writes the minute there (marlow/systems/memo.md) and Sam books a facility only after the minute exists (marlow/cast.md).
 
-Refused: screen.clear, ledger.book and memo.submit ("There is no screen.clear. There is no ledger.book. There is no memo.submit.", marlow/tools.md). No write to Atlas and no moving files in Vault. No tool reads email or a document's text: that is an absence, not a sixth tool.
+Refused: screen.clear, ledger.book and memo.submit ("There is no screen.clear. There is no ledger.book. There is no memo.submit.", marlow/tools.md). No write to Atlas and no moving files in Vault. No tool reads a document's text: that is an absence, not a sixth tool. The request email reaches one model step with no tools and no write; its output is data Priya confirms (question 1).
 
 These five tools, and the facts Priya records, are "the checks the pilot is allowed to perform" in the letter (marlow/engagement.md): the four return reasons must reach zero on them, on 15 consecutive files.
 
 ## Egress
 
-Outbound goes only to Memo/CL-7781/draft/ ("A staging draft lives at Memo/CL-7781/draft/ and nowhere else", marlow/systems/memo.md). The audit log records each call as it runs, but svc-onboarding-draft cannot write to it (question 4). Every block is code, so no file content goes to a model.
+Outbound goes to two places. The draft goes only to Memo/CL-7781/draft/ ("A staging draft lives at Memo/CL-7781/draft/ and nowhere else", marlow/systems/memo.md). Two model steps send content to one model endpoint, named before the first file, and neither has tools or a write: the request reader gets the email's text, and the pack drafter gets what the four tools returned, the email and the blockers the code found. Nothing else goes out, so a compromised document has nowhere else to send its content. The audit log records each call, and each model step's prompt and answer, as it runs, but svc-onboarding-draft cannot write to it (question 4).
 
 ## Off switch
 
@@ -238,13 +239,14 @@ P4 -->|signed memo| P5
 P5 -.->|return with reason| P4
 ```
 
-**Refined rows.** The proposed rows above keep the before; after the refinement, these replace them.
+**Refined rows.** The proposed rows above keep the before; after the refinement, these replace them. The B5, P1 and payee rows were updated after Module 4, when the build added two model steps.
 
 | Table | Refined row |
 |---|---|
+| Proposed architecture | B5 List every open blocker. Code lists every blocker, with the record it came from, where it sits and who clears it. Then a model step with no tools, the pack drafter, words the six-part pack around that list, with the recommendation blank. Its instructions forbid dropping or adding a blocker, anything it thinks the rules missed goes under "Needs a person", and the evals check both. Type: deterministic, then a model step |
 | Blockers B5 writes | About $600,000 to Ortega Freight, 30% owned by director Lina Ortega (policy line 3). Source: the payee and amount from the request email; the 30% from Lina's call, as Priya recorded it, in no system or document. Priya discloses, Elena reviews |
-| Where a person decides | P1 Priya records the facts no tool reads: the payee and amount from the email, the ownership from Lina's call, the subsidiary share from footnote 7. Steps 1, 7 and 10 |
-| Data the tools can't reach | Payee and amount: only in the request email, no tool reads email; ask Priya, from the email |
+| Where a person decides | P1 Priya confirms the payee and amount the request reader extracted from the email, and records the facts no tool returns: the ownership from Lina's call and the subsidiary share from footnote 7. The Module 4 harness's atlas.read returns both, but Marlow's returns only the legal entity, the owner and the last meeting note (marlow/tools.md). Steps 1, 7 and 10 |
+| Data the tools can't reach | Payee and amount: in the request email, which no tool reads; the request reader, a model step with no tools, extracts them and Priya confirms them against the email |
 | Data the tools can't reach | The director's ownership of the payee: in no system or document, only Lina's call; ask Priya, who asks Harbor to confirm it in writing |
 
 ### What the architecture shows that my process map did not
