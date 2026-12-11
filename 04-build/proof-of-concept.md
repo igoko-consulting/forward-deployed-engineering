@@ -36,7 +36,7 @@ Slowest case: 32s.
 - What was wrong: the prompt, a policy limit, the expected answer, the data, or the access? A policy limit
 - How you knew, from the run output or the trace: The harbor run output said "LIMIT NOT SET: RELATED_PARTY_AMOUNT or RELATED_PARTY_OWNERSHIP ... Rule 3 was skipped" and "LIMIT NOT SET: SUBSIDIARY_REVENUE_SHARE ... Rule 2 was skipped". The prompt saved in runs/ listed only two blockers under "Blockers the rules found", although the data held 34% of revenue, "not in Vault" and a 30% director holding.
 - The one change you made: Set the three blank policy limits in 04-build/harness/find_blockers.py from marlow/policy/credit-policy.md: SUBSIDIARY_REVENUE_SHARE = 20 (line 2, more than 20% of revenue), RELATED_PARTY_AMOUNT = 250000 (line 3, above $250,000), RELATED_PARTY_OWNERSHIP = 30 (line 3, a director who owns 30% or more). My VS Code save did not take, so Claude Code typed the values I chose, on my instruction.
-- What happened when you reran every case: 3 of 3 pass. Harbor and Kestrel moved from FAIL to PASS on Blockers; no other column changed. Copperline stayed PASS: Ivan Delmar owns 25% of the payee, below the 30% line, so no related-party blocker was added. Slowest case 36s.
+- What happened when you reran every case: 3 of 3 pass. Harbor and Kestrel Tools moved from FAIL to PASS on Blockers; no other column changed. Copperline stayed PASS: Ivan Delmar owns 25% of the payee, below the 30% line, so no related-party blocker was added. Slowest case 36s.
 
 ## The Harbor memo
 
