@@ -63,9 +63,12 @@ forward-deployed-engineering/
 ├── 04-build/
 │   ├── proof-of-concept.md  ← M4: the blocker check on three cases ★ Deliverable 4
 │   ├── NOTES.md             ← M4 notes and takeaways
+│   ├── cases/               ← the three cases: Harbor, Kestrel Tools, Copperline
+│   ├── access.md            ← what svc-onboarding-draft may read, and who granted it
 │   ├── harness/             ← the run, step by step, and the blocker rules
-│   ├── prompts/             ← my memo prompt
+│   ├── prompts/             ← my memo prompt, and the course's request reader
 │   ├── evals/               ← my expected answers and the eval grid
+│   ├── fallback/            ← the course's spare memo prompt, not used
 │   ├── trace.jsonl          ← every read, tool call and refusal
 │   └── ai-replies/          ← lab replies and the cold review, word for word
 ├── 05-rollout/
@@ -74,6 +77,7 @@ forward-deployed-engineering/
 │   └── handover.md          ← M6: the pack Sam runs               ★ Deliverable 6
 ├── tools/                   ← the Marlow adapter, from Module 4
 ├── evals/                   ← the first lab's Harbor check, replaced by 04-build/evals/
+├── Memo/                    ← the staging drafts, one folder per client id
 └── final-presentation.html  ← M6: the engagement in one page
 ```
 
