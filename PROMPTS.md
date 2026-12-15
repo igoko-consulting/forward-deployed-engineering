@@ -445,3 +445,49 @@ REQUEST EMAIL
 - **Both said no for the same reason, and both found a sentence I missed:** each found the coverage sentence I named, and each found the waiver-scope line, which Vault contradicts: "The letter waives the Q3 2024 breach on FAC-1844 for Harbor & Co" (`marlow/systems/vault.md`). One cause behind both: the harness passes flags and paths, not what the records say. Both ask for a check against the records before more wording checks.
 - **GPT-6 caught a number the draft hardened:** the blocker table says "$600,000" where the email says "About $600,000", because the request reader returns a number and the rules code writes the line from it. Claude didn't flag it. Neither reviewer saw the harness code or the access boundary.
 - **Claude audited my evidence and found two errors:** the grid in the repo comes from the after-class rerun for the never-say phrases, not the rerun the write-up cites, and the committed Harbor draft has the same problem; and Ledger holds three quarters after the breach, not four. The "four" came from wording Claude Code proposed and I accepted. Its point about Copperline also stands: a rule that never ran passed as a rule that found nothing.
+
+---
+
+## Module 5 · Rollout plan and incident note
+
+The live Lab Guide replaced `05-rollout/LAB.md`'s rung lab with two labs: a rollout plan that ends in the benchmark's pre-flight check, and a go-live run simulated in the page. Lab 1's one prompt and the debrief ran in Claude Code, in one session; Lab 2 ran in the page, with Claude Code advising between steps.
+
+### 1. Put the phases in order
+
+_No prompt._ I dragged the seven phases into the slides' order in the page: pre-production, benchmark, integrated testing, UAT, go-live, hypercare and the rest of the desk, 15 weeks in all.
+
+### 2. Write the benchmark's pre-flight check
+
+Claude Code, in this repo, 15 December 2026.
+
+```text
+Read marlow/engagement.md. Quote Dana Ruiz's pilot gate exactly, then list what she counts and the number each one has to reach. Do not change any file.
+```
+
+**Reply** · [05-rollout/ai-replies/2-dana-gate.md](05-rollout/ai-replies/2-dana-gate.md). The gate quoted in full, and six counts: 15 consecutive files, a median of 5 days or under, and each of the four return reasons at zero. I then asked what to type in the page's four boxes. Claude Code offered options with a recommendation for each, and I took the recommended one every time, with Dana's "fall to zero" for the level.
+
+### 3. Save the plan
+
+**Copy the plan** saved `05-rollout/rollout-ladder.md` (`bbac1ad`) and the live lab's `05-rollout/LAB.md` (`a266219`) as pasted. The page had joined its own "reaches" to my "fall to zero", so the sentence was fixed in its own commit (`fd25965`).
+
+### 4. Run the go-live
+
+_No Claude Code prompt._ Lab 2 runs in the page. What Priya said, what the trace and her screen showed, and the messages I sent: [05-rollout/ai-replies/4-go-live.md](05-rollout/ai-replies/4-go-live.md). My cause: the Screen feed timed out and the system wrote review instead of no answer. Triage: Fix today. Marlow IT fixed it by pointing the pilot at Northline's v3 feed; a canary on Kestrel Tools came back clear, then all six files were re-drafted.
+
+### 5. Write the incident note
+
+_No prompt._ The page assembled the note from my answers. It was saved as pasted (`4f196de`), then tidied in two commits with my approval (`7fca753`, `0936919`). After the lab, the pre-flight check gained a stop event for a Screen status the feed never returned (`bab3f8b`).
+
+### 6. Debrief
+
+Claude Code, in the same session, with the class's three debrief questions.
+
+```text
+for the debrief, provide answers for :
+
+1, Was this our fault, their fault, or both?
+2, What would have caught it at 00:02 instead of 09:30?
+3, Who handles this after 18 December?
+```
+
+**Reply** · [05-rollout/ai-replies/6-debrief.md](05-rollout/ai-replies/6-debrief.md). Both, with the harm ours; an alert on the first Screen timeout in a batch; and Sam, with the steps in his handover pack.

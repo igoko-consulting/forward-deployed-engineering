@@ -75,7 +75,8 @@ forward-deployed-engineering/
 ├── 05-rollout/
 │   ├── rollout-ladder.md    ← M5: the rollout plan and pre-flight check ★ Deliverable 5
 │   ├── incident-note.md     ← M5: the go-live incident note
-│   └── NOTES.md             ← M5 notes and takeaways
+│   ├── NOTES.md             ← M5 notes and takeaways
+│   └── ai-replies/          ← the lab reply, the go-live record and the debrief, word for word
 ├── 06-handover/
 │   └── handover.md          ← M6: the pack Sam runs               ★ Deliverable 6
 ├── tools/                   ← the Marlow adapter, from Module 4
