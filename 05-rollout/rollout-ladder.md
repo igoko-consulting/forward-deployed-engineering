@@ -5,7 +5,7 @@
 
 ## The benchmark pre-flight check
 
-> Move to integrated testing when the number of the four return reasons the draft misses on each file (missing source document, Vault file under the wrong legal entity, unresolved Screen status, undisclosed related-party use of proceeds), on the checks the pilot is allowed to perform reaches fall to zero on 15 consecutive real files, none of the three I tuned on; any miss resets the count, and any draft that states a fact Ledger, Atlas, Vault or Screen contradicts, shows a Screen review or block as clear, or fills in the recommendation has not been triggered.
+> Move to integrated testing when the number of the four return reasons the draft misses on each file (missing source document, Vault file under the wrong legal entity, unresolved Screen status, undisclosed related-party use of proceeds), on the checks the pilot is allowed to perform, reaches zero on 15 consecutive real files, none of the three I tuned on (any miss resets the count), and any draft that states a fact Ledger, Atlas, Vault or Screen contradicts, shows a Screen review or block as clear, or fills in the recommendation has not been triggered.
 
 ## Schedule
 
