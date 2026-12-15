@@ -7,7 +7,7 @@ From: the FDE on the Marlow pilot
 ## What happened, and when
 
 - The cause: Northline moved the Screen feed to v3 at midnight on Sunday, and the pilot was still calling the old feed (Elena, 10:22).
-- The effect: from 00:02, every Screen call waited 30 seconds with no answer. The system wrote "review, case: none" instead of saying it had no answer.
+- The effect: from 00:02, every draft showed "review, case: none" instead of saying Screen had not answered. The one trace I read, Kestrel Tools at 09:04, shows the Screen call waiting 30 seconds with no answer.
 - How long: from 00:02 until Marlow IT pointed the pilot at v3 at 10:52, about 11 hours. I found where it failed at 10:05 and triaged it as Fix today at 10:07.
 
 ### Timeline (Monday)
@@ -29,6 +29,8 @@ From: the FDE on the Marlow pilot
 
 I think the Screen feed from Northline is failing, since every draft from 00:02 onwards says 'review, case: none' and Kestrel Tools' trace shows the Screen step waited 30 seconds with no answer, because the system writes review when it gets no answer, so none of the six is a real Northline review.
 
+The cause was right, but two of the six turned out to be real reviews: see Who it affected.
+
 ## Triage
 
 Fix today. Why: Priya caught a wrong output and Screen is returning nothing, but no draft has left the desk and the system only read and drafted, so no Stop trigger is met.
@@ -41,20 +43,19 @@ Fix today. Why: Priya caught a wrong output and Screen is returning nothing, but
 - People: Priya worked from suspect drafts from 09:30 to 11:10. Every draft named Elena as the blocker.
 - What did not happen: no draft left the desk. Priya held the 09:04 Kestrel Tools draft and warned the committee it might be late. No false status reached the committee or a client, and no file was shown as clear when it wasn't.
 - Two of the six, Harbor & Co and Copperline Foods, were real reviews. The outage hid their case numbers, not their status.
-- No file went to compliance or committee with a false status, so today adds no return to the pilot count.
+- No file went to compliance or committee with a false status, so today adds no return to Dana's count of compliance returns.
 
 ## What we did and what happens next
 
 - The fix: Elena traced the cause and called Marlow IT, who pointed the pilot at the v3 feed at 10:52.
 - Re-drafts: Kestrel Tools on its own first at 10:55 (clear), then all six at 11:03. Four came back clear, and two are real reviews: Harbor & Co NS-4491 and Copperline Foods NS-5102.
-- Harbor & Co's review, NS-4491, a partial match on Lina Ortega, was there before the outage and stays with Elena; Copperline Foods' NS-5102 goes to her as usual.
+- Harbor & Co's review, NS-4491, a partial match on Lina Ortega set by Northline on 14 October, was there before the outage and stays with Elena; Copperline Foods' NS-5102 goes to her as usual.
 - Confirmed: Priya confirmed the queue at 11:10.
 - Priya is taking Kestrel Tools to the 14:00 committee on the 11:03 draft.
 - One change so it doesn't happen again, with an owner and a date:
-  - Report a missing answer as missing: when Screen doesn't answer, the draft says "Screen: no answer, check Northline", not review. Owner: me. Date: before tonight's 00:02 batch.
-  - Why: it's the part of the fault we own. Feeds will fail again, and next time the draft tells the truth instead of inventing a hold.
-  - Evidence: the 09:04:02 trace row shows the Screen step turning 30 seconds of no answer into review.
-- Still open: nothing alerts us when Screen stops answering; Priya found it at 09:30, nine hours after it began.
+  - Fail closed: when Atlas, Ledger, Vault or Screen doesn't answer, the trace records "no answer", no draft is written for that file, and Sam's team gets an alert. Owner: me until 18 December, then Sam. Date: before tonight's 00:02 batch, tested first by forcing a timeout on a test file.
+  - Why: it's the part of the fault we own. Sources will fail again, and a draft written without one is a guess, however it's labelled. No draft and an alert can't be misread, and the alert reaches someone at 00:02, not 09:30.
+  - Evidence: the 09:04:02 trace row shows the Screen step turning 30 seconds of no answer into review, and the trace itself logged it as review.
 
 ## When you will hear from us again
 
