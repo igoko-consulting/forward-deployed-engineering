@@ -491,3 +491,47 @@ for the debrief, provide answers for :
 ```
 
 **Reply** · [05-rollout/ai-replies/6-debrief.md](05-rollout/ai-replies/6-debrief.md). Both, with the harm ours; an alert on the first Screen timeout in a batch; and Sam, with the steps in his handover pack.
+
+### 7. Review the rollout plan cold
+
+GPT-6 (Temporary Chat), then Claude Opus 5.5 (incognito chat), 15 December 2026, with the rollout plan, the incident note, the go-live trace and queue, the engagement letter, the desk sample and the Module 4 proof of concept pasted in.
+
+```text
+You are head of operational risk at a regional bank. An engineer embedded by an AI vendor wrote the rollout plan below for a system that drafts committee packs on your commercial onboarding desk: code finds the compliance blockers on a credit file, a model with no tools drafts the pack, the relationship manager reads it and signs, and compliance reviews it. The plan ends its benchmark phase with a pre-flight check. On the first live morning the screening vendor's feed stopped answering, and the engineer wrote the incident note below. The bank funds a pilot only if, on 15 consecutive files, the median time from request to committee pack falls to 5 days or under and four recurring compliance return reasons fall to zero. The engineer leaves on 18 December; the bank's operations lead owns the system after that, if the handover fits on four pages. The plan and the note come first, then the go-live trace and queue, the sponsor's letter, last quarter's desk figures and the proof of concept the benchmark starts from.
+
+Read it cold and reply in under 300 words:
+1. Whether you would accept the pre-flight check as the gate to integrated testing, and what it counts wrongly or leaves out.
+2. Any claim in the incident note that the trace or the queue does not support, and whether the triage and the one change are enough to stop a repeat.
+3. Whether you would let the rollout continue past 18 December under this plan, yes or no, in one line, and the one change you would need first.
+
+ROLLOUT PLAN
+[paste 05-rollout/rollout-ladder.md, as it stood at commit bab3f8b]
+
+INCIDENT NOTE
+[paste 05-rollout/incident-note.md, as it stood at commit 0936919]
+
+GO-LIVE TRACE AND QUEUE
+[paste the Kestrel Tools raw log and Priya's two screens from 05-rollout/ai-replies/4-go-live.md]
+
+SPONSOR'S LETTER
+[paste marlow/engagement.md]
+
+LAST QUARTER ON THE DESK
+[paste marlow/desk-sample.md]
+
+PROOF OF CONCEPT
+[paste 04-build/proof-of-concept.md]
+```
+
+**How the two compared** · [GPT-6](05-rollout/ai-replies/7-cold-review.md#gpt-6) · [Claude](05-rollout/ai-replies/7-cold-review.md#claude)
+
+| | GPT-6 | Claude |
+|---|---|---|
+| The pre-flight check | Rejected: it tests blockers and wording, not facts against the source systems; nothing tests a missing or stale vendor answer; the 11-day baseline and 5-day target aren't in the gate | Not accepted: the draft marks its own work instead of being scored against what compliance returns; cycle time is left out; the trace logged the timeout as `"result": "review"`, so the check can't see its own trigger; nothing tests a silent source, other relationship managers or two analysts |
+| The incident note | Two unsupported claims: that none of the six was a real review, and that no Stop trigger was met. Fix today understates the control failure | "No return to the pilot count" is wrong by the plan's own stop rule, so triage should have been Stop; NS-4491's age and the v3 cause rest on Elena; "every Screen call" rests on one trace; the Friday 14:12 prompt change isn't mentioned |
+| The one change | Necessary, not enough: it needs feed monitoring, no drafting or signing on an unresolved status, an escalation and stop path, and an overnight batch that is tested, not watched | Not enough: it relabels Screen only, the trace still logs review, nothing alerts on the overnight batch, Atlas, Ledger and Vault aren't covered, and its owner leaves on Friday |
+| Past 18 December | No, until Sam owns a tested four-page operating model: monitoring, escalation, safe stops and two analysts running files without Priya or me | No: hypercare and the wider rollout would run with no owner. First: every source call fails closed, with "no answer" in the trace, no draft and an alert to Sam's team, written into the handover with Sam named |
+
+- **Both said no, and both want drafting to stop when a source is silent:** my one change makes the draft honest but still writes it. Claude's version is the sharper: every source system, "no answer" in the trace, no draft, and an alert to Sam's team, owned by Sam after 18 December.
+- **Claude found what the evidence can't show, and overreached twice:** the trace itself logged the timeout as "review", so the record can't tell silence from a real review, and the measure is scored by the system rather than against Elena's returns. But NS-4491 was set by Northline on 14 October in Screen's own record (`marlow/systems/screen.md`), which it wasn't given, and the note's "pilot count" is Dana's count of returns, not the benchmark's count.
+- **GPT-6 misread the note once and pushed hardest on triage:** the note does say Harbor & Co and Copperline Foods were real reviews; only "What we first thought" says none was. Its point that harm isn't only what leaves the building is fair, but the slides' Stop triggers are a wrong figure reaching a client or the system acting outside its limits, and neither happened.
