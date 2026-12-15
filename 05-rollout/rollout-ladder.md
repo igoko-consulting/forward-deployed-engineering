@@ -5,8 +5,9 @@
 
 ## The benchmark pre-flight check
 
-> Move to integrated testing when the number of the four return reasons the draft misses on each file (missing source document, Vault file under the wrong legal entity, unresolved Screen status, undisclosed related-party use of proceeds), judged against Elena's labelled returns for the same files, on the checks the pilot is allowed to perform, reaches zero on 15 consecutive real files, none of the three I tuned on (any miss resets the count), and any draft that states a fact Ledger, Atlas, Vault or Screen contradicts, reports anything a source system never returned, shows a Screen review or block as clear, or fills in the recommendation has not been triggered.
+> Move to integrated testing when the number of the four return reasons the draft misses on each file (missing source document, Vault file under the wrong legal entity, unresolved Screen status, undisclosed related-party use of proceeds), judged against the blockers Elena labels on the same files, on the checks the pilot is allowed to perform, reaches zero on 15 consecutive real files, none of the three I tuned on (any miss resets the count), and any draft that states a fact Ledger, Atlas, Vault or Screen contradicts, reports anything a source system never returned, shows a Screen review or block as clear, or fills in the recommendation has not been triggered.
 
+- Elena's golden set from Module 2 passes first, with no missed blocker; this count then starts.
 - The 15 files include one run with each source system made to time out. Each must end with "no answer" in the trace, no draft and an alert to Sam's team.
 - Cycle time isn't counted here: the evals time a draft, not a file. It is measured from request to committee pack on live files from go-live, against Dana's 5 days.
 

@@ -2,7 +2,7 @@
 
 To: Elena Voss (compliance) and Dana Ruiz (head of commercial banking)
 Cc: Priya Shah (relationship manager)
-From: the FDE on the Marlow pilot
+From: the embedded engineer on the Marlow pilot
 
 ## What happened, and when
 

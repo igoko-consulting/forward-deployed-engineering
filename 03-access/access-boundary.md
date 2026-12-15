@@ -23,7 +23,7 @@
    - each model step's exact prompt and answer, kept with the run;
    - the ID of the person who started each run, which on the desk is Priya;
    - each fact Priya records (P1), under her login, with the time;
-   - every refused or failed call;
+   - every refused or failed call, logged as failed and never as a result (added in Module 5);
    - each time svc-onboarding-draft is disabled or re-enabled.
 
    The log is append-only, svc-onboarding-draft cannot write to it, and it sits where Marlow's security reads it, so security can tell the service account from Priya's login the same day. The case doesn't say whether Marlow's existing log already does this, so Marlow confirms it before the first file.
@@ -47,6 +47,8 @@ Outbound goes to two places. The draft goes only to Memo/CL-7781/draft/ ("A stag
 Who turns the draft off the same day, without the model agreeing: Sam Okonkwo, by disabling svc-onboarding-draft. Every tool call runs as that account (marlow/tools.md), so one switch stops all five tools and no prompt is involved. Sam holds the switch from the first file, not from handover. The embedded engineer can ask him to use it but never holds it alone: Sam has declined to own "a prompt that lives on one person's laptop" (marlow/engagement.md), and a switch only the engineer can use is the same thing. Before the first file, Sam's team disables the account once as a test, and the log records it.
 
 What the relationship manager does that hour: Priya goes back to the manual file. Drafts already written stay unsent in Memo/CL-7781/draft/, and Priya discards them. Dana is told only if a wrong figure left the building.
+
+When a source system doesn't answer: if Atlas, Ledger, Vault or Screen doesn't answer, that file stops. The log records "no answer", no draft is written, and Sam's team gets an alert (added in Module 5).
 
 ## Signers
 
