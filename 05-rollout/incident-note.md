@@ -8,7 +8,7 @@ From: the FDE on the Marlow pilot
 
 The cause: Northline moved the Screen feed to v3 at midnight on Sunday, and the pilot was still calling the old feed (Elena, 10:22).
 The effect: from 00:02, every Screen call waited 30 seconds with no answer. The system wrote "review, case: none" instead of saying it had no answer.
-How long: from 00:02 until Marlow IT pointed the pilot at v3 at 10:52, about 11 hours. You found where it failed at 10:05 and triaged it as Fix today at 10:07.
+How long: from 00:02 until Marlow IT pointed the pilot at v3 at 10:52, about 11 hours. I found where it failed at 10:05 and triaged it as Fix today at 10:07.
 
 ### Timeline (Monday)
 
@@ -21,13 +21,11 @@ How long: from 00:02 until Marlow IT pointed the pilot at v3 at 10:52, about 11 
 - 10:17 Messaged Elena with the evidence.
 - 10:22 Elena: Northline moved the feed to v3 at midnight on Sunday. She calls Marlow IT.
 - 10:52 Marlow IT points the pilot at the v3 feed.
-- 10:55 Re-drafted Kestrel.
+- 10:55 Re-drafted Kestrel Tools on its own as a test: Screen clear.
 - 11:03 Re-drafted every file from the outage window (six files).
 - 11:10 Priya confirms the re-drafted queue.
 
 ## What we first thought
-
-think the Screen feed from Northline is failing, since the trace for Kestrel Tools' 09:04 draft shows the Screen step waited 30 seconds with no answer, because when the feed gets no answer the system writes 'review, case: none', so the six review lines are not real Northline reviews
 
 I think the Screen feed from Northline is failing, since every draft from 00:02 onwards says 'review, case: none' and Kestrel Tools' trace shows the Screen step waited 30 seconds with no answer, because the system writes review when it gets no answer, so none of the six is a real Northline review.
 
@@ -43,19 +41,21 @@ Drafted at 09:04: Kestrel Tools (CL-5120), Harbor & Co (CL-7781), Copperline Foo
 People: Priya worked from suspect drafts from 09:30 to 11:10. Every draft named Elena as the blocker.
 What did not happen: no draft left the desk. Priya held the 09:04 Kestrel Tools draft and warned the committee it might be late. No false status reached the committee or a client, and no file was shown as clear when it wasn't.
 Two of the six, Harbor & Co and Copperline Foods, were real reviews. The outage hid their case numbers, not their status.
+No file went to compliance or committee with a false status, so today adds no return to the pilot count.
 
 ## What we did and what happens next
 
 The fix: Elena traced the cause and called Marlow IT, who pointed the pilot at the v3 feed at 10:52.
 Re-drafts: Kestrel Tools on its own first at 10:55 (clear), then all six at 11:03. Four came back clear, and two are real reviews: Harbor & Co NS-4491 and Copperline Foods NS-5102.
+Harbor & Co's review, NS-4491, a partial match on Lina Ortega, was there before the outage and stays with Elena; Copperline Foods' NS-5102 goes to her as usual.
 Confirmed: Priya confirmed the queue at 11:10.
+Priya is taking Kestrel Tools to the 14:00 committee on the 11:03 draft.
 One change so it doesn't happen again, with an owner and a date:
-A. Report a missing answer as missing : when Screen doesn't answer, the draft says "Screen: no answer, check Northline", not review. Owner: you. Date: before tonight's 00:02 batch.
-Why: it's the part of the fault you own. Feeds will fail again, and next time the draft tells the truth instead of inventing a hold.
-What lifted it to 80%: both earlier trace rows show the system turning a 30-second no answer into "review".
+Report a missing answer as missing: when Screen doesn't answer, the draft says "Screen: no answer, check Northline", not review. Owner: me. Date: before tonight's 00:02 batch.
+Why: it's the part of the fault we own. Feeds will fail again, and next time the draft tells the truth instead of inventing a hold.
+Evidence: the 09:04:02 trace row shows the Screen step turning 30 seconds of no answer into review.
+Still open: nothing alerts us when Screen stops answering; Priya found it at 09:30, nine hours after it began.
 
 ## When you will hear from us again
 
-I will update you by tomorrow at 09:15, after checking the trace for tonight's 00:02 batch. That batch is where this started, and nobody watches it, so it's the first proof that the v3 feed and change A both hold.
-Alternative: 17:00 today, to confirm change A is live before the batch runs. It's earlier, but it proves less.
-Missed: the note doesn't say who it's for. Dana sponsors the pilot and hasn't been told anything today, so she should get it..
+I will update you by tomorrow at 09:15, after checking the trace for tonight's 00:02 batch. That batch is where this started, and it runs unattended, so it's the first proof that the v3 feed and the change above both hold.
