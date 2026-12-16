@@ -3,6 +3,16 @@
 > Module 3 · Design a System for the Client’s Environment
 > Client Harbor & Co, CL-7781, facility FAC-1844.
 
+## Summary for Elena and Sam
+
+Half a page for the two people who sign. The sections below are the detail.
+
+- **Granted:** svc-onboarding-draft reads Ledger, Atlas, Vault and Screen through five tools (atlas.read, ledger.read, vault.lookup, screen.status, memo.draft) and writes one staging draft, to Memo/CL-7781/draft/ and nowhere else. Two model steps, with no tools and no write, send content to one model endpoint named before the first file. Priya records the facts the tools can't reach: the payee and amount, the director's ownership of the payee, and the subsidiary's share of revenue.
+- **Refused:** screen.clear, ledger.book and memo.submit; any write to Atlas; moving files in Vault; any write outside the draft folder, the minute folder included. No tool reads a document's text. If a source system doesn't answer, that file stops and no draft is written.
+- **Who holds the switch:** Sam Okonkwo, from the first file. Disabling svc-onboarding-draft stops all five tools the same day, with no prompt involved, and Priya goes back to the manual file that hour. The embedded engineer can ask Sam to use it but never holds it alone.
+- **The tests that prove it, before the first file:** one memo.draft to Memo/CL-7781/minute/ is refused, and Sam's team disables the account once. Both are in the log, which Marlow confirms separates the service account from Priya's login.
+- **Who signs:** Elena Voss, Screen and the policy holes; Sam Okonkwo, the off switch; Dana Ruiz, the spend.
+
 ## Who holds what
 
 | System | Who holds it | What I would ask them for | The data it gives the design |
@@ -195,7 +205,7 @@ P5 -.->|return with reason| P4
 
 ### What I refined
 
-Lina Ortega's 30% ownership of Ortega Freight is not in the request email. The email names the payee and amount only; the 30% came from Lina's call (process map step 7) and sits in no system or document. Change the R to P1 arrow to payee and amount, add an untrusted input node for Lina's call that feeds the ownership to P1, and cite the call, not the email, as the source of the ownership. Priya asks Harbor to confirm the ownership in writing.
+Lina Ortega's 30% ownership of Ortega Freight is not in the request email. The email names the payee and amount only; the 30% came from Lina's call (process map step 7) and sits in no system of record, only Priya's own note. Change the R to P1 arrow to payee and amount, add an untrusted input node for Lina's call that feeds the ownership to P1, and cite the call, not the email, as the source of the ownership. Priya asks Harbor to confirm the ownership in writing.
 
 ### After: my refined architecture
 
@@ -246,11 +256,11 @@ P5 -.->|return with reason| P4
 | Table | Refined row |
 |---|---|
 | Proposed architecture | B5 List every open blocker. Code lists every blocker, with the record it came from, where it sits and who clears it. Then a model step with no tools, the pack drafter, words the six-part pack around that list, with the recommendation blank. Its instructions forbid dropping or adding a blocker, anything it thinks the rules missed goes under "Needs a person", and the evals check both. Type: deterministic, then a model step |
-| Blockers B5 writes | About $600,000 to Ortega Freight, 30% owned by director Lina Ortega (policy line 3). Source: the payee and amount from the request email; the 30% from Lina's call, as Priya recorded it, in no system or document. Priya discloses, Elena reviews |
+| Blockers B5 writes | About $600,000 to Ortega Freight, 30% owned by director Lina Ortega (policy line 3). Source: the payee and amount from the request email; the 30% from Lina's call, in no system of record, only Priya's own note. Priya discloses, Elena reviews |
 | Where a person decides | P1 Priya confirms the payee and amount the request reader extracted from the email, and records the facts no tool returns: the ownership from Lina's call and the subsidiary share from footnote 7. The Module 4 harness's atlas.read returns both, but Marlow's returns only the legal entity, the owner and the last meeting note (marlow/tools.md). Steps 1, 7 and 10 |
 | Data the tools can't reach | Payee and amount: in the request email, which no tool reads; the request reader, a model step with no tools, extracts them and Priya confirms them against the email |
-| Data the tools can't reach | The director's ownership of the payee: in no system or document, only Lina's call; ask Priya, who asks Harbor to confirm it in writing |
+| Data the tools can't reach | The director's ownership of the payee: in no system of record, only Priya's own note of Lina's call; ask Priya, who asks Harbor to confirm it in writing |
 
 ### What the architecture shows that my process map did not
 
-The data no system holds. The map put Lina's 30% into Priya's own notes (step 7a), then moved it into step 1 as an input. Drawing the arrows showed it sits in no system or document, only in a phone call, so the related-party blocker rests on Priya's word until Harbor confirms it in writing. It also caught an error in my Module 2 agreement, which sourced the ownership from the email. The map showed who did each step; the architecture shows which tool moves which data, and that the only write is one staging draft.
+The data no system holds. The map put Lina's 30% into Priya's own notes (step 7a), then moved it into step 1 as an input. Drawing the arrows showed it sits in no system of record, only Priya's own note of a phone call, so the related-party blocker rests on Priya's word until Harbor confirms it in writing. It also caught an error in my Module 2 agreement, which sourced the ownership from the email. The map showed who did each step; the architecture shows which tool moves which data, and that the only write is one staging draft.
