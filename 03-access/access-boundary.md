@@ -10,7 +10,7 @@ Half a page for the two people who sign. The sections below are the detail.
 - **Granted:** svc-onboarding-draft reads Ledger, Atlas, Vault and Screen through five tools (atlas.read, ledger.read, vault.lookup, screen.status, memo.draft) and writes one staging draft, to Memo/CL-7781/draft/ and nowhere else. Two model steps, with no tools and no write, send content to one model endpoint named before the first file. Priya records the facts the tools can't reach: the payee and amount, the director's ownership of the payee, and the subsidiary's share of revenue.
 - **Refused:** screen.clear, ledger.book and memo.submit; any write to Atlas; moving files in Vault; any write outside the draft folder, the minute folder included. No tool reads a document's text. If a source system doesn't answer, that file stops and no draft is written.
 - **Who holds the switch:** Sam Okonkwo, from the first file. Disabling svc-onboarding-draft stops all five tools the same day, with no prompt involved, and Priya goes back to the manual file that hour. The embedded engineer can ask Sam to use it but never holds it alone.
-- **The tests that prove it, before the first file:** one memo.draft to Memo/CL-7781/minute/ is refused, and Sam's team disables the account once. Both are in the log, which Marlow confirms separates the service account from Priya's login.
+- **The tests that prove it, before the first file:** one memo.draft to Memo/CL-7781/minute/ is refused, and Sam's team disables the account once. Both are in the log, which Marlow confirms separates the service account from Priya's login. Marlow also confirms the disable cuts off the model endpoint.
 - **Who signs:** Elena Voss, Screen and the policy holes; Sam Okonkwo, the off switch; Dana Ruiz, the spend.
 
 ## Who holds what
@@ -59,6 +59,8 @@ Who turns the draft off the same day, without the model agreeing: Sam Okonkwo, b
 What the relationship manager does that hour: Priya goes back to the manual file. Drafts already written stay unsent in Memo/CL-7781/draft/, and Priya discards them. Dana is told only if a wrong figure left the building.
 
 When a source system doesn't answer: if Atlas, Ledger, Vault or Screen doesn't answer, that file stops. The log records "no answer", no draft is written, and Sam's team gets an alert (added in Module 5).
+
+The model endpoint: the two model steps call one endpoint (Egress), which is not one of the five tools. Before the first file, Marlow confirms that disabling svc-onboarding-draft also cuts off that endpoint, so the switch stops the model calls too (added after the tutor's review).
 
 ## Signers
 
