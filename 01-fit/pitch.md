@@ -45,4 +45,4 @@ Median cycle time, request to committee pack, on 15 consecutive live files: 5 da
 
 ## 6. The ask
 
-From Dana: the pilot slice, the cycle-time definition, and 30 minutes a week until 20 November. From Sam: the two analysts who will run a file without me, and where the system must run for him to own it. From compliance: last quarter's returns log with reasons, the policy extract that defines a source document and a related-party disclosure, and someone to label past files as our test set.
+From Dana: the pilot slice, the cycle-time definition, and 30 minutes a week until 20 November. From Sam: the two analysts who will run a file without the relationship manager who built the prototype, and where the system must run for him to own it. From compliance: last quarter's returns log with reasons, the policy extract that defines a source document and a related-party disclosure, and someone to label past files as our test set.

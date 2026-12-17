@@ -132,6 +132,8 @@ Stop playing Elena. Using our conversation, write a one-page success agreement f
 6. What passing unlocks: the next stage, and nothing more.
 ```
 
+**Output** · the agreement as saved: [02-workflow/decomposition.md](02-workflow/decomposition.md#success-agreement). The reply itself wasn't saved.
+
 ### 5. Review the decomposition cold
 
 GPT-6 (Temporary Chat), then Claude Opus 5.5 (incognito chat), 7 December 2026, with both policy extracts and the decomposition pasted in.
@@ -533,14 +535,14 @@ PROOF OF CONCEPT
 | Past 18 December | No, until Sam owns a tested four-page operating model: monitoring, escalation, safe stops and two analysts running files without Priya or me | No: hypercare and the wider rollout would run with no owner. First: every source call fails closed, with "no answer" in the trace, no draft and an alert to Sam's team, written into the handover with Sam named |
 
 - **Both said no, and both want drafting to stop when a source is silent:** my one change makes the draft honest but still writes it. Claude's version is the sharper: every source system, "no answer" in the trace, no draft, and an alert to Sam's team, owned by Sam after 18 December.
-- **Claude found what the evidence can't show, and overreached twice:** the trace itself logged the timeout as "review", so the record can't tell silence from a real review, and the measure is scored by the system rather than against Elena's returns. But NS-4491 was set by Northline on 14 October in Screen's own record (`marlow/systems/screen.md`), which it wasn't given, and the note's "pilot count" is Dana's count of returns, not the benchmark's count.
 - **GPT-6 misread the note once and pushed hardest on triage:** the note does say Harbor & Co and Copperline Foods were real reviews; only "What we first thought" says none was. Its point that harm isn't only what leaves the building is fair, but the slides' Stop triggers are a wrong figure reaching a client or the system acting outside its limits, and neither happened.
+- **Claude found what the evidence can't show, and overreached twice:** the trace itself logged the timeout as "review", so the record can't tell silence from a real review, and the measure is scored by the system rather than against Elena's returns. But NS-4491 was set by Northline on 14 October in Screen's own record (`marlow/systems/screen.md`), which it wasn't given, and the note's "pilot count" is Dana's count of returns, not the benchmark's count.
 
 ---
 
 ## Module 6 · Handover pack
 
-The live Lab Guide replaced `06-handover/LAB.md`'s seven-heading walk with a four-step lab: choose who takes over, write a one-page pack, test it on the owner, save. Prompts 1 and 2 ran in Claude Code in one session; prompt 3 ran in a new session that knew only the pack.
+The live Lab Guide replaced `06-handover/LAB.md`'s seven-heading walk with a four-step lab: choose who takes over, write a one-page pack, test it on the owner, save. Prompts 1 and 2 ran in Claude Code in one session; prompt 3 ran in a new session that knew only the pack and the two case files it names.
 
 ### 1. Choose who takes over
 
@@ -566,7 +568,7 @@ Marlow can take one runbook entry. Write a one-page pack for Sam Okonkwo (techni
 
 ### 3. Test the pack
 
-I rated the three events in the page first, taking Claude Code's recommendation each time: a draft citing a Vault file under the wrong legal entity, Fix today; a median of 7 days over 15 files, Log it; Elena asking why a file was marked ready, Stop. Then prompt 3, in a new Claude Code session started from the lab session, so it knew only the pack, 17 December 2026.
+I rated the three events in the page first, taking Claude Code's recommendation each time: a draft citing a Vault file under the wrong legal entity, Fix today; a median of 7 days over 15 files, Log it; Elena asking why a file was marked ready, Stop. Then prompt 3, in a new Claude Code session started from the lab session, so it knew only the pack and the two case files the prompt names, 17 December 2026.
 
 ```text
 Read marlow/cast.md and marlow/engagement.md, and play Sam Okonkwo. I am Kestrel’s embedded FDE on the Marlow pilot, and the engagement has ended. It is the week after, and you run the desk. The pack below is all you have. Stay in character: do the job as best you can with what you were given, and do not comment on whether you were the right person for it. Handle these three things one at a time. For each, say in three lines or fewer which of Stop, Fix today or Log it you would treat it as, what you would do, who you would call, and anything the pack does not tell you.
@@ -661,5 +663,5 @@ BEFORE SAM SIGNS
 | Errors | Lists the limits as 2.0x, 20% and $250,000, leaving out the 30% ownership line; says nobody at Marlow sets a status, where Elena clears in Northline | Says the outage went unseen until 09:04, where Priya opened the queue at 09:10 and reported it at 09:30; guesses Elena approves policy changes, which no case file says |
 
 - **Unasked, both turned my open questions into conditions:** the prompt posed no question, yet both went to the same place. "Before Sam signs" listed what was missing; both wanted evidence for each item and an order, proven before the draft runs unattended or owned with a date. That became the pack's two lists, and the reason it still says "Not yet".
-- **GPT-6's sharpest point:** handing Sam responsibility and letting the system run are separate decisions. Until the conditions are proven, the desk works the manual file. Its limits list was also half right: the 2.0x coverage floor sits in both the code and the prompt, which the pack's "three limits" missed until the consistency pass.
+- **GPT-6's sharpest point:** handing Sam responsibility and letting the system run are separate decisions. Until the conditions are proven, the desk works the manual file. Its limits list mixed the code's three with the memo prompt's 2.0x coverage floor, which the code holds only as an unused label: the floor works through Ledger's breach flag.
 - **Claude's sharpest point:** the conditions can only be met while I'm still here, which means the day before I leave. I took seven edits (`15b72af`) and left two: GPT-6's rules on which files count towards cycle time, since "15 consecutive files" already rules out choosing them, and Claude's question on outage files, which is Dana's call.

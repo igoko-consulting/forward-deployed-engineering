@@ -116,5 +116,5 @@ Noted: the Lab Guide's prompts replace `LAB.md`'s steps, so I've dropped the AI-
 
 ## What it fed
 
-- **The "Who holds what" table** in the [access boundary](../access-boundary.md#who-holds-what): I took all five recommended asks and data lines, then changed the holders to full names and set Screen to "Elena Voss (Vendor - Northline runs it)" and Memo to "Ruth Pell writes the minutes".
+- **The "Who holds what" table** in the [access boundary](../access-boundary.md#who-holds-what): I took all five recommended asks and data lines, then changed the holders to full names and set Screen to "Elena Voss (Vendor - Northline runs it)" and Memo to "Ruth Pell writes the minutes". (Later revised to "Elena Voss (Northline runs it)" and "the minute".)
 - **Not added:** the line under the map about the related-party gap. It came back in Lab 2, where the rubric check found the ownership's source was wrong.
