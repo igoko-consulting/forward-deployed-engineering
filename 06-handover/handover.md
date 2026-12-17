@@ -21,17 +21,35 @@ The embedded engineer leaves on Friday 18 December 2026. The desk keeps what is 
 
 | Who | Does | Does not |
 |---|---|---|
-| Sam Okonkwo, technical owner | Owns the pilot from 19 December. Holds the off switch: disables `svc-onboarding-draft` the same day a draft is wrong, without the model agreeing. His team gets the alert when a source system doesn't answer, and owns the fail-closed change. | Own a prompt that lives on one person's laptop |
+| Sam Okonkwo, technical owner | Owns the pilot from 19 December. Holds the off switch: disables `svc-onboarding-draft` the same day he calls Stop, without the model agreeing. His team gets the alert when a source system doesn't answer, and owns the fail-closed change. | Own a prompt that lives on one person's laptop |
 | Sam's two analysts | Run a file from this pack. Pass each blocker to the person who clears it. | Clear, submit, book or move a Vault file: the pilot has no such tool |
-| Priya Shah, domain champion | Answers users' questions about the draft. Confirms what the request reader took from the email, records what no tool returns, and signs what goes to committee. | Own the pilot, or run a file for the analysts: they manage without her |
+| Each file's relationship manager | Confirms what the request reader took from the email, records what no tool returns, clears the blockers below that are theirs, and signs what goes to committee. | |
+| Priya Shah, domain champion | Answers users' questions about the draft. Does the relationship manager's part on her own files only. | Own the pilot, or run a file for the analysts: they manage without her |
 | Elena Voss, compliance | Clears or escalates a Screen `review` in Northline. Returns a memo that breaks policy. | Fix the folder |
+| `svc-onboarding-draft` | Reads Ledger, Atlas, Vault and Screen, and writes one staging draft listing every blocker, where it sits and who clears it. | Write that a file is ready while a blocker is open, or fill in the recommendation |
 | Marlow IT | Points the pilot at the Screen feed | |
 | Northline | Runs Screen and sets each status | Work for Marlow: no one at Marlow is a Northline analyst |
 | Dana Ruiz, sponsor | Is told if a wrong figure left the building | |
 
-Nobody on the desk sets a Screen status: not Priya, not the service account.
+Nobody on the desk sets a Screen status: not a relationship manager, not the service account.
 
-Sources: marlow/cast.md, marlow/engagement.md, marlow/tools.md, marlow/policy/screen-rules.md, 03-access/access-boundary.md, 05-rollout/incident-note.md.
+**Who clears each blocker the draft lists**
+
+| Blocker | Who clears it |
+|---|---|
+| A required source document is missing | The relationship manager asks the client for it |
+| A Vault file sits under the wrong legal entity | The relationship manager moves it: moving a file is a human action |
+| Screen says `review` or `block` | Elena. On `block` the file does not go to committee |
+| Use of proceeds above $250,000 to a related party, including a director who owns 30% or more of the payee | The relationship manager discloses it in its own section, and Elena reviews it |
+
+**How serious**
+- **Stop:** harm has reached a customer, or the system acted outside its limits. Sam disables `svc-onboarding-draft` that day, and relationship managers go back to the manual file that hour.
+- **Fix today:** the system is wrong or down, and nobody outside has been hurt.
+- **Log it:** it can wait for the review call.
+
+**Where it lives:** the prompts are in `04-build/prompts/`, and the rules and the three policy limits in `04-build/harness/find_blockers.py`. The limits are also written into the memo prompt, `04-build/prompts/draft-pack.md`, so a policy change means changing both and rerunning every case.
+
+Sources: marlow/cast.md, marlow/engagement.md, marlow/tools.md, marlow/desk-sample.md, marlow/policy/credit-policy.md, marlow/policy/screen-rules.md, marlow/systems/vault.md, 03-access/access-boundary.md, 04-build/prompts/draft-pack.md, 02-workflow/decomposition.md, 05-rollout/incident-note.md.
 
 ## Part 2: Runbook entry
 
@@ -53,12 +71,12 @@ Sources: marlow/cast.md, marlow/engagement.md, marlow/tools.md, marlow/policy/sc
 4. Re-draft one known file on its own as a test. Kestrel Tools (CL-5120) came back `clear` at 10:55.
 5. Re-draft every file from the window. Six went at 11:03.
 6. Send every file that still says `review` or `block` to Elena. Two of the six were real reviews, Harbor & Co NS-4491 and Copperline Foods NS-5102: an outage hides real reviews among false ones.
-7. Priya confirms the re-drafted queue (11:10). Users work from the new drafts only.
+7. The relationship managers confirm the re-drafted queue (Priya did at 11:10). Users work from the new drafts only.
 8. Read the trace of the next 00:02 batch. It runs unattended, so it is the first proof the fix holds.
 
 **When to stop and call:**
 - **Fix today** while no draft from the window has left the desk: the system only read and drafted.
-- **Stop** if a draft with a false Screen status has left the desk, or any draft shows `review` or `block` as `clear`. Sam disables `svc-onboarding-draft` that day, Priya goes back to the manual file that hour, and Dana is told only if a wrong figure left the building.
+- **Stop** if a draft with a false Screen status has left the desk, or any draft shows `review` or `block` as `clear`. Sam disables `svc-onboarding-draft` that day, relationship managers go back to the manual file that hour, and Dana is told only if a wrong figure left the building.
 - **Call Elena** for any file still on `review` or `block` after the re-draft. Only she clears or escalates.
 - **Call Marlow IT** for the feed (step 3).
 
@@ -66,16 +84,17 @@ Sources: marlow/cast.md, marlow/engagement.md, marlow/tools.md, marlow/policy/sc
 
 **What to tell users:** what happened, which files, what to do now, and when they'll hear next. For example: "Screen hasn't answered since 00:02. Drafts since then don't show a real Screen status. Work these files by hand and hold any pack from that window. Some reviews may be real: Elena will confirm each one. Next update at [a time Sam's team controls]." On go-live day Priya held the Kestrel Tools pack and warned the committee it might be late.
 
-**Missing from the files:**
+**Before Sam signs:**
 - Whether fail closed is live. It was due before the 00:02 batch after go-live, tested on a forced timeout, and no file says it was done.
 - Where the alert lands, and who on Sam's team reads it at 00:02.
 - A named Marlow IT contact, in and out of hours.
 - Whether Northline gives notice of feed changes, and who at Marlow hears it. Nobody has said whether Marlow IT was warned about v3.
 - Where the manual file is written down.
-- Where the live trace sits at Marlow, and who can read it.
+- Where the live trace, the prompts and the code sit on Marlow's systems, and who can read and change them.
 - Whether Sam's team has run the disable test, and whether disabling the account also cuts off the model endpoint.
 - When Sam switches the draft back on. The files say only that after any fix the whole set runs again.
-- The names of the two analysts.
+- The memo prompt names Priya as relationship manager on every file. It has to name each file's own.
+- The names of the two analysts, and one real file run start to finish by them, with the relationship manager only signing.
 
 Sources: 05-rollout/incident-note.md, 05-rollout/rollout-ladder.md, 05-rollout/NOTES.md, 03-access/access-boundary.md, 02-workflow/decomposition.md, marlow/systems/screen.md.
 
