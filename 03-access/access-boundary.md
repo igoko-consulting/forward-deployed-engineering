@@ -147,44 +147,61 @@ Left out: Dana's committee slot, Ruth's minute and Sam's booking. All three come
 | Whether Elena's clear has reached the feed | screen.status reads a subscribed feed | Elena |
 
 ```mermaid
-flowchart LR
-L[Ledger, held by Sam Okonkwo and team]
-A[Atlas, held by relationship data team]
-V[Vault, filed by Priya Shah]
-S[Screen, held by Elena, run by Northline]
-M[Memo, drafted by Priya, minuted by Ruth]
-R[Request email from Marcus, untrusted]
-B1[Read the client record, code]
-B2[Check the breach flag, code]
-B3[Find the waiver, code]
-B4[Find the subsidiary pack, code]
-B5[List every open blocker, code]
-LOG[Audit log of every tool call]
-P1[Priya records facts no tool reads]
-P2[Priya moves the misfiled waiver]
-P3[Priya asks Marcus for the pack]
-P4[Priya reviews, signs and sends]
-P5[Elena clears Screen or returns memo]
-A -->|atlas.read: legal entity, owner, note| B1
-L -->|ledger.read: breach flags, coverage| B2
-V -->|vault.lookup: waiver path| B3
-V -->|vault.lookup: subsidiary pack path| B4
-S -->|screen.status: status, match string| B5
-R -.->|payee, amount, ownership| P1
-V -.->|footnote 7, subsidiary share| P1
-P1 -->|recorded payee, amount, ownership, share| B5
-B1 -->|legal entity, owner, note| B5
-B2 -->|open breach, waiver needed| B5
-B3 -->|waiver path, entity match| B5
-B4 -->|subsidiary pack found or missing| B5
-B5 ==>|memo.draft: staging draft| M
-B5 -.->|all tool calls| LOG
-M -->|waiver in wrong folder| P2
-M -->|subsidiary pack missing| P3
-M -->|every blocker with source| P4
-P4 -->|signed memo| P5
-P5 -.->|return with reason| P4
+flowchart TB
+    L["Ledger, held by Sam<br/>Okonkwo and team"]
+    A["Atlas, held by<br/>relationship data team"]
+    V["Vault, filed by Priya<br/>Shah"]
+    S["Screen, held by Elena,<br/>run by Northline"]
+    M["Memo, drafted by Priya,<br/>minuted by Ruth"]
+    R["Request email from<br/>Marcus, untrusted"]
+    B1["Read the client record,<br/>code"]
+    B2["Check the breach flag,<br/>code"]
+    B3["Find the waiver, code"]
+    B4["Find the subsidiary<br/>pack, code"]
+    B5["List every open blocker,<br/>code"]
+    LOG["Audit log of every tool<br/>call"]
+    P1["Priya records facts no<br/>tool reads"]
+    P2["Priya moves the misfiled<br/>waiver"]
+    P3["Priya asks Marcus for<br/>the pack"]
+    P4["Priya reviews, signs and<br/>sends"]
+    P5["Elena clears Screen or<br/>returns memo"]
+    A -->|"atlas.read: legal<br/>entity, owner, note"| B1
+    L -->|"ledger.read: breach<br/>flags, coverage"| B2
+    V -->|"vault.lookup: waiver<br/>path"| B3
+    V -->|"vault.lookup:<br/>subsidiary pack path"| B4
+    S -->|"screen.status: status,<br/>match string"| B5
+    R -.->|"payee, amount,<br/>ownership"| P1
+    V -.->|"footnote 7, subsidiary<br/>share"| P1
+    P1 -->|"recorded payee,<br/>amount, ownership,<br/>share"| B5
+    B1 -->|"legal entity, owner,<br/>note"| B5
+    B2 -->|"open breach, waiver<br/>needed"| B5
+    B3 -->|"waiver path, entity<br/>match"| B5
+    B4 -->|"subsidiary pack found<br/>or missing"| B5
+    B5 ==>|"memo.draft: staging<br/>draft"| M
+    B5 -.->|"all tool calls"| LOG
+    M -->|"waiver in wrong folder"| P2
+    M -->|"subsidiary pack<br/>missing"| P3
+    M -->|"every blocker with<br/>source"| P4
+    P4 -->|"signed memo"| P5
+    P5 -.->|"return with reason"| P4
+    classDef system fill:#eef2f7,stroke:#495057,color:#111
+    classDef input fill:#fff3bf,stroke:#e67700,color:#111
+    classDef code fill:#e8eefc,stroke:#3b5bdb,color:#111
+    classDef model fill:#f3e8ff,stroke:#7048e8,color:#111
+    classDef person fill:#fdebd9,stroke:#d9480f,color:#111
+    classDef stop fill:#ffe3e3,stroke:#c92a2a,color:#111
+    classDef log fill:#f1f3f5,stroke:#868e96,color:#111
+    class L,A,V,S,M system
+    class R input
+    class B1,B2,B3,B4,B5 code
+    class P1,P2,P3,P4,P5 person
+    class LOG log
 ```
+
+The same diagram as an image:
+
+![Proposed architecture](marlow-system-proposed.png)
+
 
 ### Rubric
 
@@ -212,46 +229,63 @@ Lina Ortega's 30% ownership of Ortega Freight is not in the request email. The e
 ### After: my refined architecture
 
 ```mermaid
-flowchart LR
-L[Ledger, held by Sam Okonkwo and team]
-A[Atlas, held by relationship data team]
-V[Vault, filed by Priya Shah]
-S[Screen, held by Elena, run by Northline]
-M[Memo, drafted by Priya, minuted by Ruth]
-R[Request email from Marcus, untrusted]
-C[Call with Lina Ortega, untrusted]
-B1[Read the client record, code]
-B2[Check the breach flag, code]
-B3[Find the waiver, code]
-B4[Find the subsidiary pack, code]
-B5[List every open blocker, code]
-LOG[Audit log of every tool call]
-P1[Priya records facts no tool reads]
-P2[Priya moves the misfiled waiver]
-P3[Priya asks Marcus for the pack]
-P4[Priya reviews, signs and sends]
-P5[Elena clears Screen or returns memo]
-A -->|atlas.read: legal entity, owner, note| B1
-L -->|ledger.read: breach flags, coverage| B2
-V -->|vault.lookup: waiver path| B3
-V -->|vault.lookup: subsidiary pack path| B4
-S -->|screen.status: status, match string| B5
-R -.->|payee and amount| P1
-C -.->|ownership of Ortega Freight| P1
-V -.->|footnote 7, subsidiary share| P1
-P1 -->|recorded payee, amount, ownership, share| B5
-B1 -->|legal entity, owner, note| B5
-B2 -->|open breach, waiver needed| B5
-B3 -->|waiver path, entity match| B5
-B4 -->|subsidiary pack found or missing| B5
-B5 ==>|memo.draft: staging draft| M
-B5 -.->|all tool calls| LOG
-M -->|waiver in wrong folder| P2
-M -->|subsidiary pack missing| P3
-M -->|every blocker with source| P4
-P4 -->|signed memo| P5
-P5 -.->|return with reason| P4
+flowchart TB
+    L["Ledger, held by Sam<br/>Okonkwo and team"]
+    A["Atlas, held by<br/>relationship data team"]
+    V["Vault, filed by Priya<br/>Shah"]
+    S["Screen, held by Elena,<br/>run by Northline"]
+    M["Memo, drafted by Priya,<br/>minuted by Ruth"]
+    R["Request email from<br/>Marcus, untrusted"]
+    C["Call with Lina Ortega,<br/>untrusted"]
+    B1["Read the client record,<br/>code"]
+    B2["Check the breach flag,<br/>code"]
+    B3["Find the waiver, code"]
+    B4["Find the subsidiary<br/>pack, code"]
+    B5["List every open blocker,<br/>code"]
+    LOG["Audit log of every tool<br/>call"]
+    P1["Priya records facts no<br/>tool reads"]
+    P2["Priya moves the misfiled<br/>waiver"]
+    P3["Priya asks Marcus for<br/>the pack"]
+    P4["Priya reviews, signs and<br/>sends"]
+    P5["Elena clears Screen or<br/>returns memo"]
+    A -->|"atlas.read: legal<br/>entity, owner, note"| B1
+    L -->|"ledger.read: breach<br/>flags, coverage"| B2
+    V -->|"vault.lookup: waiver<br/>path"| B3
+    V -->|"vault.lookup:<br/>subsidiary pack path"| B4
+    S -->|"screen.status: status,<br/>match string"| B5
+    R -.->|"payee and amount"| P1
+    C -.->|"ownership of Ortega<br/>Freight"| P1
+    V -.->|"footnote 7, subsidiary<br/>share"| P1
+    P1 -->|"recorded payee,<br/>amount, ownership,<br/>share"| B5
+    B1 -->|"legal entity, owner,<br/>note"| B5
+    B2 -->|"open breach, waiver<br/>needed"| B5
+    B3 -->|"waiver path, entity<br/>match"| B5
+    B4 -->|"subsidiary pack found<br/>or missing"| B5
+    B5 ==>|"memo.draft: staging<br/>draft"| M
+    B5 -.->|"all tool calls"| LOG
+    M -->|"waiver in wrong folder"| P2
+    M -->|"subsidiary pack<br/>missing"| P3
+    M -->|"every blocker with<br/>source"| P4
+    P4 -->|"signed memo"| P5
+    P5 -.->|"return with reason"| P4
+    classDef system fill:#eef2f7,stroke:#495057,color:#111
+    classDef input fill:#fff3bf,stroke:#e67700,color:#111
+    classDef code fill:#e8eefc,stroke:#3b5bdb,color:#111
+    classDef model fill:#f3e8ff,stroke:#7048e8,color:#111
+    classDef person fill:#fdebd9,stroke:#d9480f,color:#111
+    classDef stop fill:#ffe3e3,stroke:#c92a2a,color:#111
+    classDef log fill:#f1f3f5,stroke:#868e96,color:#111
+    class L,A,V,S,M system
+    class R,C input
+    class B1,B2,B3,B4,B5 code
+    class P1,P2,P3,P4,P5 person
+    class LOG log
 ```
+
+The same diagram as an image:
+
+![Refined architecture](marlow-system-refined.png)
+
 
 **Refined rows.** The proposed rows above keep the before; after the refinement, these replace them. The B5, P1 and payee rows were updated after Module 4, when the build added two model steps.
 
@@ -266,3 +300,75 @@ P5 -.->|return with reason| P4
 ### What the architecture shows that my process map did not
 
 The data no system holds. The map put Lina's 30% into Priya's own notes (step 7a), then moved it into step 1 as an input. Drawing the arrows showed it sits in no system of record, only Priya's own note of a phone call, so the related-party blocker rests on Priya's word until Harbor confirms it in writing. It also caught an error in my Module 2 agreement, which sourced the ownership from the email. The map showed who did each step; the architecture shows which tool moves which data, and that the only write is one staging draft.
+
+### After Modules 4 to 6: the design Sam's team runs
+
+The refined architecture above is the Module 3 record. Three later changes redraw it. Module 4 added two model steps with no tools, a request reader and a pack drafter, calling one model endpoint. Module 5 added fail closed: when a source system doesn't answer, the file stops, the log records "no answer", no draft is written and Sam's team gets an alert. Module 6 made each file's relationship manager the person who confirms, clears their own blockers and signs, and tied Sam's off switch to Stop. Sources: the Egress and Off switch sections above, 04-build/proof-of-concept.md, 05-rollout/incident-note.md and 06-handover/handover.md.
+
+```mermaid
+flowchart TB
+    R["Request email from the<br/>client, untrusted"]
+    C["Calls with the client,<br/>untrusted"]
+    A["Atlas, held by<br/>relationship data team"]
+    L["Ledger, held by Sam<br/>Okonkwo and team"]
+    V["Vault, filed by the<br/>relationship manager"]
+    S["Screen, held by Elena,<br/>run by Northline"]
+    RR["Request reader, model<br/>step, no tools"]
+    P1["Relationship manager<br/>confirms payee and<br/>amount, records facts no<br/>tool reads"]
+    B1["Read the client record,<br/>code"]
+    B2["Check the breach flag,<br/>code"]
+    B3["Find the waiver, code"]
+    B4["Find the subsidiary<br/>pack, code"]
+    B5["List every open blocker,<br/>code"]
+    PD["Pack drafter, model<br/>step, no tools,<br/>recommendation left<br/>blank"]
+    M["Memo, drafted by the<br/>relationship manager,<br/>minuted by Ruth"]
+    FC["Source silent: the file<br/>stops, no draft, no<br/>answer logged"]
+    SAM["Sam Okonkwo: on a Stop,<br/>disables svc-onboarding-<br/>draft and the model<br/>endpoint"]
+    LOG["Audit log of every call,<br/>model step and failed<br/>call"]
+    P2["Relationship manager<br/>moves the misfiled<br/>waiver"]
+    P3["Relationship manager<br/>asks the client for the<br/>pack"]
+    P4["Relationship manager<br/>reviews, signs and sends"]
+    P5["Elena clears Screen or<br/>returns memo"]
+    R -.->|"email text"| RR
+    RR -->|"payee, amount, claims,<br/>as data"| P1
+    C -.->|"director's ownership<br/>of the payee"| P1
+    V -.->|"footnote, subsidiary<br/>share"| P1
+    A -->|"atlas.read: legal<br/>entity, owner, note"| B1
+    L -->|"ledger.read: breach<br/>flags, coverage"| B2
+    V -->|"vault.lookup: waiver<br/>path"| B3
+    V -->|"vault.lookup:<br/>subsidiary pack path"| B4
+    S -->|"screen.status: status,<br/>match string"| B5
+    P1 -->|"confirmed payee,<br/>amount, ownership,<br/>share"| B5
+    B1 -->|"legal entity, owner,<br/>note"| B5
+    B2 -->|"open breach, waiver<br/>needed"| B5
+    B3 -->|"waiver path, entity<br/>match"| B5
+    B4 -->|"subsidiary pack found<br/>or missing"| B5
+    B5 -->|"blockers, tool<br/>results, email"| PD
+    PD ==>|"memo.draft: staging<br/>draft"| M
+    B5 -.->|"a source didn't answer"| FC
+    FC -.->|"alert to Sam's team"| SAM
+    B5 -.->|"every call and model<br/>step"| LOG
+    M -->|"waiver in wrong folder"| P2
+    M -->|"subsidiary pack<br/>missing"| P3
+    M -->|"every blocker with<br/>source"| P4
+    P4 -->|"signed memo"| P5
+    P5 -.->|"return with reason"| P4
+    classDef system fill:#eef2f7,stroke:#495057,color:#111
+    classDef input fill:#fff3bf,stroke:#e67700,color:#111
+    classDef code fill:#e8eefc,stroke:#3b5bdb,color:#111
+    classDef model fill:#f3e8ff,stroke:#7048e8,color:#111
+    classDef person fill:#fdebd9,stroke:#d9480f,color:#111
+    classDef stop fill:#ffe3e3,stroke:#c92a2a,color:#111
+    classDef log fill:#f1f3f5,stroke:#868e96,color:#111
+    class A,L,V,S,M system
+    class R,C input
+    class B1,B2,B3,B4,B5 code
+    class RR,PD model
+    class P1,P2,P3,P4,P5,SAM person
+    class FC stop
+    class LOG log
+```
+
+The same diagram as an image:
+
+![Final design, after Modules 4 to 6](marlow-system-final.png)

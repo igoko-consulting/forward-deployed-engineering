@@ -36,39 +36,74 @@
 The same map as a flowchart, coloured by the mark each step gets under Steps. Blue: automate (5). Orange: stays with a person (11). Grey, dashed: delete (7).
 
 ```mermaid
-flowchart TD
-    S1["1 Receive Marcus's request and skim it<br/>Priya, email"]
-    S1a["1a Tell Dana it is a straight increase<br/>Priya, chat"]
-    S2["2 Read the last meeting note<br/>Priya, Atlas"]
-    S3["3 Check FAC-1844 for the breach flag<br/>Priya, Ledger"]
-    S4["4 Elena asks where the waiver is<br/>Elena, chat"]
-    S5["5 Search Vault, find the waiver, leave it<br/>Priya, Vault"]
-    S5b["5b Move the waiver to the FAC-1844 folder (new)<br/>Priya, Vault"]
-    S6["6 Northline sets NS-4491 to review<br/>Northline, Screen"]
-    S7["7 Take Lina's call about the match<br/>Lina and Priya, phone"]
-    S7a["7a Write draft points in her own Notes<br/>Priya, Notes"]
-    S8["8 Priya asks Elena to let her note it, Elena says only she clears reviews<br/>Priya and Elena, chat"]
-    S9["9 Read Marcus's email properly<br/>Priya, email"]
-    S10["10 Read the parent financials footnote<br/>Priya, data room and Vault"]
-    S11["11 Look for the subsidiary pack<br/>Priya, Vault"]
-    S12["12 Ask Marcus for the subsidiary pack<br/>Priya, email to the client"]
-    S13["13 Start the memo from last year's file<br/>Priya, Memo staging"]
-    S13a["13a Re-check Screen and Vault<br/>Priya, Screen and Vault"]
-    S13b["13b Check the file against policy and write every blocker to staging (new)<br/>svc-onboarding-draft, Atlas, Ledger, Vault, Screen, Memo staging"]
-    S14["14 Give or withhold a committee slot<br/>Priya checks, Dana grants"]
-    S15["15 Sign the memo for committee<br/>Priya, Memo"]
-    S16["16 Review, return or clear Screen<br/>Elena, Memo and Northline"]
-    S17["17 Committee sits, minute filed<br/>Ruth, Memo"]
-    S18["18 Book the new limit<br/>Sam's team, Ledger"]
-    S1 --> S1a --> S2 --> S3 --> S4 --> S5 --> S5b --> S6 --> S7 --> S7a --> S8 --> S9 --> S10 --> S11 --> S12 --> S13 --> S13a --> S13b --> S14 --> S15 --> S16 --> S17 --> S18
+flowchart TB
+    subgraph R1["Steps 1 to 3"]
+    direction LR
+    S1["1 Receive Marcus's request<br/>and skim it<br/><i>Priya, email</i>"]
+    S1a["1a Tell Dana it is a<br/>straight increase<br/><i>Priya, chat</i>"]
+    S2["2 Read the last meeting<br/>note<br/><i>Priya, Atlas</i>"]
+    S3["3 Check FAC-1844 for the<br/>breach flag<br/><i>Priya, Ledger</i>"]
+    S1 --> S1a --> S2 --> S3
+    end
+    subgraph R2["Steps 4 to 6"]
+    direction LR
+    S4["4 Elena asks where the<br/>waiver is<br/><i>Elena, chat</i>"]
+    S5["5 Search Vault, find the<br/>waiver, leave it<br/><i>Priya, Vault</i>"]
+    S5b["5b Move the waiver to the<br/>FAC-1844 folder (new)<br/><i>Priya, Vault</i>"]
+    S6["6 Northline sets NS-4491<br/>to review<br/><i>Northline, Screen</i>"]
+    S4 --> S5 --> S5b --> S6
+    end
+    subgraph R3["Steps 7 to 9"]
+    direction LR
+    S7["7 Take Lina's call about<br/>the match<br/><i>Lina and Priya, phone</i>"]
+    S7a["7a Write draft points in<br/>her own Notes<br/><i>Priya, Notes</i>"]
+    S8["8 Priya asks Elena to let<br/>her note it, Elena says<br/>only she clears reviews<br/><i>Priya and Elena, chat</i>"]
+    S9["9 Read Marcus's email<br/>properly<br/><i>Priya, email</i>"]
+    S7 --> S7a --> S8 --> S9
+    end
+    subgraph R4["Steps 10 to 13"]
+    direction LR
+    S10["10 Read the parent<br/>financials footnote<br/><i>Priya, data room and Vault</i>"]
+    S11["11 Look for the subsidiary<br/>pack<br/><i>Priya, Vault</i>"]
+    S12["12 Ask Marcus for the<br/>subsidiary pack<br/><i>Priya, email to the client</i>"]
+    S13["13 Start the memo from<br/>last year's file<br/><i>Priya, Memo staging</i>"]
+    S10 --> S11 --> S12 --> S13
+    end
+    subgraph R5["Steps 13a to 14"]
+    direction LR
+    S13a["13a Re-check Screen and<br/>Vault<br/><i>Priya, Screen and Vault</i>"]
+    S13b["13b Check the file against<br/>policy and write every<br/>blocker to staging (new)<br/><i>svc-onboarding-draft, Atlas, Ledger, Vault, Screen, Memo staging</i>"]
+    S14["14 Give or withhold a<br/>committee slot<br/><i>Priya checks, Dana grants</i>"]
+    S13a --> S13b --> S14
+    end
+    subgraph R6["Steps 15 to 18"]
+    direction LR
+    S15["15 Sign the memo for<br/>committee<br/><i>Priya, Memo</i>"]
+    S16["16 Review, return or clear<br/>Screen<br/><i>Elena, Memo and Northline</i>"]
+    S17["17 Committee sits, minute<br/>filed<br/><i>Ruth, Memo</i>"]
+    S18["18 Book the new limit<br/><i>Sam's team, Ledger</i>"]
+    S15 --> S16 --> S17 --> S18
     S16 -.->|return with reason| S15
+    end
+    R1 --> R2 --> R3 --> R4 --> R5 --> R6
     classDef automate fill:#e8eefc,stroke:#3b5bdb,color:#111
     classDef person fill:#fdebd9,stroke:#d9480f,color:#111
     classDef remove fill:#f1f3f5,stroke:#868e96,color:#495057,stroke-dasharray:4 3
     class S2,S3,S5,S11,S13b automate
     class S1,S5b,S6,S7,S10,S12,S14,S15,S16,S17,S18 person
     class S1a,S4,S7a,S8,S9,S13,S13a remove
+    style R1 fill:transparent,stroke:#adb5bd
+    style R2 fill:transparent,stroke:#adb5bd
+    style R3 fill:transparent,stroke:#adb5bd
+    style R4 fill:transparent,stroke:#adb5bd
+    style R5 fill:transparent,stroke:#adb5bd
+    style R6 fill:transparent,stroke:#adb5bd
 ```
+
+The same diagram as an image:
+
+![Process map, coloured by mark](marlow-process-diagram.png)
+
 
 ### One gap I checked
 

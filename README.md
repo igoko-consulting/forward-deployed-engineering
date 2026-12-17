@@ -64,7 +64,9 @@ forward-deployed-engineering/
 │   └── ai-replies/          ← interviews, lab replies and reviews, word for word
 ├── 03-access/
 │   ├── access-boundary.md   ← M3: the boundary and the architecture ★ Deliverable 3
-│   ├── marlow-system-diagram.png ← the refined architecture as an image, in the presentation
+│   ├── marlow-system-proposed.png ← the proposed architecture as an image
+│   ├── marlow-system-refined.png ← the refined architecture as an image
+│   ├── marlow-system-final.png ← the design after Modules 4 to 6, in the presentation
 │   ├── NOTES.md             ← M3 notes and takeaways
 │   └── ai-replies/          ← lab replies and reviews, word for word
 ├── 04-build/
