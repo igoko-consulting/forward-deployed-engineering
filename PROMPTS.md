@@ -535,3 +535,131 @@ PROOF OF CONCEPT
 - **Both said no, and both want drafting to stop when a source is silent:** my one change makes the draft honest but still writes it. Claude's version is the sharper: every source system, "no answer" in the trace, no draft, and an alert to Sam's team, owned by Sam after 18 December.
 - **Claude found what the evidence can't show, and overreached twice:** the trace itself logged the timeout as "review", so the record can't tell silence from a real review, and the measure is scored by the system rather than against Elena's returns. But NS-4491 was set by Northline on 14 October in Screen's own record (`marlow/systems/screen.md`), which it wasn't given, and the note's "pilot count" is Dana's count of returns, not the benchmark's count.
 - **GPT-6 misread the note once and pushed hardest on triage:** the note does say Harbor & Co and Copperline Foods were real reviews; only "What we first thought" says none was. Its point that harm isn't only what leaves the building is fair, but the slides' Stop triggers are a wrong figure reaching a client or the system acting outside its limits, and neither happened.
+
+---
+
+## Module 6 · Handover pack
+
+The live Lab Guide replaced `06-handover/LAB.md`'s seven-heading walk with a four-step lab: choose who takes over, write a one-page pack, test it on the owner, save. Prompts 1 and 2 ran in Claude Code in one session; prompt 3 ran in a new session that knew only the pack.
+
+### 1. Choose who takes over
+
+_No prompt._ From `marlow/cast.md` and `marlow/engagement.md` I chose Sam Okonkwo as technical owner and Priya Shah as domain champion. Claude Code drafted "Why these two" from the case files with a source for each claim, and I used it as written: Sam is the letter's named owner and holds the off switch; Priya is the one person who has used the draft, but the cast rules her out as owner.
+
+### 2. Write the pack
+
+Claude Code, in this repo, 17 December 2026.
+
+```text
+Read marlow/cast.md, marlow/engagement.md, 04-build/proof-of-concept.md and 05-rollout/incident-note.md. I am Kestrel’s embedded FDE on the Marlow pilot, and the engagement is ending. List the three failures a user at Marlow is most likely to report. Give each one a short name, one line on what the user sees, and the file it came from.
+```
+
+**Reply** · [06-handover/ai-replies/2-write-the-pack.md](06-handover/ai-replies/2-write-the-pack.md#prompt-1). Three failures: Screen not answering (the go-live outage), a draft asking for a coverage figure Ledger already holds, and a blocker missing from the draft (Module 4's first eval run). I kept Screen not answering: it has already happened on live files, on every file at once, and an analyst can handle it without touching code.
+
+Claude Code, in the same session.
+
+```text
+Marlow can take one runbook entry. Write a one-page pack for Sam Okonkwo (technical owner) and Priya Shah (domain champion). It has two parts. First, who does what. Second, one runbook entry for "Screen not answering" with a name, the symptom, how to confirm it, the usual cause, numbered steps, when to stop and call, who takes it next, and what to tell users. Use only facts from the files. Where the files do not give a fact, write what is missing.
+```
+
+**Reply** · [06-handover/ai-replies/2-write-the-pack.md](06-handover/ai-replies/2-write-the-pack.md#prompt-2). The pack, with nine facts the files don't give listed as missing. Claude Code checked the pack's main claims against their sources, as the page's tip asks: all nine matched, and it flagged two lines as design choices rather than facts.
+
+### 3. Test the pack
+
+I rated the three events in the page first, taking Claude Code's recommendation each time: a draft citing a Vault file under the wrong legal entity, Fix today; a median of 7 days over 15 files, Log it; Elena asking why a file was marked ready, Stop. Then prompt 3, in a new Claude Code session started from the lab session, so it knew only the pack, 17 December 2026.
+
+```text
+Read marlow/cast.md and marlow/engagement.md, and play Sam Okonkwo. I am Kestrel’s embedded FDE on the Marlow pilot, and the engagement has ended. It is the week after, and you run the desk. The pack below is all you have. Stay in character: do the job as best you can with what you were given, and do not comment on whether you were the right person for it. Handle these three things one at a time. For each, say in three lines or fewer which of Stop, Fix today or Log it you would treat it as, what you would do, who you would call, and anything the pack does not tell you.
+
+1. Priya says a draft cites a Vault file that sits under the wrong legal entity.
+2. An alert fires: the median cycle time has been 7 days over the last 15 files.
+3. Elena Voss asks why a file was marked ready for committee.
+
+Then say whether you would take on the desk with this pack, judging it by what the engagement letter asks of the owner, and what would change your answer.
+
+PACK
+[the step 2 pack, in full in the transcript]
+```
+
+**Transcript** · [06-handover/ai-replies/3-sam-test.md](06-handover/ai-replies/3-sam-test.md). Sam differed on two of my three calls. He made the wrong legal entity a Stop, because the pack tied the off switch to any wrong draft, and the file marked ready Fix today, rising to Stop only if the trace showed a Screen status as clear. Cycle time matched. He would not take on the desk yet: the pack had no steps for an ordinary file, needed Priya on every file, and proved nothing about where the code lives or whether the off switch works. His reply earned six changes, listed under "What I changed in the pack" in [handover.md](06-handover/handover.md).
+
+### 4. Save the pack
+
+**Copy my work** saved `06-handover/handover.md` as pasted (`aaf117c`). The paste carried the step 2 pack while listing the six changes, so the tested final pack went in its own commit (`270490d`), then two typos and the heading levels (`721eaf2`), and the pilot bar with who reports it to Dana (`6595ecb`, `26d5604`).
+
+### 5. Review the handover pack cold
+
+GPT-6 (Temporary Chat), then Claude Opus 5.5 (incognito chat), 17 December 2026. The prompt was the pack on its own, in the plain-text form the Builder held for the presentation, before the review edits: no role and no questions.
+
+```text
+The embedded engineer leaves on Friday 18 December 2026. The desk keeps what is handed over.
+
+WHO DOES WHAT
+- Sam Okonkwo, technical owner: owns the pilot from 19 December. Holds the off switch: disables svc-onboarding-draft the same day he calls Stop, without the model agreeing. His team gets the alert when a source system doesn't answer, and owns the fail-closed change. He does not own a prompt that lives on one person's laptop.
+- Sam's two analysts: run a file from this pack and pass each blocker to the person who clears it. They cannot clear, submit, book or move a Vault file: the pilot has no such tool.
+- Each file's relationship manager: confirms what the request reader took from the email, records what no tool returns, clears the blockers that are theirs, and signs what goes to committee.
+- Priya Shah, domain champion: answers users' questions about the draft, and does the relationship manager's part on her own files only. She does not own the pilot or run files for the analysts.
+- Elena Voss, compliance: clears or escalates a Screen review in Northline, and returns a memo that breaks policy. She does not fix the folder.
+- svc-onboarding-draft: reads Ledger, Atlas, Vault and Screen, and writes one staging draft listing every blocker, where it sits and who clears it. It never writes that a file is ready while a blocker is open, and never fills in the recommendation.
+- Marlow IT points the pilot at the Screen feed. Northline runs Screen and sets each status; no one at Marlow is a Northline analyst. Dana Ruiz is told if a wrong figure left the building.
+- Nobody on the desk sets a Screen status: not a relationship manager, not the service account.
+
+WHO CLEARS EACH BLOCKER
+- A required source document is missing: the relationship manager asks the client for it.
+- A Vault file sits under the wrong legal entity: the relationship manager moves it. Moving a file is a human action.
+- Screen says review or block: Elena. On block the file does not go to committee.
+- Use of proceeds above $250,000 to a related party, including a director who owns 30% or more of the payee: the relationship manager discloses it in its own section, and Elena reviews it.
+
+HOW SERIOUS
+- Stop: harm has reached a customer, or the system acted outside its limits. Sam disables svc-onboarding-draft that day, and relationship managers go back to the manual file that hour.
+- Fix today: the system is wrong or down, and nobody outside has been hurt.
+- Log it: it can wait for the review call.
+
+WHERE IT LIVES: the prompts are in 04-build/prompts/, and the rules and the three policy limits in 04-build/harness/find_blockers.py. The limits are also written into the memo prompt, 04-build/prompts/draft-pack.md, so a policy change means changing both and rerunning every case.
+
+THE PILOT BAR: Dana funds the pilot if, on 15 consecutive files, the median cycle time is 5 days or under (11 today) and the four return reasons fall to zero on the checks the pilot is allowed to perform. Sam's team reports both to Dana. Cycle time runs from request to committee pack, measured on live files from go-live. The return reasons are judged against the blockers Elena labels.
+
+RUNBOOK ENTRY: SCREEN NOT ANSWERING
+Symptom: the Screen call gets no answer. With fail closed in place, the file gets no draft, the trace says "no answer" and Sam's team gets an alert. Without it, as on go-live day, every draft says "review, case: none", on every file at once.
+How to confirm: open one affected file's trace; the Screen call waits 30 seconds with no answer (Kestrel Tools, 09:04 on go-live day). Find when it started: on go-live day, 00:02 in the unattended overnight batch. Check that Ledger, Atlas and Vault answered on the same run, so the fault is Screen's alone.
+Usual cause: Northline changed the feed and the pilot kept calling the old one. On go-live day Northline had moved Screen to v3 at midnight on Sunday. This has happened once.
+Steps:
+1. Tell users (below) before fixing anything.
+2. Confirm it in the trace, note when it started and list every file drafted since.
+3. Sam's team calls Marlow IT to point the pilot at the current feed. On go-live day that took about 30 minutes (10:22 to 10:52).
+4. Re-draft one known file on its own as a test. Kestrel Tools (CL-5120) came back clear at 10:55.
+5. Re-draft every file from the window. Six went at 11:03.
+6. Send every file that still says review or block to Elena. Two of the six were real reviews, Harbor & Co NS-4491 and Copperline Foods NS-5102: an outage hides real reviews among false ones.
+7. The relationship managers confirm the re-drafted queue (Priya did at 11:10). Users work from the new drafts only.
+8. Read the trace of the next 00:02 batch. It runs unattended, so it is the first proof the fix holds.
+When to stop and call: Fix today while no draft from the window has left the desk. Stop if a draft with a false Screen status has left the desk, or any draft shows review or block as clear: Sam disables svc-onboarding-draft that day, relationship managers go back to the manual file that hour, and Dana is told only if a wrong figure left the building. Call Elena for any file still on review or block after the re-draft. Call Marlow IT for the feed.
+Who takes it next: Sam's team from 19 December, for the alert and the fail-closed change. Marlow IT for the feed. Elena for each file's real Screen status.
+What to tell users: what happened, which files, what to do now, and when they'll hear next. For example: "Screen hasn't answered since 00:02. Drafts since then don't show a real Screen status. Work these files by hand and hold any pack from that window. Some reviews may be real: Elena will confirm each one. Next update at [a time Sam's team controls]."
+
+BEFORE SAM SIGNS
+- Whether fail closed is live: it was due before the 00:02 batch after go-live, and no file says it was done.
+- Where the alert lands, and who on Sam's team reads it at 00:02.
+- A named Marlow IT contact, in and out of hours.
+- Whether Northline gives notice of feed changes, and who at Marlow hears it.
+- Where the manual file is written down.
+- Where the live trace, the prompts and the code sit on Marlow's systems, and who can read and change them.
+- Whether Sam's team has run the disable test, and whether disabling the account also cuts off the model endpoint.
+- When Sam switches the draft back on. The files say only that after any fix the whole set runs again.
+- The memo prompt names Priya as relationship manager on every file. It has to name each file's own.
+- The names of the two analysts, and one real file run start to finish by them, with the relationship manager only signing.
+```
+
+*[Claude's line references (4, 47 and 49) match this text, so it saw the prompt as given. GPT-6's reply names a role, head of operational risk, and two limits, 2.0x and 20%, that this text doesn't contain, so its chat held more than the prompt.]*
+
+**How the two compared** · [GPT-6](06-handover/ai-replies/5-cold-review.md#gpt-6) · [Claude](06-handover/ai-replies/5-cold-review.md#claude)
+
+| | GPT-6 | Claude |
+|---|---|---|
+| Verdict | Hand Sam accountability on 19 December, but no unattended running until the P0 items are proven | A strong handover whose risk is timing: five items only the engineer can close, and he leaves tomorrow |
+| Both raised | Fail closed not proven; the disable test not run; where the code and prompts live; Priya's name on every memo; no file run by the analysts; the limits kept in two places; no rule for switching back on; the 00:02 alert; Northline's notice of feed changes | The same nine |
+| Only this one raised | Priya confirming the whole queue at 11:10 contradicts "her own files only"; a file under review must wait for Elena; the pilot bar has no quality gate | No deputy for Sam; nobody owns telling users; whether outage files count towards the 15 |
+| Errors | Lists the limits as 2.0x, 20% and $250,000, leaving out the 30% ownership line; says nobody at Marlow sets a status, where Elena clears in Northline | Says the outage went unseen until 09:04, where Priya opened the queue at 09:10 and reported it at 09:30; guesses Elena approves policy changes, which no case file says |
+
+- **Unasked, both turned my open questions into conditions:** the prompt posed no question, yet both went to the same place. "Before Sam signs" listed what was missing; both wanted evidence for each item and an order, proven before the draft runs unattended or owned with a date. That became the pack's two lists, and the reason it still says "Not yet".
+- **GPT-6's sharpest point:** handing Sam responsibility and letting the system run are separate decisions. Until the conditions are proven, the desk works the manual file. Its limits list was also half right: the 2.0x coverage floor sits in both the code and the prompt, which the pack's "three limits" missed until the consistency pass.
+- **Claude's sharpest point:** the conditions can only be met while I'm still here, which means the day before I leave. I took seven edits (`15b72af`) and left two: GPT-6's rules on which files count towards cycle time, since "15 consecutive files" already rules out choosing them, and Claude's question on outage files, which is Dana's call.
