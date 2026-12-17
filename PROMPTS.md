@@ -478,7 +478,7 @@ _No Claude Code prompt._ Lab 2 runs in the page. What Priya said, what the trace
 
 ### 5. Write the incident note
 
-_No prompt._ The page assembled the note from my answers. It was saved as pasted (`4f196de`), then tidied in two commits with my approval (`7fca753`, `0936919`). After the lab, the pre-flight check gained a stop event for a Screen status the feed never returned (`bab3f8b`), widened to every source system after the cold review in step 7, when the note's one change became failing closed.
+_No prompt._ The page assembled the note from my answers. It was saved as pasted (`4f196de`), then tidied in two commits with my approval (`7fca753`, `0936919`). After the lab, the pre-flight check gained a reset event for a Screen status the feed never returned (`bab3f8b`), widened to every source system after the cold review in step 7, when the note's one change became failing closed.
 
 ### 6. Debrief
 

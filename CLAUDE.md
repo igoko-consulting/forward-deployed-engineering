@@ -102,7 +102,7 @@ Module 6 turns the six deliverables into one presentation, so each module should
 
 - **One line of sight:** pitch (M1), process map and success agreement (M2), access boundary (M3), proof of concept with a trace (M4), rollout ladder (M5), handover pack Sam can run (M6). Each module names the earlier answer it builds on.
 - **One bar:** every module measures against the pilot bar above, not a new metric.
-- **One owner:** Sam owns the result; Priya uses it. The handover has to fit on four pages and let two analysts run a file without the person who built it.
+- **One owner:** Sam owns the result; Priya uses it. The handover has to fit on four pages and let two analysts run a file without the relationship manager who built the prototype.
 - **One lesson for the platform:** each module notes any pattern seen in more than one file, because the letter only counts those.
 
 ## Commits and public repo

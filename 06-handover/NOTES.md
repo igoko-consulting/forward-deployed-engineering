@@ -27,7 +27,7 @@
 
 ## What this means for Marlow
 
-- **One bar, measured by Sam's team:** the pilot bar is in the pack, a run of 15 counts only if no stop event happened, and Sam's team reports both numbers to Dana. Missed: cycle time still has no per-file measure. Sam's team's timings, first asked for in Module 2, are still the only route to the 5 days.
+- **One bar, measured by Sam's team:** the pilot bar is in the pack, a run of 15 counts only if no reset event happened, and Sam's team reports both numbers to Dana. Missed: cycle time still has no per-file measure. Sam's team's timings, first asked for in Module 2, are still the only route to the 5 days.
 - **One owner, two decisions:** Sam owns the pilot from 19 December, but the draft doesn't run unattended until eight conditions are proven, with evidence. Until then the desk works the manual file. Missed: most of those conditions need me, and I leave on 18 December. The answer to "would Sam take the desk?" is still "Not yet".
 - **A lesson for the platform, seen on every file:** the relationship manager's name is hard-coded in both the memo prompt and the blocker rules, so every draft names Priya. The owner of each file has to come from Atlas, never from the prompt. Missed: it's my build's pattern, not the desk's. The letter counts patterns in Marlow's files, and the wrong-entity filings remain the stronger case.
 - **Next:** submit the repo and the presentation within 7 days of the cohort ending.

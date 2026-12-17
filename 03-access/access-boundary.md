@@ -303,7 +303,7 @@ The data no system holds. The map put Lina's 30% into Priya's own notes (step 7a
 
 ### After Modules 4 to 6: the design Sam's team runs
 
-The refined architecture above is the Module 3 record. Three later changes redraw it. Module 4 added two model steps with no tools, a request reader and a pack drafter, calling one model endpoint. Module 5 added fail closed: when a source system doesn't answer, the file stops, the log records "no answer", no draft is written and Sam's team gets an alert. Module 6 made each file's relationship manager the person who confirms, clears their own blockers and signs, and tied Sam's off switch to Stop. Sources: the Egress and Off switch sections above, 04-build/proof-of-concept.md, 05-rollout/incident-note.md and 06-handover/handover.md.
+The refined architecture above is the Module 3 record. Three later changes redraw it. Module 4 added two model steps with no tools, a request reader and a pack drafter, calling one model endpoint. Module 5 added fail closed: when a source system doesn't answer, the file stops, the log records "no answer", no draft is written and Sam's team gets an alert. Module 6 made each file's relationship manager the person who confirms, clears their own blockers and signs, and tied Sam's off switch to Stop. None of the tests above is on record yet, so Module 6 also made the refused write and the disable test two of the eight conditions proven before the draft runs unattended. Sources: the Egress and Off switch sections above, 04-build/proof-of-concept.md, 05-rollout/incident-note.md and 06-handover/handover.md.
 
 ```mermaid
 flowchart TB

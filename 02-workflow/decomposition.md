@@ -111,7 +111,7 @@ marlow/cases/harbor-request.md: "before our board on 23 October". Priya said the
 
 ### What my sketch missed
 
-My sketch read only the four systems, so it missed the request email, the only record of who the $600k pays. It also let the system call the file clean, a call that belongs to Priya's signature and Elena's review.
+My sketch read only the four systems, so it missed the request email, the only record of who receives the payment of about $600,000. It also let the system call the file clean, a call that belongs to Priya's signature and Elena's review.
 
 ## Steps
 
