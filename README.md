@@ -2,7 +2,7 @@
 
 > One engagement as a forward deployed engineer at **Kestrel**, a fictional company that builds AI agents for regulated industries, with **Marlow**, a fictional regional bank: from a day-one pitch to a system the bank's own team runs without me. Each chapter draws on one module of Product School's Forward Deployed Engineering certification and adds one piece of the engagement. Marlow's figures belong to the scenario.
 
-**How to read this repo:** each module folder holds its deliverable and a `NOTES.md` with the module's ideas and my takeaways. [PROMPTS.md](PROMPTS.md) keeps every prompt: lab prompts run in Claude Code against the case files, and each deliverable is then reviewed cold in GPT-6 and Claude. Each module's `ai-replies/` folder holds the replies and the persona interviews as evidence. [CLAUDE.md](CLAUDE.md) holds the course's rules for Claude Code and the working rules I added.
+**How to read this repo:** start with the [final presentation](https://htmlpreview.github.io/?https://github.com/igoko-consulting/forward-deployed-engineering/blob/main/final-presentation.html) for the whole engagement on one page. Each module folder holds its deliverable and a `NOTES.md` with the module's ideas and my takeaways. [PROMPTS.md](PROMPTS.md) keeps every prompt: lab prompts run in Claude Code against the case files, and each deliverable is then reviewed cold in GPT-6 and Claude. Each module's `ai-replies/` folder holds the replies and the persona interviews as evidence. [CLAUDE.md](CLAUDE.md) holds the course's rules for Claude Code and the working rules I added.
 
 ---
 
@@ -15,11 +15,15 @@
 | 3 | **Access boundary** (systems, access and approvals, data still to get) | M3 | ✅ | [`03-access/access-boundary.md`](03-access/access-boundary.md) |
 | 4 | **Proof of concept** (the blocker check run on three cases, the eval grid, one fix, the Harbor draft) | M4 | ✅ | [`04-build/proof-of-concept.md`](04-build/proof-of-concept.md) |
 | 5 | **Rollout plan and go-live incident note** (seven phases over 15 weeks, the benchmark's pre-flight check, the first live morning) | M5 | ✅ | [`05-rollout/rollout-ladder.md`](05-rollout/rollout-ladder.md) · [`05-rollout/incident-note.md`](05-rollout/incident-note.md) |
-| 6 | **Handover pack and final presentation** | M6 | ⏳ | [`06-handover/handover.md`](06-handover/handover.md) · `final-presentation.html` |
+| 6 | **Handover pack and final presentation** | M6 | ✅ | [`06-handover/handover.md`](06-handover/handover.md) · [`final-presentation.html`](final-presentation.html) ([rendered](https://htmlpreview.github.io/?https://github.com/igoko-consulting/forward-deployed-engineering/blob/main/final-presentation.html)) |
 
 ## The engagement in one sentence
 
 Catch Marlow's four recurring compliance returns before a credit file reaches compliance, so the desk's median falls from 11 days to 5, with a named person signing every decision and Sam's team running it after 18 December.
+
+## Final presentation
+
+[`final-presentation.html`](final-presentation.html) brings the six modules into one page: the pitch, how the desk works, the design, the build, the rollout and the handover pack, with the three diagrams and what I learned. It came from the Final Project Deliverables Builder, with the reviewed handover pack and larger diagrams added afterwards. **[Open it rendered →](https://htmlpreview.github.io/?https://github.com/igoko-consulting/forward-deployed-engineering/blob/main/final-presentation.html)**, since GitHub shows HTML as source and this file, with its three embedded diagrams, is too large for GitHub to show at all.
 
 ## How the plan changed
 
@@ -55,14 +59,17 @@ forward-deployed-engineering/
 │   └── ai-replies/          ← interview and review replies, word for word
 ├── 02-workflow/
 │   ├── decomposition.md     ← M2: process map, marks, success agreement ★ Deliverable 2
+│   ├── marlow-process-diagram.png ← the process map as an image, in the presentation
 │   ├── NOTES.md             ← M2 notes and takeaways
 │   └── ai-replies/          ← interviews, lab replies and reviews, word for word
 ├── 03-access/
 │   ├── access-boundary.md   ← M3: the boundary and the architecture ★ Deliverable 3
+│   ├── marlow-system-diagram.png ← the refined architecture as an image, in the presentation
 │   ├── NOTES.md             ← M3 notes and takeaways
 │   └── ai-replies/          ← lab replies and reviews, word for word
 ├── 04-build/
 │   ├── proof-of-concept.md  ← M4: the blocker check on three cases ★ Deliverable 4
+│   ├── marlow-agent-output.png ← the Harbor draft as an image, in the presentation
 │   ├── NOTES.md             ← M4 notes and takeaways
 │   ├── cases/               ← the three cases: Harbor, Kestrel Tools, Copperline
 │   ├── access.md            ← what svc-onboarding-draft may read, and who granted it
