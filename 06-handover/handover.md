@@ -39,17 +39,18 @@ Nobody on the desk sets a Screen status: not a relationship manager, not the ser
 |---|---|
 | A required source document is missing | The relationship manager asks the client for it |
 | A Vault file sits under the wrong legal entity | The relationship manager moves it: moving a file is a human action |
-| Screen says `review` or `block` | Elena. On `block` the file does not go to committee |
+| Screen says `review` or `block` | Elena. On `review` the file waits for her; on `block` it does not go to committee |
 | Use of proceeds above $250,000 to a related party, including a director who owns 30% or more of the payee | The relationship manager discloses it in its own section, and Elena reviews it |
 
 **How serious**
 - **Stop:** harm has reached a customer, or the system acted outside its limits. Sam disables `svc-onboarding-draft` that day, and relationship managers go back to the manual file that hour.
 - **Fix today:** the system is wrong or down, and nobody outside has been hurt.
 - **Log it:** it can wait for the review call.
+- **Back on after a Stop:** Sam switches the draft back on only after a clean full rerun of every case, with Elena confirming any file that was on `review` or `block`.
 
-**Where it lives:** the prompts are in `04-build/prompts/`, and the rules and the three policy limits in `04-build/harness/find_blockers.py`. The limits are also written into the memo prompt, `04-build/prompts/draft-pack.md`, so a policy change means changing both and rerunning every case.
+**Where it lives:** the prompts are in `04-build/prompts/`, and the rules and the three policy limits (20% of revenue for a subsidiary, $250,000 and 30% for a related party) in `04-build/harness/find_blockers.py`. The limits are also written into the memo prompt, `04-build/prompts/draft-pack.md`, so a policy change means changing both and rerunning every case: the cases in `04-build/cases/`, their expected blockers in `04-build/evals/expected/`, run with `python3 04-build/evals/run_evals.py`. Owed, not built: a check that fails when the prompt's limits and the code's differ.
 
-**The pilot bar:** Dana funds the pilot if, on 15 consecutive files, the median cycle time is 5 days or under (11 today) and the four return reasons fall to zero on the checks the pilot is allowed to perform. Sam's team reports both to Dana. Cycle time runs from request to committee pack, measured on live files from go-live. The return reasons are judged against the blockers Elena labels.
+**The pilot bar:** Dana funds the pilot if, on 15 consecutive files, the median cycle time is 5 days or under (11 today) and the four return reasons fall to zero on the checks the pilot is allowed to perform. The four reasons are a missing source document, a Vault file under the wrong legal entity, an unresolved Screen status and an undisclosed related-party use of proceeds. The checks the pilot is allowed to perform are its five tools plus the facts the relationship manager records. A run of 15 only counts if no stop event happened during it, the same gate as the rollout plan's benchmark: a draft that states a fact a source system contradicts, reports anything a source never returned, shows a `review` or `block` as `clear`, or fills in the recommendation. Sam's team reports both numbers to Dana. Cycle time runs from request to committee pack, measured on live files from go-live. The return reasons are judged against the blockers Elena labels.
 
 Sources: marlow/cast.md, marlow/engagement.md, marlow/tools.md, marlow/desk-sample.md, marlow/policy/credit-policy.md, marlow/policy/screen-rules.md, marlow/systems/vault.md, 03-access/access-boundary.md, 04-build/prompts/draft-pack.md, 02-workflow/decomposition.md, 05-rollout/rollout-ladder.md, 05-rollout/incident-note.md.
 
@@ -67,13 +68,13 @@ Sources: marlow/cast.md, marlow/engagement.md, marlow/tools.md, marlow/desk-samp
 **Usual cause:** Northline changed the feed and the pilot kept calling the old one. On go-live day Northline had moved Screen to v3 at midnight on Sunday. This has happened once.
 
 **Steps:**
-1. Tell users (below) before fixing anything.
+1. Sam's team tells users (below) before fixing anything.
 2. Confirm it in the trace, note when it started and list every file drafted since.
 3. Sam's team calls Marlow IT to point the pilot at the current feed. On go-live day that took about 30 minutes (10:22 to 10:52).
 4. Re-draft one known file on its own as a test. Kestrel Tools (CL-5120) came back `clear` at 10:55.
 5. Re-draft every file from the window. Six went at 11:03.
 6. Send every file that still says `review` or `block` to Elena. Two of the six were real reviews, Harbor & Co NS-4491 and Copperline Foods NS-5102: an outage hides real reviews among false ones.
-7. The relationship managers confirm the re-drafted queue (Priya did at 11:10). Users work from the new drafts only.
+7. The relationship managers confirm the re-drafted queue (on go-live day Priya, the pilot's only user, confirmed all six at 11:10). Users work from the new drafts only.
 8. Read the trace of the next 00:02 batch. It runs unattended, so it is the first proof the fix holds.
 
 **When to stop and call:**
@@ -87,16 +88,22 @@ Sources: marlow/cast.md, marlow/engagement.md, marlow/tools.md, marlow/desk-samp
 **What to tell users:** what happened, which files, what to do now, and when they'll hear next. For example: "Screen hasn't answered since 00:02. Drafts since then don't show a real Screen status. Work these files by hand and hold any pack from that window. Some reviews may be real: Elena will confirm each one. Next update at [a time Sam's team controls]." On go-live day Priya held the Kestrel Tools pack and warned the committee it might be late.
 
 **Before Sam signs:**
-- Whether fail closed is live. It was due before the 00:02 batch after go-live, tested on a forced timeout, and no file says it was done.
-- Where the alert lands, and who on Sam's team reads it at 00:02.
+
+Sam owns the pilot from 19 December. Until every item in the first list is proven, the desk works the manual file and the draft does not run unattended.
+
+*Proven before the draft runs unattended, with evidence, not a promise:*
+- Fail closed, tested on a forced timeout: "no answer" in the trace, no draft and an alert. It was due before the 00:02 batch after go-live, and no file says it was done.
+- The disable test: Sam's team disables `svc-onboarding-draft` once, the log records it, and the model endpoint is cut off too.
+- The 00:02 alert reaching a named person on Sam's team.
+- The live trace, the prompts and the code on Marlow's systems, each opened by Sam's team, with who can read and change them written down.
+- The memo prompt naming each file's own relationship manager, tested on a file that isn't Priya's. Today it names Priya on every file.
+- The manual file written down where the desk can find it.
+- One real file run start to finish by the two named analysts, with the relationship manager only signing.
+
+*Owner and date needed:*
 - A named Marlow IT contact, in and out of hours.
 - Whether Northline gives notice of feed changes, and who at Marlow hears it. Nobody has said whether Marlow IT was warned about v3.
-- Where the manual file is written down.
-- Where the live trace, the prompts and the code sit on Marlow's systems, and who can read and change them.
-- Whether Sam's team has run the disable test, and whether disabling the account also cuts off the model endpoint.
-- When Sam switches the draft back on. The files say only that after any fix the whole set runs again.
-- The memo prompt names Priya as relationship manager on every file. It has to name each file's own.
-- The names of the two analysts, and one real file run start to finish by them, with the relationship manager only signing.
+- A deputy for Sam, who disables the account when he isn't there.
 
 Sources: 05-rollout/incident-note.md, 05-rollout/rollout-ladder.md, 05-rollout/NOTES.md, 03-access/access-boundary.md, 02-workflow/decomposition.md, marlow/systems/screen.md.
 
