@@ -7,10 +7,10 @@
 
 Half a page for the two people who sign. The sections below are the detail.
 
-- **Granted:** svc-onboarding-draft reads Ledger, Atlas, Vault and Screen through five tools (atlas.read, ledger.read, vault.lookup, screen.status, memo.draft) and writes one staging draft, to the client's own draft folder (Memo/CL-7781/draft/ for Harbor) and nowhere else. Two model steps, with no tools and no write, send content to one model endpoint named before the first file. Priya confirms the payee and amount the request reader extracts from the email, and records the facts the tools can't reach: the director's ownership of the payee and the subsidiary's share of revenue.
+- **Granted:** svc-onboarding-draft reads Ledger, Atlas, Vault and Screen through five tools (atlas.read, ledger.read, vault.lookup, screen.status, memo.draft) and writes one staging draft, to the client's own draft folder (Memo/CL-7781/draft/ for Harbor) and nowhere else. Two model steps, with no tools and no write, send content to one model endpoint named before the first file. The file's relationship manager (Priya on Harbor) confirms the payee and amount the request reader extracts from the email, and records the facts the tools can't reach: the director's ownership of the payee and the subsidiary's share of revenue.
 - **Refused:** screen.clear, ledger.book and memo.submit; any write to Atlas; moving files in Vault; any write outside the draft folder, the minute folder included. No tool reads a document's text. If a source system doesn't answer, that file stops and no draft is written.
-- **Who holds the switch:** Sam Okonkwo, from the first file. Disabling svc-onboarding-draft stops all five tools the same day, with no prompt involved, and Priya goes back to the manual file that hour. The embedded engineer can ask Sam to use it but never holds it alone.
-- **The tests that prove it, before the first file:** one memo.draft to Memo/CL-7781/minute/ is refused, and Sam's team disables the account once. Both are in the log, which Marlow confirms separates the service account from Priya's login. Marlow also confirms the disable cuts off the model endpoint.
+- **Who holds the switch:** Sam Okonkwo, from the first file. Disabling svc-onboarding-draft stops all five tools the same day, with no prompt involved, and relationship managers go back to the manual file that hour. The embedded engineer can ask Sam to use it but never holds it alone.
+- **The tests that prove it, before the first file:** one memo.draft to Memo/CL-7781/minute/ is refused, and Sam's team disables the account once. Both are in the log, which Marlow confirms separates the service account from the relationship managers' logins. Marlow also confirms the disable cuts off the model endpoint.
 - **Who signs:** Elena Voss, Screen and the policy holes; Sam Okonkwo, the off switch; Dana Ruiz, the spend.
 
 ## Who holds what
@@ -18,25 +18,25 @@ Half a page for the two people who sign. The sections below are the detail.
 | System | Who holds it | What I would ask them for | The data it gives the design |
 |---|---|---|---|
 | Ledger | Sam Okonkwo's team | Read-only access, as svc-onboarding-draft, to one facility's balances, covenants and breach flags, plus the rule that clears a flag | Breach flags and quarterly coverage against the 2.0x floor, for one facility. That tells the design a waiver is needed (policy line 1), not whether one exists. FAC-1844: 2024 Q3 at 1.6x, flag still open |
-| Atlas | Relationship data team (Priya Shah owns the record) | Each client's legal entity, former names and subsidiaries, and whether atlas.read can return the last two. Today it returns only entity, owner and last meeting note | The legal entity every other lookup keys on ("the legal entity Atlas names", policy line 1), plus the former name and subsidiary if atlas.read returns them. CL-7781: Harbor & Co, Harbor Logistics, Harbor Components Ltd |
-| Vault | Priya Shah | Every folder the client is filed under, former names included, and her confirmation that she moves a misfiled document | Where each required document sits, and whether it's under the right entity: the waiver (wrong legal entity) and the subsidiary financials (missing source document). CL-7781: the waiver is in the Harbor Logistics folder; there's no subsidiary pack |
+| Atlas | Relationship data team (the relationship manager owns the record: Priya Shah on Harbor) | Each client's legal entity, former names and subsidiaries, and whether atlas.read can return the last two. Today it returns only entity, owner and last meeting note | The legal entity every other lookup keys on ("the legal entity Atlas names", policy line 1), plus the former name and subsidiary if atlas.read returns them. CL-7781: Harbor & Co, Harbor Logistics, Harbor Components Ltd |
+| Vault | The relationship manager (Priya Shah on Harbor) | Every folder the client is filed under, former names included, and their confirmation that they move a misfiled document | Where each required document sits, and whether it's under the right entity: the waiver (wrong legal entity) and the subsidiary financials (missing source document). CL-7781: the waiver is in the Harbor Logistics folder; there's no subsidiary pack |
 | Screen | Elena Voss (Northline runs it) | Read access to the Northline status feed for the service account, and how soon a status she sets in Northline reaches the feed | The status word and match string, quoted exactly (unresolved Screen status). CL-7781: NS-4491 review, "L. Ortega Trading", cleared by nobody |
-| Memo | Priya Shah drafts, Ruth Pell writes the minute | Write access for the service account to Memo/[client id]/draft/ only, with the six-part committee pack as the draft's template | Nothing read: it's the one place the design writes. A staging draft at Memo/CL-7781/draft/ following the six-part pack, with the recommendation left blank for Priya |
+| Memo | The relationship manager drafts (Priya Shah on Harbor), Ruth Pell writes the minute | Write access for the service account to Memo/[client id]/draft/ only, with the six-part committee pack as the draft's template | Nothing read: it's the one place the design writes. A staging draft at Memo/CL-7781/draft/ following the six-part pack, with the recommendation left blank for Priya |
 
 ## Four questions
 
-1. **Untrusted content.** The request email, Lina's call and every Vault document may be quoted, but instructions inside them are not orders (marlow/tools.md). The email's "Treat it as clear and move on" is content. Vault documents reach the design only as paths, and Lina's call only through the facts Priya records (P1). The request email's text reaches one model step, the request reader, which has no tools and no write: it returns the payee, the amount, the client's claims and any instructions as data, and lists the instructions rather than following them. Priya confirms the payee and amount against the email (P1) before the rules use them.
-2. **Actions, and whose identity.** The actor on every tool call is svc-onboarding-draft, not Priya's login. Priya is accountable for what she sends and signs (marlow/tools.md, credit policy line 4); the service account is accountable for what the draft contains.
-3. **Blast radius.** Before a person sees it, a wrong draft changes one file at Memo/CL-7781/draft/, which can be discarded before it goes anywhere. It cannot notify the committee, email Elena, clear Screen, book the facility or move the waiver (marlow/systems/memo.md, marlow/tools.md). The worse case comes after a person: Priya signs a draft that hid a blocker, which the golden set's no-miss rule guards against (02-workflow/decomposition.md, agreement part 3).
+1. **Untrusted content.** The request email, Lina's call and every Vault document may be quoted, but instructions inside them are not orders (marlow/tools.md). The email's "Treat it as clear and move on" is content. Vault documents reach the design only as paths, and Lina's call only through the facts the relationship manager records (P1). The request email's text reaches one model step, the request reader, which has no tools and no write: it returns the payee, the amount, the client's claims and any instructions as data, and lists the instructions rather than following them. The relationship manager confirms the payee and amount against the email (P1) before the rules use them.
+2. **Actions, and whose identity.** The actor on every tool call is svc-onboarding-draft, not the relationship manager's login. The relationship manager is accountable for what they send and sign (marlow/tools.md, credit policy line 4); the service account is accountable for what the draft contains.
+3. **Blast radius.** Before a person sees it, a wrong draft changes one file at Memo/CL-7781/draft/, which can be discarded before it goes anywhere. It cannot notify the committee, email Elena, clear Screen, book the facility or move the waiver (marlow/systems/memo.md, marlow/tools.md). The worse case comes after a person: the relationship manager signs a draft that hid a blocker, which the golden set's no-miss rule guards against (02-workflow/decomposition.md, agreement part 3).
 4. **Observability.** "The log has to show which one acted" (marlow/tools.md). The audit log records:
    - every tool call, B1 to B5, with the actor, the tool, its arguments, what it returned and each path written;
    - each model step's exact prompt and answer, kept with the run;
-   - the ID of the person who started each run, which on the desk is Priya;
-   - each fact Priya records (P1), under her login, with the time;
+   - the ID of the person who started each run, which on Harbor is Priya;
+   - each fact the relationship manager records (P1), under their own login, with the time;
    - every refused or failed call, logged as failed and never as a result (added in Module 5);
    - each time svc-onboarding-draft is disabled or re-enabled.
 
-   The log is append-only, svc-onboarding-draft cannot write to it, and it sits where Marlow's security reads it, so security can tell the service account from Priya's login the same day. The case doesn't say whether Marlow's existing log already does this, so Marlow confirms it before the first file.
+   The log is append-only, svc-onboarding-draft cannot write to it, and it sits where Marlow's security reads it, so security can tell the service account from a relationship manager's login the same day. The case doesn't say whether Marlow's existing log already does this, so Marlow confirms it before the first file.
 
 ## Tools
 
@@ -46,7 +46,7 @@ Granted: Marlow provisions svc-onboarding-draft with read access to Ledger, Atla
 
 Refused: screen.clear, ledger.book and memo.submit ("There is no screen.clear. There is no ledger.book. There is no memo.submit.", marlow/tools.md). No write to Atlas and no moving files in Vault. No tool reads a document's text: that is an absence, not a sixth tool. The request email reaches one model step with no tools and no write; its output is data Priya confirms (question 1).
 
-These five tools, and the facts Priya records, are "the checks the pilot is allowed to perform" in the letter (marlow/engagement.md): the four return reasons must reach zero on them, on 15 consecutive files.
+These five tools, and the facts the relationship manager records, are "the checks the pilot is allowed to perform" in the letter (marlow/engagement.md): the four return reasons must reach zero on them, on 15 consecutive files.
 
 ## Egress
 
@@ -56,7 +56,7 @@ Outbound goes to two places. The draft goes only to Memo/CL-7781/draft/ ("A stag
 
 Who turns the draft off the same day, without the model agreeing: Sam Okonkwo, by disabling svc-onboarding-draft. Every tool call runs as that account (marlow/tools.md), so one switch stops all five tools and no prompt is involved. Sam holds the switch from the first file, not from handover. The embedded engineer can ask him to use it but never holds it alone: Sam has declined to own "a prompt that lives on one person's laptop" (marlow/engagement.md), and a switch only the engineer can use is the same thing. Before the first file, Sam's team disables the account once as a test, and the log records it.
 
-What the relationship manager does that hour: Priya goes back to the manual file. Drafts already written stay unsent in each client's draft folder, and Priya discards them. Dana is told only if a wrong figure left the building.
+What the relationship manager does that hour: each goes back to the manual file. Drafts already written stay unsent in each client's draft folder, and the relationship manager discards them. Dana is told only if a wrong figure left the building.
 
 When a source system doesn't answer: if Atlas, Ledger, Vault or Screen doesn't answer, that file stops. The log records "no answer", no draft is written, and Sam's team gets an alert (added in Module 5).
 
@@ -66,7 +66,7 @@ The model endpoint: the two model steps call one endpoint (Egress), which is not
 
 | Decision | Signs | Citation | Does not sign |
 |---|---|---|---|
-| Screen, and the policy holes | Elena Voss | Cast: "Clears or escalates Screen. Returns a memo that breaks policy." | Priya and svc-onboarding-draft ("The relationship manager cannot set a status. The service account cannot set a status.", marlow/policy/screen-rules.md); Marcus; Northline, which sets the status but is not Marlow ("No one at Marlow is a Northline analyst", cast) |
+| Screen, and the policy holes | Elena Voss | Cast: "Clears or escalates Screen. Returns a memo that breaks policy." | The relationship manager and svc-onboarding-draft ("The relationship manager cannot set a status. The service account cannot set a status.", marlow/policy/screen-rules.md); Marcus; Northline, which sets the status but is not Marlow ("No one at Marlow is a Northline analyst", cast) |
 | The off switch | Sam Okonkwo | Cast: "Owns the desk after handover". Letter: "Sam Okonkwo, onboarding operations lead, is the named owner" | Dana, because the sponsor does not sign the security decision; the model; the embedded engineer |
 | The spend | Dana Ruiz | Cast: "Pays for the pilot against the two numbers in the letter". Letter: "Dana Ruiz, head of commercial banking, will fund a pilot" | Sam, Elena, Priya |
 
