@@ -13,11 +13,11 @@ Why these two: Sam: the engagement letter names him as owner, he has held the of
 
 ## Final pack, after testing
 
-# Marlow handover pack: Sam Okonkwo and Priya Shah
+### Marlow handover pack: Sam Okonkwo and Priya Shah
 
 The embedded engineer leaves on Friday 18 December 2026. The desk keeps what is handed over.
 
-## Part 1: Who does what
+#### Part 1: Who does what
 
 | Who | Does | Does not |
 |---|---|---|
@@ -51,7 +51,7 @@ Nobody on the desk sets a Screen status: not a relationship manager, not the ser
 
 Sources: marlow/cast.md, marlow/engagement.md, marlow/tools.md, marlow/desk-sample.md, marlow/policy/credit-policy.md, marlow/policy/screen-rules.md, marlow/systems/vault.md, 03-access/access-boundary.md, 04-build/prompts/draft-pack.md, 02-workflow/decomposition.md, 05-rollout/incident-note.md.
 
-## Part 2: Runbook entry
+#### Part 2: Runbook entry
 
 **Name:** Screen not answering
 
@@ -102,7 +102,7 @@ Sources: 05-rollout/incident-note.md, 05-rollout/rollout-ladder.md, 05-rollout/N
 
 Kept: Screen not answering
 
-Why: t has already happened on live files, six of six on go-live morning, and the incident note says sources will fail again. It hits every file at once, an analyst can handle it without touching code, and nobody at Marlow has yet run it without me.
+Why: It has already happened on live files, six of six on go-live morning, and the incident note says sources will fail again. It hits every file at once, an analyst can handle it without touching code, and nobody at Marlow has yet run it without me.
 
 ## How it held up
 
@@ -116,6 +116,6 @@ My calls on the three notifications:
 
 Where Sam Okonkwo made a different call from mine, or could not: Event 1: Stop, against my Fix today. The pack says Sam disables the account "the same day a draft is wrong", so it treated any wrong draft as Stop. Event 3: Fix today, against my Stop, rising to Stop only if the trace showed a Screen status as clear. The pack never says the draft may not mark a file ready. Event 2 matched. It could not say who moves a Vault file, who or what marks a file ready, where the trace sits, or that a cycle-time alert exists.
 
-What I changed in the pack: ix changes, all from Sam's reply. Each file's relationship manager, not Priya, confirms the extract and signs; Priya answers questions and does this on her own files. Added who clears each of the four blockers, including who moves a Vault file. Added Stop, Fix today and Log it, and tied Sam's off switch to Stop instead of to any wrong draft. The service account never writes that a file is ready while a blocker is open, and leaves the recommendation blank. Added where the prompts, rules and limits live, and that the limits sit in two places. Renamed the missing list "Before Sam signs" and added one real file run by the two named analysts.
+What I changed in the pack: Six changes, all from Sam's reply. Each file's relationship manager, not Priya, confirms the extract and signs; Priya answers questions and does this on her own files. Added who clears each of the four blockers, including who moves a Vault file. Added Stop, Fix today and Log it, and tied Sam's off switch to Stop instead of to any wrong draft. The service account never writes that a file is ready while a blocker is open, and leaves the recommendation blank. Added where the prompts, rules and limits live, and that the limits sit in two places. Renamed the missing list "Before Sam signs" and added one real file run by the two named analysts.
 
 Would they take on the desk with the pack: Not yet
