@@ -71,4 +71,4 @@ The two weeks don't start until I have that request.
 ## What it fed
 
 - **The success agreement:** parts 2 to 6 come from her answers ([decomposition](../decomposition.md#success-agreement)).
-- **Not asked:** whether a false alarm counts against the draft. The agreement adds "misses and false alarms are counted separately for each check" from the Module 1 review, not from Elena, along with three other additions she did not cover: the email gap in the inputs, Sam's team pulling the timings, and naming Integration as the next stage.
+- **Not asked:** whether a false alarm counts against the draft. The agreement adds "misses and false alarms are counted separately for each check" from the Module 1 review, not from Elena, along with three other additions she did not cover: the email gap in the inputs, Sam's team pulling the timings, and naming Integration as the next stage. (Since replaced: the follow-up with Elena settled false alarms, see [6-elena-follow-up.md](6-elena-follow-up.md).)

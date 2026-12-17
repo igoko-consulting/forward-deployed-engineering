@@ -54,7 +54,7 @@
 
 ## What this means for Marlow
 
-- **Harbor is the discovery case, not file 1 of the pilot:** its board meets on 23 October, a week after today in the case, so Harbor's file goes to committee before any check is built. Missed: Harbor still matters more than any other file. It's the one real file to learn the workflow from, which is what Module 2 does.
+- **Harbor is the discovery case, not file 1 of the pilot:** its board meets on 23 October, a week after today in the case, so Harbor's file goes to committee before any check is built (Module 5: Harbor was still on the desk at go-live, with NS-4491 still on review). Missed: Harbor still matters more than any other file. It's the one real file to learn the workflow from, which is what Module 2 does.
 - **Sam's condition shapes the build from day one:** four pages, two analysts, nothing that lives on one person's laptop. The pilot tools already act through a service account, not Priya's login, which suits an owner who isn't the user. Missed: four pages is a design constraint as much as a handover one. Every feature added before 18 December has to fit in it.
 - **There is already a lesson for the platform:** nine wrong-entity filings came from nine different relationship managers, so it's a desk pattern, not a person's habit, and the letter's review clause applies. Missed: one bank's pattern isn't yet a pattern across customers, and the letter only promises a review.
 - **Next:** Module 2 takes the open questions to the desk: how Priya works the Harbor file, and how compliance will test the draft.

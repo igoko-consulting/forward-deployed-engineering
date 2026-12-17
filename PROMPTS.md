@@ -22,7 +22,7 @@ Read marlow/engagement.md, marlow/cast.md, marlow/desk-sample.md and marlow/comp
 
 ### 2. Interview the sponsor
 
-Claude Code, in a new session in this repo, so Dana starts without the files read in step 1.
+The Lab Guide asks for Claude Code in a new session in this repo, so Dana starts without the files read in step 1; it ran in the same one (below).
 
 ```text
 Read personas/dana.md and play that person. I am the embedded engineer. I will interview you for about five minutes.
@@ -102,16 +102,16 @@ Using my notes, what Priya told me in this conversation, and the records, write 
 Claude Code, in the same session.
 
 ```text
-Read marlow/desk-sample.md, marlow/tools.md and marlow/cast.md. For each step I marked Automate, give me a TLDR of at most five one-line bullets. Use the facts from those files, with the numbers. The bullets are how often it happens, what it costs in time or returns, what goes wrong with it, whether the tools can read what it needs, and who would use the result. Do not tell me what to build and do not score anything. If the files do not say, write "not in the files". If a fact is the same for every step, say so once at the top and do not repeat it under each step.
+Read marlow/desk-sample.md, marlow/tools.md and marlow/cast.md. For each step I marked Automate, give me a TLDR of at most five one-line bullets. Use the facts from those files, with the numbers. The bullets are how often it happens, what it costs in time or returns, what goes wrong with it, whether the tools can read what it needs, and who would use the result. Do not tell me what to build and do not score anything. If the files do not say, write “not in the files”. If a fact is the same for every step, say so once at the top and do not repeat it under each step.
 
 Steps: [the steps you marked Automate]
 ```
 
-**Reply** · [02-workflow/ai-replies/3-automate-brief.md](02-workflow/ai-replies/3-automate-brief.md)
+**Reply** · [02-workflow/ai-replies/3-automate-brief.md](02-workflow/ai-replies/3-automate-brief.md). The paste also carried the Lab Guide's line "Paste the scoring prompt with the Automate steps" above the prompt; it is left out here.
 
 ### 4. Agree success with Elena
 
-Claude Code, in a new session in this repo, so Elena hasn't seen Priya's file.
+The Lab Guide asks for Claude Code in a new session in this repo, so Elena hasn't seen Priya's file; it ran in the same one (below).
 
 ```text
 Read personas/elena.md and play that person. I am the embedded engineer. We are agreeing the Module 2 success agreement.
@@ -254,7 +254,7 @@ _The Lab Guide's step 04 prompt was not run._ Claude Code wrote my notes for "Wh
 
 ### 5. Review the access boundary cold
 
-GPT-6 (Temporary Chat), then Claude Opus 5.5 (incognito chat), 8 December 2026, with the tool list, the cast, the letter and the access boundary pasted in.
+GPT-6 (Temporary Chat; the page showed no model name, so the model is the account's default), then Claude Opus 5.5 (incognito chat), 8 December 2026, with the tool list, the cast, the letter and the access boundary pasted in.
 
 ```text
 You are head of information security at a regional bank. An engineer embedded by an AI vendor has written the access boundary for a pilot that drafts a credit file's blockers for your commercial onboarding desk. Your compliance reviewer would sign it. The pilot's tool list and the people it names come first.

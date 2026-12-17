@@ -39,7 +39,7 @@ Each module tests the plan before it. The day-one pitch stays as written, so thi
 
 ## The case
 
-Marlow's commercial onboarding desk takes a median 11 days to get a credit file to committee, and compliance sends each file back 2.3 times on average. The sponsor, Dana Ruiz, funds a pilot if, on 15 consecutive files, the median falls to 5 days or under and four recurring return reasons fall to zero. Sam Okonkwo owns the result after handover, if it fits on four pages and two analysts can run a file without the person who built it. The engagement ends on 18 December 2026.
+Marlow's commercial onboarding desk takes a median 11 days to get a credit file to committee, and compliance sends each file back 2.3 times on average. The sponsor, Dana Ruiz, funds a pilot if, on 15 consecutive files, the median falls to 5 days or under and four recurring return reasons fall to zero on the checks the pilot is allowed to perform. Sam Okonkwo owns the result after handover, if it fits on four pages and two analysts can run a file without the person who built it. The engagement ends on 18 December 2026.
 
 The case files are in [`marlow/`](marlow/README.md) and the people I interview are in [`personas/`](personas/). The systems and the policy extracts are the record; Priya's notes and her account of her week are not. Today in the case is Friday 16 October 2026.
 

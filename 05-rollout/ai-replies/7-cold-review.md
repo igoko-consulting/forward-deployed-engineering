@@ -4,7 +4,7 @@ Prompt 7 in [PROMPTS.md](../../PROMPTS.md#7-review-the-rollout-plan-cold), run o
 
 Jump to: [GPT-6](#gpt-6) · [Claude](#claude)
 
-*[I ran both chats myself and pasted the replies here, Claude's first. Copying joined some lines; the breaks are restored and the words are unchanged. A file name, cold-review-prompt.local.md, followed GPT-6's reply in my paste; it is the prompt file's name, not part of the reply, and is left out.]*
+*[I ran both chats myself and pasted the replies here, Claude's first; this file follows the usual order, GPT-6 first. Copying joined some lines; the breaks are restored and the words are unchanged. A file name, cold-review-prompt.local.md, followed GPT-6's reply in my paste; it is the prompt file's name, not part of the reply, and is left out.]*
 
 ---
 

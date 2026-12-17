@@ -43,7 +43,7 @@ Nobody on the desk sets a Screen status: not a relationship manager, not the ser
 | Use of proceeds above $250,000 to a related party, including a director who owns 30% or more of the payee | The relationship manager discloses it in its own section, and Elena reviews it |
 
 **How serious**
-- **Stop:** harm has reached a customer, or the system acted outside its limits. Sam disables `svc-onboarding-draft` that day, and relationship managers go back to the manual file that hour.
+- **Stop:** harm has reached a customer, a draft with a false status has left the desk, or the system acted outside its limits. Sam disables `svc-onboarding-draft` that day, and relationship managers go back to the manual file that hour.
 - **Fix today:** the system is wrong or down, and nobody outside has been hurt.
 - **Log it:** it can wait for the review call.
 - **Back on after a Stop:** Sam switches the draft back on only after a clean full rerun of every case, with Elena confirming any file that was on `review` or `block`.
@@ -94,9 +94,10 @@ Sam owns the pilot from 19 December. Until every item in the first list is prove
 *Proven before the draft runs unattended, with evidence, not a promise:*
 - Fail closed, tested on a forced timeout: "no answer" in the trace, no draft and an alert. It was due before the 00:02 batch after go-live, and no file says it was done.
 - The disable test: Sam's team disables `svc-onboarding-draft` once, the log records it, and the model endpoint is cut off too.
+- The write test: one `memo.draft` to the minute folder is refused by Memo, and the log records it.
 - The 00:02 alert reaching a named person on Sam's team.
 - The live trace, the prompts and the code on Marlow's systems, each opened by Sam's team, with who can read and change them written down.
-- The memo prompt naming each file's own relationship manager, tested on a file that isn't Priya's. Today it names Priya on every file.
+- The memo prompt and the blocker rules in `04-build/harness/find_blockers.py` naming each file's own relationship manager, tested on a file that isn't Priya's. Today both name Priya on every file.
 - The manual file written down where the desk can find it.
 - One real file run start to finish by the two named analysts, with the relationship manager only signing.
 

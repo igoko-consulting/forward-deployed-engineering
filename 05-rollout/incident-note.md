@@ -13,7 +13,7 @@ From: the embedded engineer on the Marlow pilot
 ### Timeline (Monday)
 
 - 00:02 First Screen call with no answer, in the overnight batch.
-- 09:04 Go-live run drafts four files. Every Screen call times out.
+- 09:04 Go-live run drafts four files. Kestrel Tools' Screen call times out, the one trace I read.
 - 09:30 Priya reports that every draft says Screen review.
 - 10:05 Found where it fails: the Screen call gets no answer, since midnight.
 - 10:07 Triage call: Fix today.
@@ -40,7 +40,7 @@ Fix today. Why: Priya caught a wrong output and Screen is returning nothing, but
 - Six files, all showing "review, case: none":
   - Drafted at 00:02: Albury Tooling (CL-6610) and Fenmore Dairy (CL-6633).
   - Drafted at 09:04: Kestrel Tools (CL-5120), Harbor & Co (CL-7781), Copperline Foods (CL-7045) and Ridgeway Print (CL-6702).
-- People: Priya worked from suspect drafts from 09:30 to 11:10. Every draft named Elena as the blocker.
+- People: Priya worked from suspect drafts from 09:10 to 11:10. Every draft named Elena as the blocker.
 - What did not happen: no draft left the desk. Priya held the 09:04 Kestrel Tools draft and warned the committee it might be late. No false status reached the committee or a client, and no file was shown as clear when it wasn't.
 - Two of the six, Harbor & Co and Copperline Foods, were real reviews. The outage hid their case numbers, not their status.
 - No file went to compliance or committee with a false status, so today adds no return to Dana's count of compliance returns.
