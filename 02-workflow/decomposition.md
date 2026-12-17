@@ -33,6 +33,43 @@
 | 17 Committee sits, minute filed | Ruth | Memo | The minute | Ruth |
 | 18 Book the new limit | Sam's team | Ledger | The facility limit | Sam |
 
+The same map as a flowchart, coloured by the mark each step gets under Steps. Blue: automate (5). Orange: stays with a person (11). Grey, dashed: delete (7).
+
+```mermaid
+flowchart TD
+    S1["1 Receive Marcus's request and skim it<br/>Priya, email"]
+    S1a["1a Tell Dana it is a straight increase<br/>Priya, chat"]
+    S2["2 Read the last meeting note<br/>Priya, Atlas"]
+    S3["3 Check FAC-1844 for the breach flag<br/>Priya, Ledger"]
+    S4["4 Elena asks where the waiver is<br/>Elena, chat"]
+    S5["5 Search Vault, find the waiver, leave it<br/>Priya, Vault"]
+    S5b["5b Move the waiver to the FAC-1844 folder (new)<br/>Priya, Vault"]
+    S6["6 Northline sets NS-4491 to review<br/>Northline, Screen"]
+    S7["7 Take Lina's call about the match<br/>Lina and Priya, phone"]
+    S7a["7a Write draft points in her own Notes<br/>Priya, Notes"]
+    S8["8 Priya asks Elena to let her note it, Elena says only she clears reviews<br/>Priya and Elena, chat"]
+    S9["9 Read Marcus's email properly<br/>Priya, email"]
+    S10["10 Read the parent financials footnote<br/>Priya, data room and Vault"]
+    S11["11 Look for the subsidiary pack<br/>Priya, Vault"]
+    S12["12 Ask Marcus for the subsidiary pack<br/>Priya, email to the client"]
+    S13["13 Start the memo from last year's file<br/>Priya, Memo staging"]
+    S13a["13a Re-check Screen and Vault<br/>Priya, Screen and Vault"]
+    S13b["13b Check the file against policy and write every blocker to staging (new)<br/>svc-onboarding-draft, Atlas, Ledger, Vault, Screen, Memo staging"]
+    S14["14 Give or withhold a committee slot<br/>Priya checks, Dana grants"]
+    S15["15 Sign the memo for committee<br/>Priya, Memo"]
+    S16["16 Review, return or clear Screen<br/>Elena, Memo and Northline"]
+    S17["17 Committee sits, minute filed<br/>Ruth, Memo"]
+    S18["18 Book the new limit<br/>Sam's team, Ledger"]
+    S1 --> S1a --> S2 --> S3 --> S4 --> S5 --> S5b --> S6 --> S7 --> S7a --> S8 --> S9 --> S10 --> S11 --> S12 --> S13 --> S13a --> S13b --> S14 --> S15 --> S16 --> S17 --> S18
+    S16 -.->|return with reason| S15
+    classDef automate fill:#e8eefc,stroke:#3b5bdb,color:#111
+    classDef person fill:#fdebd9,stroke:#d9480f,color:#111
+    classDef remove fill:#f1f3f5,stroke:#868e96,color:#495057,stroke-dasharray:4 3
+    class S2,S3,S5,S11,S13b automate
+    class S1,S5b,S6,S7,S10,S12,S14,S15,S16,S17,S18 person
+    class S1a,S4,S7a,S8,S9,S13,S13a remove
+```
+
 ### One gap I checked
 
 marlow/cases/harbor-request.md: "before our board on 23 October". Priya said the 24th. marlow/systems/atlas.md also says 23 October. Real gap.
