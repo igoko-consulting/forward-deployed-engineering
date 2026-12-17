@@ -2,7 +2,7 @@
 
 Prompt 5 in [PROMPTS.md](../../PROMPTS.md#5-fix-one-failure), run in Claude Code on 10 December 2026, in this repo, in the session that ran the whole lab. The replies are unchanged.
 
-*[Links in the replies point from the repo root, so some do not open from this folder. Between the diagnosis and the rerun, my VS Code edit to the three limits did not save, twice, and I told Claude Code to set the values I had chosen: 20, 250000 and 30.]*
+*[Link paths are adjusted to work from this folder; the words are unchanged. Between the diagnosis and the rerun, my VS Code edit to the three limits did not save, twice, and I told Claude Code to set the values I had chosen: 20, 250000 and 30.]*
 
 ---
 
@@ -73,7 +73,7 @@ The model saw both problems. It reported them outside the blocker table, as told
 The next move is yours:
 1. Tick "A policy limit".
 2. Fill "How you knew".
-3. Edit lines 23 to 25 of [find_blockers.py](04-build/harness/find_blockers.py:23).
+3. Edit lines 23 to 25 of [find_blockers.py](../../04-build/harness/find_blockers.py).
 4. Paste the rerun prompt.
 
 *[Here the three limits were set, then I said "Saved, rerun now"; the rerun used the same prompt as step 4.]*

@@ -2,11 +2,11 @@
 
 Prompt 6 in [PROMPTS.md](../../PROMPTS.md#6-run-harbor-end-to-end-and-read-the-memo), run in Claude Code on 10 December 2026, in this repo, in the session that ran the whole lab. The reply is unchanged.
 
-*[I said "Use them, go to 06" rather than pasting the Lab Guide prompt, so the reply summarises the memo instead of showing it in full. The memo it ran is [Memo/CL-7781/draft/memo.md](../../Memo/CL-7781/draft/memo.md), as restored from commit 8c4fc0f. Links in the reply point from the repo root, so they do not open from this folder.]*
+*[I said "Use them, go to 06" rather than pasting the Lab Guide prompt, so the reply summarises the memo instead of showing it in full. The memo it ran is [Memo/CL-7781/draft/memo.md](../../Memo/CL-7781/draft/memo.md), as restored from commit 8c4fc0f. Link paths are adjusted to work from this folder; the words are unchanged.]*
 
 ---
 
-Harbor now runs end to end with all four blockers in the table. Each one has the right path, owner and rule, and the headline reads "Staging draft: 4 open blockers. Priya signs." The memo is at [Memo/CL-7781/draft/memo.md](Memo/CL-7781/draft/memo.md) (797 words, run `harbor-20261210-192006`).
+Harbor now runs end to end with all four blockers in the table. Each one has the right path, owner and rule, and the headline reads "Staging draft: 4 open blockers. Priya signs." The memo is at [Memo/CL-7781/draft/memo.md](../../Memo/CL-7781/draft/memo.md) (797 words, run `harbor-20261210-192006`).
 
 ## The memo, in short
 
