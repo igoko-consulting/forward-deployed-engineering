@@ -49,7 +49,9 @@ Nobody on the desk sets a Screen status: not a relationship manager, not the ser
 
 **Where it lives:** the prompts are in `04-build/prompts/`, and the rules and the three policy limits in `04-build/harness/find_blockers.py`. The limits are also written into the memo prompt, `04-build/prompts/draft-pack.md`, so a policy change means changing both and rerunning every case.
 
-Sources: marlow/cast.md, marlow/engagement.md, marlow/tools.md, marlow/desk-sample.md, marlow/policy/credit-policy.md, marlow/policy/screen-rules.md, marlow/systems/vault.md, 03-access/access-boundary.md, 04-build/prompts/draft-pack.md, 02-workflow/decomposition.md, 05-rollout/incident-note.md.
+**The pilot bar:** Dana funds the pilot if, on 15 consecutive files, the median cycle time is 5 days or under (11 today) and the four return reasons fall to zero on the checks the pilot is allowed to perform. Sam's team reports both to Dana. Cycle time runs from request to committee pack, measured on live files from go-live. The return reasons are judged against the blockers Elena labels.
+
+Sources: marlow/cast.md, marlow/engagement.md, marlow/tools.md, marlow/desk-sample.md, marlow/policy/credit-policy.md, marlow/policy/screen-rules.md, marlow/systems/vault.md, 03-access/access-boundary.md, 04-build/prompts/draft-pack.md, 02-workflow/decomposition.md, 05-rollout/rollout-ladder.md, 05-rollout/incident-note.md.
 
 #### Part 2: Runbook entry
 
